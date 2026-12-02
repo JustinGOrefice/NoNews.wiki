@@ -1,15 +1,12 @@
-# Article philosophy (draft for discussion)
+# Article philosophy
 
 What NoNews believes a story is for, what it owes the reader, and how those beliefs turn into
 the rules in [`editorial_policy.md`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/editorial_policy.md). The policy
 says *what* the filter does. This document says *why*, so that future changes to the policy can
 be checked against it.
 
-Status: draft. Decided on 2026-12-02: balanced coverage (2.1), Decisions chosen by everyday
-impact (2.3), and production model chosen by eval score (2.6). The other sections still end
-with the decisions they ask for. The agenda in
-[[Editorial Policy Review]] still applies. This document should
-settle its "why" questions first.
+Status: all decisions below were made on 2026-12-02. The hard-case rulings in section 3 go
+into editorial policy v0.4. The broader [[Editorial Policy Review]] agenda still applies.
 
 ## 1. The core promise
 
@@ -63,10 +60,12 @@ How to get balanced counts without lowering the bar for one side:
    count.
 4. **Publish the counts** on the About tab or a transparency page.
 
-Still to decide:
-- [ ] What counts as a "side" for counting: parties only, or also branches, levels of
-      government, and countries?
-- [ ] What window and tolerance trigger action (e.g. 30 days, more than 60/40)?
+**Decided:**
+- **Sides** are parties and ideological camps (left and right). Branches, levels of government
+  and countries are counted separately, as coverage-spread statistics, not balance targets.
+- **Trigger:** a rolling 30-day window. More than 60/40 triggers a review of sources and ranking.
+  Below about 20 tagged stories in the window, the counts are reported but not acted on, because
+  small samples swing too much.
 
 ### 2.2 Facts from the source, and only the source
 
@@ -77,12 +76,10 @@ It has a cost: a story can be accurate and still misleading through what it leav
 example, "Agency finalizes rule" says nothing about the earlier court ruling that forced the
 agency's hand.
 
-**Recommendation:** keep the rule. Solve missing context by linking more sources, not by
-letting the model fill gaps from memory. Roadmap item 6, linking Decisions stories to the
-primary document, does exactly that. Item 5, merging coverage of the same story, does the rest.
-
-Decide:
-- [ ] Keep "facts only from the source" absolute, with no exceptions for well-known context?
+**Decided:** the rule stays absolute, with no exceptions for well-known context. Missing context
+is solved by linking more sources, not by letting the model fill gaps from memory. [[Roadmap]]
+item 6, linking Decisions stories to the primary document, does exactly that. Item 5, merging
+coverage of the same story, does the rest.
 
 ### 2.3 "When in doubt, reject", and which decisions matter
 
@@ -100,8 +97,9 @@ separated from framing", so they used to disappear from the feed even when real 
 made. In policy v0.3, a final decision that affects everyday life is never rejected for framing
 alone. The framing is dropped, and the summary states what was decided and who it affects.
 
-Still to decide:
-- [ ] What reject rate for one topic should trigger a review?
+**Decided:** a topic is reviewed for a silent gap when, over 30 days, its reject rate is
+25 points or more above the overall reject rate, or it has no included stories while its
+articles are still being fetched.
 
 ### 2.4 Attention is the reader's, not ours
 
@@ -114,10 +112,10 @@ that turned news into outrage.
   chosen topics (see [[Personalization]]).
 - Success is "readers come back and trust it", not "readers stay longer".
 
-Decide:
-- [ ] Make "we never optimize for engagement" a public commitment?
-- [ ] What should NoNews measure instead? (Candidates: weekly returning readers, story-level
-      "this was useful" taps, and "report a problem" rates.)
+**Decided:**
+- "NoNews never optimizes for engagement" is a public commitment, stated on the About tab.
+- NoNews measures weekly returning readers, story-level "this was useful" taps, and the
+  "report a problem" rate. Never time in app.
 
 ### 2.5 Transparency is part of the product
 
@@ -132,8 +130,8 @@ Readers can't verify neutrality by feel. They need to be able to inspect it.
 - Publish corrections. If a source corrects or retracts a story, NoNews shows that, rather than
   silently updating or deleting.
 
-Decide:
-- [ ] Which of these come before launch? (Suggested: "Why is this here?" and corrections.)
+**Decided:** "Why is this here?" and published corrections come before launch. Public rejection
+statistics and balance counts come after launch, once the political-actor field (2.1) exists.
 
 ### 2.6 A machine editor with human accountability
 
@@ -152,28 +150,31 @@ mistakes and can be manipulated through article text.
 A cheaper model replaces Opus 5.5 only if it matches Opus 5.5's eval results. See
 [[Monetization]] section 2.
 
-Still to decide:
-- [ ] Who is the named human editor?
-- [ ] What eval score must a policy or model change reach before it ships?
+**Decided:**
+- **The human editor** is the project owner, shown publicly under the role "NoNews editor" with a
+  contact address, not a personal name.
+- **Release rule:** a policy or model change ships only if it scores at least as well as the
+  current version on the eval set overall, and drops no more than 5 points on any single
+  section or on the balance cases.
 
-## 3. Hard cases the policy doesn't settle yet
+## 3. Hard cases and rulings
 
-Concrete cases to rule on, because the rules come from rulings like these. Each should become
-an eval-set entry with the agreed answer.
+Rulings decided on 2026-12-02. Each goes into editorial policy v0.4 with a worked example, and
+each should become an eval-set entry with the agreed answer.
 
-| Case | Current behavior | Question |
-| --- | --- | --- |
-| Death of a major sports figure | Included as Sports (local model run) | Are obituaries "what happened in sport", or personal lives? Suggest: include, focused on career facts only. |
-| A court ruling on a culture-war issue | Often rejected (`partisan_framing`) | Should the decisions override in 2.3 apply? |
-| A disaster with a policy response | Disaster rejected, response allowed | Is that line clear enough to the model? |
-| Election results | Certified results count as Decisions; races do not | What about projected winners on election night? |
-| A company's product that solves a real problem | Rejected (`commercial`) | Can it be Good News if the source is independent? |
-| A government announcement, not yet in effect | Unclear | Is an announced plan a "decision", or only a final, enacted one? |
-| International decisions | Allowed, no rule on scope | US-first, or treat all jurisdictions equally? |
-| A scientific preprint | Allowed under Deep Dives | Should unreviewed findings be labelled as such? |
-| A technical correction to a rule (Federal Register) | Policy v0.3 says none; the local model still included two | Add explicit examples to the policy, and eval cases. |
-| A roundup covering several stories (e.g. a PBS segment) | The local model wrote up only one item, so the headline no longer matched the link | Reject roundups, or require the rewrite to match the item the headline is about? |
-| The source's loaded verb stated as fact (e.g. a bill "weakens" laws) | The local model kept it | Attribute or neutralize characterizations ("would change", "critics say it weakens"). |
+| Case | Ruling |
+| --- | --- |
+| Death of a major sports figure | Include as Sports, for major figures only, written around career facts. Nothing about the cause of death beyond what the source states plainly, and no personal life. |
+| A court ruling on a culture-war issue | Include final rulings that affect everyday life, rewritten without framing (the 2.3 decision). |
+| A disaster with a policy response | Include the policy response as Decisions. The disaster itself stays out. |
+| Election results | Certified results only. Projections, calls and election-night tallies stay out. |
+| A company's product that solves a real problem | Good News only if the source is independent of the company and reports a measured result. Otherwise reject as `commercial`. |
+| A government announcement, not yet in effect | Only final, enacted decisions. An announced plan is included when it takes legal effect. |
+| International decisions | US first for national decisions. Include international decisions that affect many people, such as treaties and major foreign laws. |
+| A scientific preprint | Allowed in Deep Dives, labelled "not yet peer-reviewed" in the summary. |
+| A technical correction to a rule (Federal Register) | Always reject (`trivial`). |
+| A roundup covering several stories (e.g. a PBS segment) | Reject. A story must be about one thing. |
+| The source's loaded verb stated as fact (e.g. a bill "weakens" laws) | Attribute it ("critics say it weakens…") or replace it with neutral wording ("would change…"). |
 
 ## 4. What this means for the policy text
 
@@ -185,10 +186,10 @@ A first test of v0.3 with the local model (gpt-oss:20b) on 45 real articles prod
 hard cases in section 3. It also shows that some rules need worked examples in the policy, not
 just definitions. Claude has not been tested on v0.3 yet.
 
-Still to come:
+Policy v0.4 adds the core promise and the three tests at the top of the policy, plus the
+section 3 rulings with short worked examples.
 
-1. A one-paragraph statement of the core promise and the three tests, at the top of the policy.
-2. Explicit rulings and short examples for the hard cases in section 3.
-3. A classifier field for the political actors in a story, so counts can be balanced (2.1).
+Still to come: a classifier field for the political actors in a story, so counts can be balanced
+(2.1).
 
 The policy change ships only with the eval set ([[Roadmap]] item 3), so the change can be measured.
