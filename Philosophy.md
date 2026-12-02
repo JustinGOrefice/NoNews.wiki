@@ -173,6 +173,7 @@ each should become an eval-set entry with the agreed answer.
 | International decisions | US first for national decisions. Include international decisions that affect many people, such as treaties and major foreign laws. |
 | A scientific preprint | Allowed in Deep Dives, labelled "not yet peer-reviewed" in the summary. |
 | A technical correction to a rule (Federal Register) | Always reject (`trivial`). |
+| A notice that a rule took effect, or a leadership election | Judge the change, not the document. Include the notice only if the rule itself changes things for many people. Leadership elections inside a party or chamber are internal appointments: reject. |
 | A roundup covering several stories (e.g. a PBS segment) | Reject. A story must be about one thing. |
 | The source's loaded verb stated as fact (e.g. a bill "weakens" laws) | Attribute it ("critics say it weakens…") or replace it with neutral wording ("would change…"). |
 
