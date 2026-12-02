@@ -7,7 +7,7 @@ classifier, and a read-only FastAPI API.
 cd backend
 uv sync
 export ANTHROPIC_API_KEY=sk-ant-...        # from https://platform.claude.com
-uv run nonews ingest -v                    # fetch feeds and classify new articles
+uv run nonews -v ingest                    # fetch feeds and classify new articles
 uv run nonews serve                        # API on http://localhost:8000
 ```
 
@@ -18,6 +18,28 @@ uv run nonews serve                        # API on http://localhost:8000
 - `NONEWS_EFFORT=medium`: more careful classification at higher cost (default `low`).
 - `NONEWS_DB=path/to/nonews.db`: database location (default `./nonews.db`).
 
+## Classifying with a local model (Ollama)
+
+`ingest` can use a model running on your own GPU instead of Claude. It's free and private,
+and useful for development and for comparing verdicts. Claude is still the default, and the
+editorial policy and quality checks are the same for both.
+
+```bash
+ollama pull gpt-oss:20b                    # once; about 14 GB, fits in 16 GB of VRAM
+NONEWS_BACKEND=ollama uv run nonews -v ingest
+```
+
+- `NONEWS_OLLAMA_MODEL`: another Ollama model (default `gpt-oss:20b`).
+- `OLLAMA_API_BASE`: where Ollama listens (default `http://127.0.0.1:11434`). aider reads
+  the same variable.
+- `NONEWS_OLLAMA_NUM_CTX`: context size (default `8192`, enough for the policy and one article).
+- `NONEWS_EFFORT` sets gpt-oss's reasoning level (`xhigh` and `max` map to `high`).
+
+Each stored verdict records the model that made it, in the `classified_by` column. If Ollama
+isn't running, the run stops and leaves articles pending, so they don't use up retries.
+Small local models make more judgment errors than Claude, so check the feed before you rely on
+them in production.
+
 ## Scheduling
 
 Run `ingest` on a schedule (for example, cron every 30 minutes). Each run classifies only new
@@ -27,4 +49,5 @@ articles. Failed classifications are retried up to 3 times.
 
 Each article is one short Claude call (about 1.5k input tokens with the policy cached, and a few
 hundred output tokens). A run of 150 new articles costs well under a dollar. Check the Anthropic
-console after your first runs.
+console after your first runs. [[Monetization]] has monthly estimates and the levers for
+reducing them.

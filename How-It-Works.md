@@ -16,9 +16,10 @@
    reads each headline and feed summary and applies the
    [editorial policy](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/editorial_policy.md). It returns structured JSON: the
    section or a reject reason, a neutral headline, a 2–3 sentence summary, "why it matters", and
-   substance/sensationalism scores.
+   substance/sensationalism scores. For local runs, a model served by Ollama can do this step
+   instead (see [[Backend Setup]]).
 4. **Feed**: the API shows only included stories with substance ≥ 3 and sensationalism ≤ 2.
-   Each story records which policy version classified it.
+   Each story records which policy version and which model classified it.
 
 ## Policy version
 

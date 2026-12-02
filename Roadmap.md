@@ -1,5 +1,8 @@
 # Roadmap
 
+The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monetization]]
+(how NoNews pays for itself).
+
 1. **Editorial policy review** (planned): neutrality, source balance, section scope. See
    [[Editorial Policy Review]].
 2. **Personalization** (planned): topics, teams, and region, without filter bubbles. See

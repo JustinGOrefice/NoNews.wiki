@@ -13,6 +13,8 @@
 - [[Contributing]]
 
 **Planning**
+- [[Philosophy]]
+- [[Monetization]]
 - [[Roadmap]]
 - [[Editorial Policy Review]]
 - [[Personalization]]

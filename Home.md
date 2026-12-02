@@ -19,6 +19,8 @@ quick start. Everything else lives here.
 
 ## Planning
 
+- [[Philosophy]]: what a NoNews story is for, and the editorial decisions behind the policy.
+- [[Monetization]]: running costs, which revenue models fit, and the funding plan.
 - [[Roadmap]]
 - [[Editorial Policy Review]]: open questions for the review of the editorial policy before launch.
 - [[Personalization]]: design notes for personalizing the feed without filter bubbles.
