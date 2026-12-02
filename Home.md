@@ -1,12 +1,27 @@
 # NoNews wiki
 
-Planning and design notes for NoNews. Setup, development, and the code itself are documented
-in the [README](https://github.com/JustinGOrefice/NoNews/blob/main/README.md).
+**News that matters, without the noise.** The [README](https://github.com/JustinGOrefice/NoNews/blob/main/README.md) has the overview and a
+quick start. Everything else lives here.
 
-## Pages
+## Using and running NoNews
 
+- [[How It Works]]: the pipeline from RSS feeds to the app, and how the policy is versioned.
+- [[Backend Setup]]: run ingest and the API, options, scheduling, and cost.
+- [[App Setup]]: run the Expo app.
+- [[Testing on a Phone]]: Expo Go, LAN access, and WSL2 networking.
+- [[Donate Button]]: the Support NoNews card and store rules.
+- [[Publishing]]: App Store and Google Play builds with EAS.
+
+## Working on NoNews
+
+- [[Development]]: pre-commit, checks, and CI.
+- [[Contributing]]: branches, pull requests, issues, and where docs go.
+
+## Planning
+
+- [[Roadmap]]
 - [[Editorial Policy Review]]: open questions for the review of the editorial policy before launch.
-- [[Personalization]]: design notes for personalizing the feed without creating filter bubbles.
+- [[Personalization]]: design notes for personalizing the feed without filter bubbles.
 
 The editorial policy itself stays in the repository at
 [`backend/src/nonews/editorial_policy.md`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/editorial_policy.md),
