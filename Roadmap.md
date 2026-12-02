@@ -7,9 +7,20 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    [[Editorial Policy Review]].
 2. **Personalization** (planned): topics, teams, and region, without filter bubbles. See
    [[Personalization]].
-3. An eval set of labelled headlines, so policy changes can be measured.
+3. An eval set of labelled headlines, so policy changes can be measured. **Blocks** editorial
+   policy v0.4 ([#10](https://github.com/JustinGOrefice/NoNews/pull/10)) and the choice of
+   production model. Start from the hard cases on [[Philosophy]].
 4. Host the backend (any small VM or container) and schedule `ingest`.
 5. Merge the same story when several sources cover it.
 6. Link Decisions stories to the primary document (bill text, ruling, rule).
 7. App polish: icon and splash screen, saved stories, "report a problem" button, and an
    optional daily digest notification.
+8. **Before launch** (decided on [[Philosophy]]): a "Why is this here?" view on each story,
+   published corrections, and the "NoNews never optimizes for engagement" commitment on the
+   About tab.
+9. A political-actor field in the classifier, then monthly balance counts and topic
+   silent-gap checks ([[Philosophy]] 2.1 and 2.3).
+10. Metrics that aren't engagement: weekly returning readers, "this was useful" taps, and the
+    report-a-problem rate.
+11. **Funding** (decided on [[Monetization]]): a costs-and-funding page at launch, a published
+    independence policy, and a fiscal sponsor search.
