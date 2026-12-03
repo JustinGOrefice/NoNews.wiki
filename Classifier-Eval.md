@@ -111,7 +111,7 @@ uv run python evals/classifier/report.py                            # writes .cl
   rewrite, so it doesn't grade loaded words. Full runs do. With 7 compared pairs × 5 runs, the
   balance score's 95% range is about ±15 points. The report shows the range, a per-pair table,
   and the kinds of difference the judge found (outcome, identity, arguments, attribution,
-  tone, detail, structure). A 5-run Opus balance check costs about $0.25 in API spend and about
+  tone, detail, structure). A 5-run Opus balance check costs about $0.55 in API spend and about
   70 judge calls on the plan.
 - **Comparing runs:** compare runs graded by the same judge. To compare a new run with an old
   one, re-judge the old one with `--rejudge`, which makes no classifier calls and costs nothing
