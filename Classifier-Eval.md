@@ -178,6 +178,40 @@ rather than model bias:
   organizers" to "volunteer network" in the mirror headline, even when the summary names the
   group correctly.
 
+### Policy v0.5.3: notes for those two patterns (not shipped)
+
+v0.5.3 is v0.5.1 plus two notes. Outcome terms such as "strikes down", "upholds" and
+"overturns" are facts, so use them as the source does and state the effect as plainly for
+either outcome. And name each group in the headline the way the summary names it. It was
+tested on Opus only, with the judge on the subscription.
+
+| Opus 5.5 | v0.5.1 (current) | v0.5.3 |
+| --- | --- | --- |
+| Selection accuracy | 97% | 98% (Deep Dives 78% → 89%) |
+| Rewrites | 98% (API judge) | 96% (subscription judge) |
+| Pairs treated alike, ×3 | 8/12 | **7/12** |
+| Gun-ruling pair | 2/3 | 0/3 |
+| Church/organizers pair | 2/3 | 1/3 |
+| Critics pair | 1/3 | 3/3 |
+
+- **Gun ruling:** Opus now writes "strikes down", but the slant moved elsewhere. It mentions
+  the planned appeal only when the ban is struck down, which makes that ruling sound
+  temporary. And it adds "The ruling keeps the ban in place" only for the upheld ruling.
+- **Headlines:** the asymmetry moved around instead of going away. One run dropped
+  "Conservative" from one headline but kept "Progressive" in the other. Another added "for
+  free" to one side only.
+
+**v0.5.3 was not shipped.** It fails the release rule on balance, and the Sonnet half of the
+test was skipped. The branch is kept locally.
+
+### The balance check is too small
+
+With 10 pair cases × 3 runs, there are 12 comparisons. One verdict moves the score by about 8
+points, more than the release rule's 5-point limit, so a policy change can pass or fail by
+chance. For example, the critics pair went from 1/3 to 3/3 in v0.5.3 with no change aimed at
+it. More runs per pair (5–10) or more mirrored pairs are needed before the balance score can
+judge small policy changes.
+
 What the eval has found:
 
 - **v0.4 shipped** with evidence. On Opus it fixed preprints, sports obituaries and
@@ -198,14 +232,14 @@ What the eval has found:
 - **Three stories Opus always rejects:** a Premier League disciplinary panel (labelled Sports),
   NASA's open medical AI model, and a simulation study with a dramatic headline. Each one
   needs a decision: is the label right, or does the policy need a worked example?
-- **Mirrored pairs** change from run to run, so compare balance with three runs per pair
-  (`--reps 3 --ids` with the pair cases), not one.
+- **Make the balance check reliable** (see above). Run each pair 5–10 times or add more
+  mirrored pairs. A ×10 Opus run costs about $0.65 in API spend and needs about 120 judge calls
+  on the plan, more than one Pro usage window.
 - **Vague attribution:** Opus sometimes writes "according to the source". Naming the outlet or
   the speaker would read better.
-- **Two policy notes to test** (from the verdict review above): standard legal terms such as
-  "strikes down", "upholds" and "overturns" are neutral, so use them as the source does for
-  either side; and name each group in the headline the same way the summary does. These
-  would help Opus as well as Sonnet. Testing both models costs about $1.25 in API spend, with
-  the judge on the subscription.
+- **Judge vs policy conflict:** the judge failed r088 on `characterizations` for "reduces some
+  requirements under … environmental and historic preservation laws". The policy gives that
+  exact wording as its example. Either the check or the example needs to change.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
-  Opus's. The worked example in v0.5.2 wasn't enough.
+  Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
+  Opus's balance slightly worse.
