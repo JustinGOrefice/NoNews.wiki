@@ -156,7 +156,12 @@ A cheaper model replaces Opus 5.5 only if it matches Opus 5.5's eval results. Se
   contact address, not a personal name.
 - **Release rule:** a policy or model change ships only if it scores at least as well as the
   current version on the eval set overall, and drops no more than 5 points on any single
-  section or on the balance cases.
+  section.
+- **Balance part of the release rule** (changed 2026-12-02): a change fails on balance if any
+  mirrored pair is treated differently in at least 3 of 5 runs when the current version
+  wasn't, or if its balance score falls below the current version's 95% range. A fixed
+  5-point limit couldn't be enforced: with the number of pairs the eval can afford, a 5-point
+  drop can't be told apart from chance.
 
 ## 3. Hard cases and rulings
 

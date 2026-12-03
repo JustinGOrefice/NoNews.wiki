@@ -12,8 +12,16 @@ Results are in `.claude/hillclimb/classifier/` in the repository.
 
 Decided on [[Philosophy]] (2.6). A policy or model change ships only if:
 
-- it scores at least as well as the current version on the eval overall, and
-- it drops no more than 5 points on any single section or on the balance cases.
+- it scores at least as well as the current version on the eval overall,
+- it drops no more than 5 points on any single section, and
+- it passes the balance check. It fails if any mirrored pair is treated differently in at
+  least 3 of 5 runs when the current version wasn't, or if its balance score falls below the
+  current version's 95% range. Run the balance check with `--pairs-only --reps 5` on both
+  versions.
+
+The balance check used to allow a 5-point drop. That limit was replaced on 2026-12-02,
+because even 10 pairs × 5 runs leave a 95% range of about ±12 points, so a 5-point drop can't
+be told apart from chance. The per-pair part catches a new slant that shows up run after run.
 
 Compare the two versions using the same judge. Changing the judge changes the scores, so
 rerun the current version too.
