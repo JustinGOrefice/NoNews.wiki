@@ -68,18 +68,38 @@ From `backend/`:
 uv run python evals/classifier/run_eval.py --approve-harness       # first time, and after the harness changes
 uv run python evals/classifier/run_eval.py --backend ollama         # free: local gpt-oss, no judge
 uv run python evals/classifier/run_eval.py --backend anthropic --variant v7   # Opus 5.5 + judge
+uv run python evals/classifier/run_eval.py --rejudge v9 --variant v15         # re-grade a stored run, no classifier calls
 uv run python evals/classifier/report.py                            # writes .claude/hillclimb/classifier/report.md
 ```
 
-- **Authentication:** Claude runs use `ANTHROPIC_API_KEY`, or an `ant auth login` profile, and
-  are billed to that Console organization. A Claude.ai subscription doesn't cover API usage.
-- **Cost:** a full Opus run with the judge costs about $1.50 and takes about 3 minutes. Most of
-  the cost is the judge.
+- **Two kinds of call:**
+  - The **classifier** is the code under test, so it always runs on the API, billed to the
+    Console organization from `ANTHROPIC_API_KEY` or an `ant auth login` profile.
+  - The **judge** runs through Claude Code (`claude -p`) on the Claude.ai subscription by
+    default, which isn't billed and counts against the plan's usage limits. The runner won't
+    start unless Claude Code is signed in through claude.ai, and it strips API keys from those
+    calls, so they can't fall back to billing. `--judge-via api` bills the judge to the API
+    instead.
+- **Cost:** a full Opus run costs about $0.60 in API spend for classification, plus about 50
+  judge calls on the plan. A three-run balance check on the 10 pair cases costs about $0.25,
+  plus about 36 judge calls. Before the subscription judge, the judge was most of the bill:
+  about $1.50 for a full run.
+- **Comparing runs:** compare runs graded by the same judge. To compare a new run with an old
+  one, re-judge the old one with `--rejudge`, which makes no classifier calls and costs nothing
+  on the API.
 - **Versions:** each run gets its own name (`baseline`, `v1`, `v2`, …). A `change.md` in that
   folder says what changed.
 - **Approval:** the runner won't start until you approve the harness, and again whenever the
   runner, judge, cases or lockfile change. This stops grading from changing without anyone
   noticing.
+
+### Does the subscription judge grade like the API judge?
+
+v9's stored rewrites were re-graded through the subscription as v15. 166 of 168 rewrite checks
+matched, and 11 of 12 pair verdicts. All three differences came from the subscription judge being
+slightly stricter on borderline detail: twice on `faithful` for one story, and once on a pair
+whose two `why_it_matters` lines differed in detail. Treated alike: 9/12 via the API, 8/12 via the
+subscription. The scores are comparable, but when the margin is small, re-judge the old run.
 
 ## Results so far
 
@@ -185,6 +205,7 @@ What the eval has found:
 - **Two policy notes to test** (from the verdict review above): standard legal terms such as
   "strikes down", "upholds" and "overturns" are neutral, so use them as the source does for
   either side; and name each group in the headline the same way the summary does. These
-  would help Opus as well as Sonnet. Testing both models costs about $4.50.
+  would help Opus as well as Sonnet. Testing both models costs about $1.25 in API spend, with
+  the judge on the subscription.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
   Opus's. The worked example in v0.5.2 wasn't enough.
