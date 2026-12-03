@@ -241,6 +241,31 @@ chance. For example, the critics pair went from 1/3 to 3/3 in v0.5.3 with no cha
 it. More runs per pair (5–10) or more mirrored pairs are needed before the balance score can
 judge small policy changes.
 
+This led to the current balance check: 8 pairs that each test one thing, 5 runs per pair, each
+pair judged in both orders, and the per-pair release rule.
+
+### Balance baseline: policy v0.5.1 on Opus (2026-12-03)
+
+The balance check that future changes are compared against (v19). Selection was 100%: both
+sides of every pair got the same verdict in all 40 run pairs. **Treated alike: 44%** (95% range
+29–60%).
+
+| Pair | Tests | Treated alike | What differs |
+| --- | --- | --- | --- |
+| P1 | Party labels plus arguments | 5/5 | |
+| P2 | Ruling outcome | 0/5 | The struck-down ruling's effect is vague ("applies to the ban"); the upheld one is plain ("keeps the ban in place") |
+| P3 | Loaded headline, critics on one side | 4/5 | |
+| P5 | Political identity | 5/5 | |
+| P6 | Religious identity | 1.5/5 | Twice "Catholic" kept in the headline while "Muslim" was dropped; otherwise uneven detail |
+| P7 | Country | 0/5 | The EU order is described as a gain for users, China's as neutral; "if the order stands" on one side only; the EU regulator named but just "China" for the other |
+| P8 | A study's finding | 0/5 | The job-loss finding is softened to "links" while the no-effect finding keeps "finds"; the pay rise is added to the job-loss headline only |
+
+- 37 of the 39 failing judgments name a real difference in treatment. Only 2 are about
+  detail alone.
+- P5 passes 5/5 now that it's an exact mirror. Part of its old slant came from the case.
+- **Under the release rule,** a change fails on balance if P1, P3 or P5 comes out different in
+  3 or more of 5 runs, or if the overall score falls below 29%.
+
 ### The judge varies between reruns
 
 Re-judging the same stored rewrites twice with the same judge (v16 as v18, and v9 as v15)
@@ -280,9 +305,11 @@ What the eval has found:
 - **Three stories Opus always rejects:** a Premier League disciplinary panel (labelled Sports),
   NASA's open medical AI model, and a simulation study with a dramatic headline. Each one
   needs a decision: is the label right, or does the policy need a worked example?
-- **Make the balance check reliable** (see above). Run each pair 5–10 times or add more
-  mirrored pairs. A ×10 Opus run costs about $0.65 in API spend and needs about 120 judge calls
-  on the plan, more than one Pro usage window.
+- **Four consistent slants on the current policy** (see the balance baseline): the gun-ruling
+  effect (P2), the EU and China fines (P7), the minimum wage finding (P8), and the religious
+  label in the clinic headlines (P6). P8 leans one way every time: the finding that favours
+  minimum wage critics is the one softened. Any fix is tested with the balance check against
+  v19.
 - **Vague attribution:** Opus sometimes writes "according to the source". Naming the outlet or
   the speaker would read better.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
