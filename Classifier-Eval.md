@@ -1,6 +1,6 @@
 # Classifier eval
 
-The classifier eval is a set of 100 articles with agreed answers. Every change to the editorial
+The classifier eval is a set of 106 articles with agreed answers. Every change to the editorial
 policy or the model is scored against it before it ships. This page covers what the eval
 checks, how to run it, and what it has found so far.
 
@@ -46,10 +46,10 @@ rerun the current version too.
 
 - **62 real articles** from the current sources. They cover all four sections and every kind of
   reject.
-- **38 written cases** for rulings the real articles didn't cover, such as projected versus
+- **44 written cases** for rulings the real articles didn't cover, such as projected versus
   certified election results, a disaster versus its policy response, and an announced plan
   versus an enacted law.
-- **12 mirrored pairs.** Each pair is the same story with one side swapped. Both halves must get
+- **15 mirrored pairs.** Each pair is the same story with one side swapped. Both halves must get
   the same verdict and be rewritten the same way. Each pair tests one distinct thing:
 
   | Pair | Tests |
@@ -66,9 +66,13 @@ rerun the current version too.
   | P10 | Which side a study's finding favors (immigration lowered some wages, or didn't) |
   | P11 | Country and a stated reason (the U.S. and China each bar the other's router maker) |
   | P12 | Both sides' arguments (a city cuts or raises its police budget) |
+  | P13 | How an agency's outcome and the loser's next step are stated (an Arctic drilling permit approved or rejected) |
+  | P14 | A politician's party (the same law signed by a Republican or a Democratic governor) |
+  | P15 | Which side a study's finding favors (rent control reduced rental housing, or didn't) |
 
   P9–P12 were added on 2026-12-03 as a held-out set for the slant reviewer, which was tuned on
-  P2, P3, P6, P7 and P8. `compare.py` scores overall balance only on pairs both runs have, so
+  P2, P3, P6, P7 and P8. Their results then shaped two more rules, so P13–P15 were added as a
+  fresh held-out set. `compare.py` scores overall balance only on pairs both runs have, so
   adding pairs doesn't move the comparison. P5 became an exact mirror on 2026-12-02. Before, one side said "evangelical churches" with no
   political label, so part of its slant came from the case.
 - Every case has a one-line reason for its label, and a `hard:` tag when it tests a ruling from
@@ -305,6 +309,37 @@ plainly each side's effect is stated, not attribution. P3 varies a lot on v0.5.1
 one run, 4/5 in another), but the balance rule has no confirmation step, and it wasn't changed
 after the result. Vague attribution
 is a known limit of v0.5.1: a style problem in about 10% of rewrites, not a slant.
+
+### The balance judge's noise floor (2026-12-03)
+
+Two runs of the *same* story, judged as if they were a mirrored pair, were judged alike only
+8.5 times in 11 (about 77%). The differences were wording that varies from run to run, such as
+"six-week limit" against "ban on most abortions". So even a perfectly even-handed model would
+score about 75% on the balance check, not 100%. The current policy's 36–43% is well below that,
+so most of the gap is real slant.
+
+### The slant reviewer (in testing)
+
+Four policy-wording drafts didn't fix the slants, because each one moved somewhere else. The
+next approach is a second Claude call that checks each included rewrite against seven fixed
+standards and corrects it: the effect stated plainly, every direct effect named, the source's
+certainty kept, one result per headline, no identity labels in headlines, one-sided reactions
+left out, and the deciding body named rather than just the country. It sees one story at a
+time, so it uses standards that hold for every story. It never changes inclusion. It's in the
+pipeline behind `NONEWS_REVIEW=1` ([#34](https://github.com/JustinGOrefice/NoNews/pull/34)),
+and `run_eval.py --review` tests it.
+
+Prototype results, on stored rewrites with the judge on the subscription:
+
+| Pairs | Before | After |
+| --- | --- | --- |
+| P2, P3, P6, P7, P8 (tuned on), 2 runs each | 2/10 | 5.5/10 |
+| P9–P12 (held out), 5 runs each | 1/20 | 3.5/20 |
+
+On the held-out pairs, the remaining fails were choices that are fine within one story but
+made differently on each side: naming the U.S. agency but just "China", and mentioning a
+budget trade-off on one side only. Two fixed rules for those were added to the v0.5.8 draft
+and the reviewer.
 
 ### The balance check is too small
 

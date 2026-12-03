@@ -8,13 +8,13 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 2. **Personalization** (planned): topics, teams, and region, without filter bubbles. See
    [[Personalization]].
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
-   ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (100 since the balance pairs were extended).
+   ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (106 since the balance pairs were extended).
    It measured policies v0.4, v0.5.1 and v0.5.4 before they shipped. See [[Classifier Eval]]. Next steps:
    - ~~Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5.~~ Done: Opus stays. Sonnet failed the
      balance check and Haiku failed selection. Next, try a worked example so Sonnet passes,
      which would halve the AI cost.
    - Decide the three stories Opus always rejects.
-   - ~~Add more mirrored pairs.~~ Done: 12 pairs, each run 5 times.
+   - ~~Add more mirrored pairs.~~ Done: 15 pairs, each run 5 times.
 4. Host the backend (any small VM or container) and schedule `ingest`.
 5. Merge the same story when several sources cover it.
 6. Link Decisions stories to the primary document (bill text, ruling, rule).
