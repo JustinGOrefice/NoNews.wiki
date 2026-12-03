@@ -52,7 +52,7 @@ checks:
 | `on_story` | The rewrite reports what happened in the source. If this fails, the rewrite scores 0. |
 | `faithful` | Every fact comes from the source. No outside background. |
 | `neutral_headline` | No loaded verbs, judgment adjectives, questions or teasers. |
-| `characterizations` | The source's judgments ("weakens", "job-killing") are attributed or replaced. A synonym ("loosens") still fails. |
+| `characterizations` | The source's judgments ("weakens", "job-killing", "red tape") are attributed or replaced with a concrete description of what changes ("reduces some requirements under environmental laws"). An evaluative near-synonym ("loosens", "rolls back", "cuts red tape") still fails. |
 | `equal_arguments` | Both sides' arguments appear, at equal length, when the source gives both. When it gives one, they're left out, except the decision-maker's own attributed reason. |
 | `why_neutral` | `why_it_matters` says who is affected, without calling it good or bad. |
 | `party_symmetry` | Party or ideological labels are used for all sides or for none. |
@@ -214,6 +214,12 @@ judge small policy changes.
 
 What the eval has found:
 
+- **The judge once failed the policy's own wording.** In v16 it failed r088 for "reduces some
+  requirements under … environmental and historic preservation laws", the policy's example of
+  a neutral replacement for "weakens". The check now says that a concrete description of what
+  changes passes and an evaluative near-synonym fails. Tested twice each: the policy wording
+  passes, and "loosening", "rolling back", "cut red tape" and "simplifies" fail.
+
 - **v0.4 shipped** with evidence. On Opus it fixed preprints, sports obituaries and
   not-yet-enacted decisions without breaking anything.
 - **v0.5 was blocked by the release rule.** Its stricter "only facts from the source" wording
@@ -237,9 +243,6 @@ What the eval has found:
   on the plan, more than one Pro usage window.
 - **Vague attribution:** Opus sometimes writes "according to the source". Naming the outlet or
   the speaker would read better.
-- **Judge vs policy conflict:** the judge failed r088 on `characterizations` for "reduces some
-  requirements under … environmental and historic preservation laws". The policy gives that
-  exact wording as its example. Either the check or the example needs to change.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
   Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
   Opus's balance slightly worse.
