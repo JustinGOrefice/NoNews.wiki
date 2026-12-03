@@ -288,8 +288,12 @@ about 10% of current rewrites do.
 
 Both change how the source is referred to, and both make Opus reject the heat-insurance story,
 whose feed summary is an anecdote cut off mid-sentence. **Neither shipped.** That story now
-accepts a reject as well, so v0.5.6 still fails on the vitamin K story, but v0.5.7 is a
-candidate again (see the open items). Vague attribution
+accepts a reject as well, so v0.5.6 still fails on the vitamin K story. v0.5.7 became a
+candidate again and got the balance check (v29): 39% against 44%, and it **failed the release
+rule** on the wetlands/trucking pair (P3), which went from 4/5 to 2/5. The fails were about how
+plainly each side's effect is stated, not attribution. P3 varies a lot on v0.5.1 too (1/3 in
+one run, 4/5 in another), but the balance rule has no confirmation step, and it wasn't changed
+after the result. Vague attribution
 is a known limit of v0.5.1: a style problem in about 10% of rewrites, not a slant.
 
 ### The balance check is too small
@@ -390,13 +394,12 @@ What the eval has found:
   different approach, such as a second review step in the pipeline, would add cost to every
   article and needs a decision first.
 - **Vague attribution, a known limit of v0.5.1:** about 10% of rewrites say "the source" or
-  "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each broke something else:
-  uneven attribution between sides, or good stories rejected. The `no_source_mention` check
+  "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each failed on something
+  else: uneven attribution between sides, good stories rejected, or a balance pair. The `no_source_mention` check
   keeps measuring it.
-- **v0.5.7 is a candidate again.** It failed only on the heat-insurance story, which now accepts
-  a reject as insufficient information (decided 2026-12-03). Under the new label, its pilot was
-  right in every run, and "the source says" stayed gone. It still needs the balance check and
-  the full run.
+- **Should balance pairs get confirmation reruns, like sections?** One pair at 5 runs varies a
+  lot (P3 on v0.5.1 has scored both 1/3 and 4/5), and v0.5.7 failed on P3 alone. If this is
+  decided as a rule for future changes, v0.5.7 could be retested under it.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
   Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
   Opus's balance slightly worse.
