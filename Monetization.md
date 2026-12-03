@@ -32,25 +32,27 @@ One more constraint:
 
 | Item | Estimate | Notes |
 | --- | --- | --- |
-| Classification (Claude Opus 5.5, `low` effort) | ~$0.005–0.015 per article | Output tokens (reasoning plus about 300 tokens of JSON) dominate. Input is ~1.2k tokens, cheaper if the policy prompt caches. |
+| Classification (Claude Opus 5.5, `low` effort) | **$0.007 per article (measured)** | Measured on the [[Classifier Eval]]. About 210 output tokens ($0.004) plus the ~3.8k-token policy read from the prompt cache. Before the caching fix ([#11](https://github.com/JustinGOrefice/NoNews/pull/11)) it was $0.023. |
 | Same, run through the Batch API | ~half of the above | Fine for a 30-minute schedule, because results don't need to be instant. |
 | Volume | ~300–600 new articles/day | 15 sources. The prefilter removes some before any AI call. |
-| **Classification total (Opus 5.5)** | **~$50–250 / month** | Lower end with batching. Measure this. |
-| Classification with Haiku 5.5 | ~$5–10 / month | Much cheaper. Quality must be checked on the eval set first. |
-| Classification with a local model | $0 per article | Needs an always-on GPU machine. Lower quality in early tests. |
+| **Classification total (Opus 5.5)** | **~$65–130 / month** | 9k–18k articles a month at $0.007. The Batch API would roughly halve it. |
+| Classification with Haiku 5.5 | ~$5–10 / month (estimate) | Much cheaper. Not yet tested on the eval set. |
+| Classification with a local model | $0 per article | Needs an always-on GPU machine. On the eval, gpt-oss:20b let in about a quarter of the stories that should be rejected, so not for the public feed. |
 | Backend hosting (small VM + SQLite) | ~$5–20 / month | The API is read-only and light. |
 | Apple Developer Program | $99 / year | Required for the App Store. |
 | Google Play developer account | $25 once | |
 | Domain, email | ~$2–5 / month | |
 
-**Rough total: about $70–300 a month, or $1,000–3,500 a year,** mostly the AI. Two cost
-levers come before any revenue decision:
+**Rough total: about $80–165 a month, or $1,000–2,000 a year,** mostly the AI. Cost levers:
 
-1. **Measure caching.** The policy prompt is ~1k tokens, which may be below the model's
-   minimum cacheable length. If `cache_read_input_tokens` is zero, the cache isn't working.
+1. ~~**Measure caching.**~~ **Done.** The eval found the cache was written on every call and
+   never read. Fixing it ([#11](https://github.com/JustinGOrefice/NoNews/pull/11)) cut
+   classification about 3×. Now 82 of 86 calls read the cached policy.
 2. **Test cheaper models against the eval set.** If Haiku 5.5 or batched Sonnet 5.5 matches
-   Opus quality on the labelled headlines, costs drop by 5–40×. This needs the eval set
-   ([[Roadmap]] item 3) anyway.
+   Opus on the [[Classifier Eval]], costs drop several-fold again. The eval is ready, and a
+   run costs about $1.50.
+3. **Batch API.** Classifying each 30-minute batch through the Batch API would roughly halve
+   the remaining cost.
 
 Costs grow with the number of *sources*, not the number of *readers*. Each article is
 classified once, however many people read it. That's unusual, and it's good news: reader growth

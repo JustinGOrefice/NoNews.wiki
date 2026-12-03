@@ -15,6 +15,7 @@ quick start. Everything else lives here.
 ## Working on NoNews
 
 - [[Development]]: pre-commit, checks, and CI.
+- [[Classifier Eval]]: the labelled eval set that every policy or model change must pass, how to run it, and results.
 - [[Contributing]]: branches, pull requests, issues, and where docs go.
 
 ## Planning

@@ -10,6 +10,7 @@
 
 **Working on NoNews**
 - [[Development]]
+- [[Classifier Eval]]
 - [[Contributing]]
 
 **Planning**

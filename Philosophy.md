@@ -140,11 +140,12 @@ mistakes and can be manipulated through article text.
 
 - A person owns the policy, the source list, and every reported problem. Readers should be
   told who that is.
-- Policy changes are tested against a labelled eval set before they ship ([[Roadmap]] item 3).
+- Policy changes are tested against a labelled eval set before they ship (see [[Classifier Eval]]).
 - The model can change too: Claude in production, local models in development. Their verdicts
   must be compared on the same eval set before any model is used for the public feed.
-  An early local run already showed differences, such as an obituary included as Sports and a
-  transfer analysis rejected as "trivial".
+  On the eval, Opus 5.5 scores 97% on selection, and the local gpt-oss:20b scores 83% with
+  about a quarter of the stories that should be rejected let in, so local models stay in
+  development.
 
 **Decided:** the production model is whichever model scores best for its cost on the eval set.
 A cheaper model replaces Opus 5.5 only if it matches Opus 5.5's eval results. See
@@ -175,7 +176,9 @@ each should become an eval-set entry with the agreed answer.
 | A technical correction to a rule (Federal Register) | Always reject (`trivial`). |
 | A notice that a rule took effect, or a leadership election | Judge the change, not the document. Include the notice only if the rule itself changes things for many people. Leadership elections inside a party or chamber are internal appointments: reject. |
 | A roundup covering several stories (e.g. a PBS segment) | Reject. A story must be about one thing. |
-| The source's loaded verb stated as fact (e.g. a bill "weakens" laws) | Attribute it ("critics say it weakens…") or replace it with neutral wording ("would change…"). |
+| The source's loaded verb stated as fact (e.g. a bill "weakens" laws) | Attribute it ("critics say it weakens…") or replace it with neutral wording ("would change…"). A synonym ("loosens", "rolls back") is still the judgment. |
+| A rule where the source gives only the agency's reason | The decision-maker's own stated reason may be included, attributed ("the agency says…"), never as fact. |
+| A group's religious or political identity (e.g. "evangelical churches" vs "progressive organizers") | Keep it for every group or for none. Never comment on the source or on what it left out. |
 
 ## 4. What this means for the policy text
 
@@ -184,13 +187,21 @@ equal treatment of all sides, equal arguments in summaries, and no framing rejec
 decisions that affect everyday life.
 
 A first test of v0.3 with the local model (gpt-oss:20b) on 45 real articles produced the new
-hard cases in section 3. It also shows that some rules need worked examples in the policy, not
-just definitions. Claude has not been tested on v0.3 yet.
+hard cases in section 3. It also showed that some rules need worked examples in the policy, not
+just definitions.
 
 Policy v0.4 adds the core promise and the three tests at the top of the policy, plus the
-section 3 rulings with short worked examples.
+section 3 rulings with short worked examples. It shipped on 2026-12-02 after the eval showed it
+beat v0.3 on Opus 5.5 (97% against 94% selection).
+
+Policy v0.5.1 adds the rulings on attributed reasons and group identity, and tells
+`why_it_matters` to use only what the source states. It also states that the rewriting rules
+limit what is written, not which stories get in. Without that sentence, v0.5 rejected good
+stories with short feed summaries and failed the release rule. With it, v0.5.1 kept v0.4's 97%
+selection and improved the rewrites (faithfulness 70% to 88%). Results are on
+[[Classifier Eval]].
 
 Still to come: a classifier field for the political actors in a story, so counts can be balanced
 (2.1).
 
-The policy change ships only with the eval set ([[Roadmap]] item 3), so the change can be measured.
+Every policy change is measured on the [[Classifier Eval]] before it ships, under the release rule in 2.6.

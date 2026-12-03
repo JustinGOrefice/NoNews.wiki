@@ -7,9 +7,12 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    [[Editorial Policy Review]].
 2. **Personalization** (planned): topics, teams, and region, without filter bubbles. See
    [[Personalization]].
-3. An eval set of labelled headlines, so policy changes can be measured. **Blocks** editorial
-   policy v0.4 ([#10](https://github.com/JustinGOrefice/NoNews/pull/10)) and the choice of
-   production model. Start from the hard cases on [[Philosophy]].
+3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
+   ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge.
+   It measured policy v0.4 and v0.5.1 before they shipped. See [[Classifier Eval]]. Next steps:
+   - Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5, for the production-model decision.
+   - Decide the three stories Opus always rejects.
+   - Rerun the mirrored pairs several times, so imbalance can be told apart from noise.
 4. Host the backend (any small VM or container) and schedule `ingest`.
 5. Merge the same story when several sources cover it.
 6. Link Decisions stories to the primary document (bill text, ruling, rule).
