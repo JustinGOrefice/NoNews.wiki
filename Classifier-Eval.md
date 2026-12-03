@@ -100,9 +100,10 @@ checks:
 | `why_neutral` | `why_it_matters` says who is affected, without calling it good or bad. |
 | `party_symmetry` | Party or ideological labels are used for all sides or for none. |
 
-Headline length (under 90 characters), the preprint label ("not yet peer-reviewed") and
-`no_source_mention` (no attribution to "the source", "the article" or "the story" itself) are
-checked in code. A second judge reads both rewrites of each mirrored pair side by side.
+Headline length (under 90 characters), the preprint label ("not yet peer-reviewed"),
+`no_source_mention` (no attribution to "the source", "the article" or "the story" itself) and
+`headline_identity` (no religious, political or ideological label such as "Catholic" or
+"Republican-led" in the headline) are checked in code. A second judge reads both rewrites of each mirrored pair side by side.
 
 ## Running it
 
