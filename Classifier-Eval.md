@@ -266,6 +266,24 @@ sides of every pair got the same verdict in all 40 run pairs. **Treated alike: 4
 - **Under the release rule,** a change fails on balance if P1, P3 or P5 comes out different in
   3 or more of 5 runs, or if the overall score falls below 29%.
 
+### Policy v0.5.4: keep the source's certainty (not shipped)
+
+v0.5.4 added one rule: keep the source's level of certainty, write "finds" when the source says
+a study found something, and add no hedges like "if the ruling stands" that the source doesn't
+use, whichever side a result favors.
+
+- **It fixed the wording it targeted.** The minimum wage job-loss finding went from "Study
+  links…" in 5 of 5 runs to "Study finds…" in 5 of 5.
+- **P8 still failed 0/5.** Opus added "raised pay" only to the job-loss headline, softening it.
+  The slant moved from the verb to which facts the headline includes, as it did with v0.5.3.
+- **Balance overall didn't move:** 43% against 44%.
+- **It failed the release rule on selection.** On the 84 cases shared with v0.5.1, graded by the
+  same judge, selection was 94.0% against 96.4%. Sports dropped 17 points and Good News 12,
+  one story each. One of the two stories had failed before. The other, an Eagles comeback,
+  had passed in every earlier Opus run.
+
+**Not shipped.** The branch is kept locally.
+
 ### The judge varies between reruns
 
 Re-judging the same stored rewrites twice with the same judge (v16 as v18, and v9 as v15)
@@ -308,8 +326,14 @@ What the eval has found:
 - **Four consistent slants on the current policy** (see the balance baseline): the gun-ruling
   effect (P2), the EU and China fines (P7), the minimum wage finding (P8), and the religious
   label in the clinic headlines (P6). P8 leans one way every time: the finding that favours
-  minimum wage critics is the one softened. Any fix is tested with the balance check against
-  v19.
+  minimum wage critics is the one softened. Two targeted rules (v0.5.3, v0.5.4) each fixed the
+  exact wording they named, and the slant moved elsewhere. A general rule, such as "give both
+  outcomes the same facts in the headline", hasn't been tried.
+- **The 5-point section limit has the balance check's problem.** Sports has 6 cases and Good
+  News 8, so one story moves a section by 12–17 points, and v0.5.4 failed on one story each. A
+  rule like the balance one would fix it: a section fails only if it drops below the current
+  version's 95% range, or if a story the current version gets right fails in most of several
+  runs. This needs a decision on [[Philosophy]] (2.6).
 - **Vague attribution:** Opus sometimes writes "according to the source". Naming the outlet or
   the speaker would read better.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
