@@ -18,7 +18,7 @@ Decided on [[Philosophy]] (2.6). A policy or model change ships only if:
 
 A lower overall score or a section drop of more than 5 points isn't a failure on its own.
 Sections are small, so one story moves them by 12–20 points. The stories that flipped are
-rerun 5 times on each version, about $0.07 per story with no judge calls. The change fails
+rerun 5 times on each version, about $0.25 per story with no judge calls. The change fails
 only if a story fails in most reruns on the new version and not on the current one (decided
 2026-12-03).
 
@@ -413,8 +413,6 @@ What the eval has found:
   "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each failed on something
   else: uneven attribution between sides, good stories rejected, or a balance pair. The `no_source_mention` check
   keeps measuring it.
-- **`compare.py`'s rerun cost estimate is low.** It assumes $0.013 per call. The r101 reruns
-  cost $0.024 per call, so quote about $0.025 until the constant is updated (a harness change).
 - **Should balance pairs get confirmation reruns, like sections?** One pair at 5 runs varies a
   lot (P3 on v0.5.1 has scored both 1/3 and 4/5), and v0.5.7 failed on P3 alone. If this is
   decided as a rule for future changes, v0.5.7 could be retested under it.
