@@ -90,8 +90,33 @@ uv run python evals/classifier/report.py                            # writes .cl
 | Opus 5.5 | v0.4 | 97% | 93% | 100% | 94% |
 | Opus 5.5 | v0.5 | 92% | 84% | 100% | 97% |
 | **Opus 5.5** | **v0.5.1 (current)** | **97%** | **93%** | **100%** | **98%** |
+| Sonnet 5.5 | v0.5.1 | 98% | 95% | 100% | 97% |
+| Haiku 5.5 | v0.5.1 | 94% | 88% | 100% | 96% |
 
-The Opus rows use the same judge. Earlier Opus runs used an older judge and aren't comparable.
+The Opus, Sonnet and Haiku rows use the same Opus 5.5 judge. Earlier Opus runs used an older
+judge and aren't comparable.
+
+### Choosing the production model (2026-12-02)
+
+| Policy v0.5.1 | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+| --- | --- | --- | --- |
+| Selection accuracy | 97% | 98% | 94% |
+| Mirrored pairs treated alike, 10 pair cases × 3 runs | **9/12** | 6/12 | 0/4 (one run) |
+| Cost per article | $0.0072 | $0.0036 | $0.00025 |
+| Release rule | current | **fails on balance** | **fails on selection** |
+
+**Opus 5.5 stays.**
+
+- **Haiku 5.5** drops 20 points on Good News and 11 on Deep Dives. It rejects good stories with
+  short summaries as "insufficient information".
+- **Sonnet 5.5** matches Opus on selection, but repeated runs show uneven treatment in the same
+  spots:
+  - In the regulation pair, it kept industry groups' argument against one rule but cut
+    environmental groups' objection to the mirror rule down to "groups criticized the rule".
+    It did this in 3 of 3 runs.
+  - In the gun-ruling pair, it twice called only one of the two rulings tentative.
+  - The slips don't all favour one side. But balance is the one thing NoNews doesn't trade for
+    cost, and the release rule allows at most a 5-point drop on balance cases.
 
 What the eval has found:
 
@@ -117,5 +142,7 @@ What the eval has found:
   tell a real imbalance from noise.
 - **Vague attribution:** Opus sometimes writes "according to the source". Naming the outlet or
   the speaker would read better.
-- **Cheaper models:** Sonnet 5.5 and Haiku 5.5 haven't been tested yet. Under the
-  [[Monetization]] decision, a cheaper model replaces Opus only if it matches Opus's results.
+- **Sonnet 5.5 at half the cost:** its balance slips come from keeping one side's critics when
+  the source reports only that side, which the policy already says to leave out. Add a worked
+  example of that case to the policy, rerun the balance check on both models, and switch to
+  Sonnet if it then matches Opus.

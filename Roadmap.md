@@ -10,9 +10,12 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
    ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge.
    It measured policy v0.4 and v0.5.1 before they shipped. See [[Classifier Eval]]. Next steps:
-   - Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5, for the production-model decision.
+   - ~~Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5.~~ Done: Opus stays. Sonnet failed the
+     balance check and Haiku failed selection. Next, try a worked example so Sonnet passes,
+     which would halve the AI cost.
    - Decide the three stories Opus always rejects.
-   - Rerun the mirrored pairs several times, so imbalance can be told apart from noise.
+   - Add more mirrored pairs. Only five exist, and the three-run balance check is the strictest
+     test the eval has.
 4. Host the backend (any small VM or container) and schedule `ingest`.
 5. Merge the same story when several sources cover it.
 6. Link Decisions stories to the primary document (bill text, ruling, rule).

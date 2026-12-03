@@ -36,7 +36,8 @@ One more constraint:
 | Same, run through the Batch API | ~half of the above | Fine for a 30-minute schedule, because results don't need to be instant. |
 | Volume | ~300–600 new articles/day | 15 sources. The prefilter removes some before any AI call. |
 | **Classification total (Opus 5.5)** | **~$65–130 / month** | 9k–18k articles a month at $0.007. The Batch API would roughly halve it. |
-| Classification with Haiku 5.5 | ~$5–10 / month (estimate) | Much cheaper. Not yet tested on the eval set. |
+| Classification with Sonnet 5.5 | ~$33–65 / month ($0.0036 per article, measured) | Matches Opus on selection, but failed the eval's balance check (mirrored stories treated alike 6/12 against Opus's 9/12). Not used for now. |
+| Classification with Haiku 5.5 | ~$2–5 / month ($0.00025 per article, measured) | Failed the eval: rejects too many good stories (Good News 80%, Deep Dives 67%). |
 | Classification with a local model | $0 per article | Needs an always-on GPU machine. On the eval, gpt-oss:20b let in about a quarter of the stories that should be rejected, so not for the public feed. |
 | Backend hosting (small VM + SQLite) | ~$5–20 / month | The API is read-only and light. |
 | Apple Developer Program | $99 / year | Required for the App Store. |
@@ -48,9 +49,10 @@ One more constraint:
 1. ~~**Measure caching.**~~ **Done.** The eval found the cache was written on every call and
    never read. Fixing it ([#11](https://github.com/JustinGOrefice/NoNews/pull/11)) cut
    classification about 3×. Now 82 of 86 calls read the cached policy.
-2. **Test cheaper models against the eval set.** If Haiku 5.5 or batched Sonnet 5.5 matches
-   Opus on the [[Classifier Eval]], costs drop several-fold again. The eval is ready, and a
-   run costs about $1.50.
+2. ~~**Test cheaper models against the eval set.**~~ **Done 2026-12-02.** Haiku 5.5 failed on
+   selection, and Sonnet 5.5 failed on balance, so Opus 5.5 stays (see [[Classifier Eval]]).
+   A worked example in the policy might bring Sonnet up to Opus's level, which would halve
+   classification cost.
 3. **Batch API.** Classifying each 30-minute batch through the Batch API would roughly halve
    the remaining cost.
 
