@@ -345,8 +345,11 @@ What the eval has found:
   effect (P2), the EU and China fines (P7), the minimum wage finding (P8), and the religious
   label in the clinic headlines (P6). P8 leans one way every time: the finding that favours
   minimum wage critics is the one softened. Two targeted rules (v0.5.3, v0.5.4) each fixed the
-  exact wording they named, and the slant moved elsewhere. A general rule, such as "give both
-  outcomes the same facts in the headline", hasn't been tried.
+  exact wording they named, and the slant moved elsewhere. A general "mirror check" (v0.5.2:
+  imagine the sides swapped and write it the same way) didn't help either. The slants sit in
+  two places, which facts go in the headline and how plainly why_it_matters states the
+  effect, so the next attempt (v0.5.5) narrows those instead: one fact per headline, and
+  why_it_matters states what changes now, with no hedges, appeals or next steps.
 - **Vague attribution:** about 10% of current rewrites attribute to "the source" or "the
   article" instead of the outlet or the speaker. The `no_source_mention` check now measures
   it. The policy still needs a rule.
