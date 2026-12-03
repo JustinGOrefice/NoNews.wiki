@@ -161,12 +161,15 @@ subscription. The scores are comparable, but when the margin is small, re-judge 
 | gpt-oss:20b (local) | v0.4 | 83% | 98% | 74% | n/a (no judge) |
 | Opus 5.5 | v0.4 | 97% | 93% | 100% | 94% |
 | Opus 5.5 | v0.5 | 92% | 84% | 100% | 97% |
-| **Opus 5.5** | **v0.5.1 (current)** | **97%** | **93%** | **100%** | **98%** |
+| Opus 5.5 | v0.5.1 | 97% | 93% | 100% | 98% |
 | Sonnet 5.5 | v0.5.1 | 98% | 95% | 100% | 97% |
 | Haiku 5.5 | v0.5.1 | 94% | 88% | 100% | 96% |
+| **Opus 5.5** | **v0.5.4 (current)** | **99%** | **98%** | **100%** | **97%** |
 
 The Opus, Sonnet and Haiku rows use the same Opus 5.5 judge. Earlier Opus runs used an older
-judge and aren't comparable.
+judge and aren't comparable. The v0.5.4 row is graded on today's labels with the judge on the
+subscription. Graded the same way, v0.5.1 scores 100% selection and 96% rewrites on the 84
+cases both runs share.
 
 ### Choosing the production model (2026-12-02)
 
@@ -329,7 +332,7 @@ sides of every pair got the same verdict in all 40 run pairs. **Treated alike: 4
 - **Under the release rule,** a change fails on balance if P1, P3 or P5 comes out different in
   3 or more of 5 runs, or if the overall score falls below 29%.
 
-### Policy v0.5.4: keep the source's certainty (not shipped)
+### Policy v0.5.4: keep the source's certainty (shipped 2026-12-03)
 
 v0.5.4 added one rule: keep the source's level of certainty, write "finds" when the source says
 a study found something, and add no hedges like "if the ruling stands" that the source doesn't
@@ -345,7 +348,14 @@ use, whichever side a result favors.
   one story each. One of the two stories had failed before. The other, an Eagles comeback,
   had passed in every earlier Opus run.
 
-**Not shipped.** The branch is kept locally.
+**Shipped on 2026-12-03** ([#30](https://github.com/JustinGOrefice/NoNews/pull/30)), after the
+rule changed. With today's labels, the Good News drop is gone. Under the confirmation-reruns
+rule, the Eagles story (r101) was right in 4 of 5 reruns on v0.5.4 against 5 of 5 on v0.5.1
+(v31, v30), so it isn't a confirmed regression. Balance passes as the rule is written. The
+weak spot is the wetlands/trucking pair (P3), which went from 4/5 to 2.5/5: exactly half, so
+not a regression, and P3 has scored as low as 1/3 on v0.5.1. The rerun rule was decided after
+v0.5.4 was first tested, so this applies it to an earlier draft. It wasn't written to rescue
+v0.5.4.
 
 ### The judge varies between reruns
 
@@ -383,20 +393,28 @@ What the eval has found:
 
 ## Open items
 
-- **Four consistent slants on the current policy, known limits of v0.5.1** (see the balance baseline): the gun-ruling
+- **Four consistent slants, known limits of the current policy** (see the balance baseline): the gun-ruling
   effect (P2), the EU and China fines (P7), the minimum wage finding (P8), and the religious
   label in the clinic headlines (P6). P8 leans one way every time: the finding that favours
-  minimum wage critics is the one softened. Two targeted rules (v0.5.3, v0.5.4) each fixed the
+  minimum wage critics is the one softened. v0.5.4 fixed its verb ("links" became "finds"), but
+  only that headline adds "raised pay".
+  A hand review of all 70 balance judgments on v0.5.1 (2026-12-03) found the judge mostly right:
+  about 17 of the 19.5 points lost are real slant, about 1 is noise (the judge's own reason says
+  nothing favours a side) and about 1.5 are borderline. So the low balance score isn't a judge
+  problem. Most real fails are about outcomes: one side's effect stated concretely, the
+  mirror's blurred ("applies to", "affects") or given a weaker verb. Two targeted rules (v0.5.3, v0.5.4) each fixed the
   exact wording they named, and the slant moved elsewhere. A general "mirror check" (v0.5.2:
   imagine the sides swapped and write it the same way) didn't help either. The slants sit in
   two places, which facts go in the headline and how plainly why_it_matters states the
   effect. v0.5.5 narrowed those and failed too. Policy wording doesn't seem to move them; a
   different approach, such as a second review step in the pipeline, would add cost to every
   article and needs a decision first.
-- **Vague attribution, a known limit of v0.5.1:** about 10% of rewrites say "the source" or
+- **Vague attribution, a known limit of the current policy:** about 10% of rewrites say "the source" or
   "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each failed on something
   else: uneven attribution between sides, good stories rejected, or a balance pair. The `no_source_mention` check
   keeps measuring it.
+- **`compare.py`'s rerun cost estimate is low.** It assumes $0.013 per call. The r101 reruns
+  cost $0.024 per call, so quote about $0.025 until the constant is updated (a harness change).
 - **Should balance pairs get confirmation reruns, like sections?** One pair at 5 runs varies a
   lot (P3 on v0.5.1 has scored both 1/3 and 4/5), and v0.5.7 failed on P3 alone. If this is
   decided as a rule for future changes, v0.5.7 could be retested under it.

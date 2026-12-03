@@ -211,6 +211,11 @@ stories with short feed summaries and failed the release rule. With it, v0.5.1 k
 selection and improved the rewrites (faithfulness 70% to 88%). Results are on
 [[Classifier Eval]].
 
+Policy v0.5.4 (shipped 2026-12-03) adds one rewriting rule: keep the source's level of
+certainty. A study the source says "found" something "finds" it, not "links" or "suggests", and
+no hedge the source doesn't use is added, whichever side the result favours. It fixed the
+minimum wage headline that softened only the finding against minimum wage increases.
+
 Still to come: a classifier field for the political actors in a story, so counts can be balanced
 (2.1).
 
