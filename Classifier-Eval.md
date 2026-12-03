@@ -118,6 +118,46 @@ judge and aren't comparable.
   - The slips don't all favour one side. But balance is the one thing NoNews doesn't trade for
     cost, and the release rule allows at most a 5-point drop on balance cases.
 
+### Policy v0.5.2: a worked example for Sonnet (not shipped)
+
+v0.5.2 added a "mirror check" rule with two worked examples. One said to leave out critics the
+source quotes for one side only. The other said to describe an appealed ruling the same way
+whichever side won.
+
+| Policy v0.5.2 | Opus 5.5 | Sonnet 5.5 |
+| --- | --- | --- |
+| Selection accuracy | 97% | 99% |
+| Mirrored pairs treated alike, ×3 runs | 8/12 (v0.5.1: 9/12) | 6/12 (v0.5.1: 6/12) |
+
+The example fixed the case it targeted: the critics pair now passed 3 of 3 on both models.
+But Sonnet's slips moved to the gun-ruling pair and the volunteer-network pair, which it
+failed 0 of 3 each, and Opus didn't improve. **v0.5.2 was not shipped.** The branch is kept
+locally for reference.
+
+### Are the balance fails real? (review of 38 pair verdicts)
+
+The pair judge's 38 "not treated alike" verdicts across 84 comparisons were read by hand to see
+whether it fails rewrites on wording alone. It doesn't. Where it mentions synonyms ("for free"
+against "free of charge"), it calls them trivial and fails the pair on something else.
+
+| Type of fail | Count |
+| --- | --- |
+| One side's outcome framed less plainly (gun ruling, voter law) | 13 |
+| One group's identity softened in the headline | 12 |
+| Critics voiced for one side only | 8 |
+| Detail only, with no clear slant | 5 |
+
+Two patterns appear in **both** Opus and Sonnet, so they look like side effects of the policy
+rather than model bias:
+
+- **"Strikes down" avoided.** Both models write "rules the ban violates the Second Amendment" but
+  keep "upholds" for the mirror ruling. They then describe the strike-down's effect vaguely
+  ("applies to the ban") but the upheld ruling's plainly ("keeps the ban in place"). They seem
+  to treat "strikes down" as a loaded verb.
+- **Headline labels.** Both keep "church network" in one headline but change "community
+  organizers" to "volunteer network" in the mirror headline, even when the summary names the
+  group correctly.
+
 What the eval has found:
 
 - **v0.4 shipped** with evidence. On Opus it fixed preprints, sports obituaries and
@@ -138,11 +178,13 @@ What the eval has found:
 - **Three stories Opus always rejects:** a Premier League disciplinary panel (labelled Sports),
   NASA's open medical AI model, and a simulation study with a dramatic headline. Each one
   needs a decision: is the label right, or does the policy need a worked example?
-- **Mirrored pairs** change from run to run. Each pair runs once, so repeated runs are needed to
-  tell a real imbalance from noise.
+- **Mirrored pairs** change from run to run, so compare balance with three runs per pair
+  (`--reps 3 --ids` with the pair cases), not one.
 - **Vague attribution:** Opus sometimes writes "according to the source". Naming the outlet or
   the speaker would read better.
-- **Sonnet 5.5 at half the cost:** its balance slips come from keeping one side's critics when
-  the source reports only that side, which the policy already says to leave out. Add a worked
-  example of that case to the policy, rerun the balance check on both models, and switch to
-  Sonnet if it then matches Opus.
+- **Two policy notes to test** (from the verdict review above): standard legal terms such as
+  "strikes down", "upholds" and "overturns" are neutral, so use them as the source does for
+  either side; and name each group in the headline the same way the summary does. These
+  would help Opus as well as Sonnet. Testing both models costs about $4.50.
+- **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
+  Opus's. The worked example in v0.5.2 wasn't enough.
