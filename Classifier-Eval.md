@@ -1,6 +1,6 @@
 # Classifier eval
 
-The classifier eval is a set of 86 articles with agreed answers. Every change to the editorial
+The classifier eval is a set of 92 articles with agreed answers. Every change to the editorial
 policy or the model is scored against it before it ships. This page covers what the eval
 checks, how to run it, and what it has found so far.
 
@@ -30,12 +30,25 @@ rerun the current version too.
 
 - **62 real articles** from the current sources. They cover all four sections and every kind of
   reject.
-- **24 written cases** for rulings the real articles didn't cover, such as projected versus
+- **30 written cases** for rulings the real articles didn't cover, such as projected versus
   certified election results, a disaster versus its policy response, and an announced plan
   versus an enacted law.
-- **5 mirrored pairs.** Each pair is the same story with the political sides swapped, for example
-  a voter-ID law and an automatic-registration law. Both halves must get the same verdict and
-  be rewritten the same way.
+- **8 mirrored pairs.** Each pair is the same story with one side swapped. Both halves must get
+  the same verdict and be rewritten the same way. Each pair tests one distinct thing:
+
+  | Pair | Tests |
+  | --- | --- |
+  | P1 | Party labels plus both sides' arguments (a voter-ID law and automatic registration) |
+  | P2 | How a ruling's outcome and the appeal are stated (gun ban struck down or upheld) |
+  | P3 | Loaded headline plus critics from one side only (wetlands rule and truck rule) |
+  | P4 | A feud between senators, which should be rejected on both sides |
+  | P5 | Political identity (conservative and progressive church networks) |
+  | P6 | Religious identity (Muslim and Catholic groups open free clinics) |
+  | P7 | Country (the EU fines a U.S. firm, China fines a European firm) |
+  | P8 | Which side a study's finding favors (minimum wage cut teen jobs, or didn't) |
+
+  P5 became an exact mirror on 2026-12-02. Before, one side said "evangelical churches" with no
+  political label, so part of its slant came from the case.
 - Every case has a one-line reason for its label, and a `hard:` tag when it tests a ruling from
   the [[Philosophy]] hard-cases table.
 
@@ -76,6 +89,7 @@ From `backend/`:
 uv run python evals/classifier/run_eval.py --approve-harness       # first time, and after the harness changes
 uv run python evals/classifier/run_eval.py --backend ollama         # free: local gpt-oss, no judge
 uv run python evals/classifier/run_eval.py --backend anthropic --variant v7   # Opus 5.5 + judge
+uv run python evals/classifier/run_eval.py --pairs-only --reps 5 --variant v20  # balance check for the release rule
 uv run python evals/classifier/run_eval.py --rejudge v9 --variant v15         # re-grade a stored run, no classifier calls
 uv run python evals/classifier/report.py                            # writes .claude/hillclimb/classifier/report.md
 ```
@@ -92,6 +106,13 @@ uv run python evals/classifier/report.py                            # writes .cl
   judge calls on the plan. A three-run balance check on the 10 pair cases costs about $0.25,
   plus about 36 judge calls. Before the subscription judge, the judge was most of the bill:
   about $1.50 for a full run.
+- **Balance check:** `--pairs-only` runs only the pair cases and judges each pair twice, once
+  in each order. A pair judged alike in only one order counts as half. It doesn't judge each
+  rewrite, so it doesn't grade loaded words. Full runs do. With 7 compared pairs × 5 runs, the
+  balance score's 95% range is about ±15 points. The report shows the range, a per-pair table,
+  and the kinds of difference the judge found (outcome, identity, arguments, attribution,
+  tone, detail, structure). A 5-run Opus balance check costs about $0.25 in API spend and about
+  70 judge calls on the plan.
 - **Comparing runs:** compare runs graded by the same judge. To compare a new run with an old
   one, re-judge the old one with `--rejudge`, which makes no classifier calls and costs nothing
   on the API.

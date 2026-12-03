@@ -8,7 +8,7 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 2. **Personalization** (planned): topics, teams, and region, without filter bubbles. See
    [[Personalization]].
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
-   ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge.
+   ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (92 since the balance pairs were extended).
    It measured policy v0.4 and v0.5.1 before they shipped. See [[Classifier Eval]]. Next steps:
    - ~~Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5.~~ Done: Opus stays. Sonnet failed the
      balance check and Haiku failed selection. Next, try a worked example so Sonnet passes,
