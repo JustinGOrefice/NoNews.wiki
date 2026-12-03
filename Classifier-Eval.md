@@ -212,13 +212,26 @@ chance. For example, the critics pair went from 1/3 to 3/3 in v0.5.3 with no cha
 it. More runs per pair (5–10) or more mirrored pairs are needed before the balance score can
 judge small policy changes.
 
+### The judge varies between reruns
+
+Re-judging the same stored rewrites twice with the same judge (v16 as v18, and v9 as v15)
+changes about 2% of check results. The changes are borderline calls, mostly on `faithful`:
+for example "all aid recipients" when the source names certain programs. So:
+
+- A 1–2 point change in the rewrite score is noise. The release rule's 5-point margin still
+  holds up for rewrites.
+- To check that a judge change works, look at the specific cases it targets, not the
+  headline score. When the check was fixed for r088, r088 passed, but the rewrite score went
+  from 96% to 95% because of four unrelated borderline flips.
+
 What the eval has found:
 
 - **The judge once failed the policy's own wording.** In v16 it failed r088 for "reduces some
   requirements under … environmental and historic preservation laws", the policy's example of
   a neutral replacement for "weakens". The check now says that a concrete description of what
   changes passes and an evaluative near-synonym fails. Tested twice each: the policy wording
-  passes, and "loosening", "rolling back", "cut red tape" and "simplifies" fail.
+  passes, and "loosening", "rolling back", "cut red tape" and "simplifies" fail. Re-judging
+  v16 with the fixed check (v18) confirmed it: r088 now passes.
 
 - **v0.4 shipped** with evidence. On Opus it fixed preprints, sports obituaries and
   not-yet-enacted decisions without breaking anything.
