@@ -270,6 +270,24 @@ links" back in 3 of 5 runs. The full run wasn't done.
 This was the fourth policy draft aimed at the slants (v0.5.2–v0.5.5). Each fixed something and
 missed or broke something else.
 
+### Policies v0.5.6 and v0.5.7: attribution (not shipped)
+
+Two attempts to stop rewrites saying "according to the source" or "the article says", which
+about 10% of current rewrites do.
+
+- **v0.5.6** said to state the source's own reporting as fact and never attribute it to the
+  source. Balance passed (49% against 44%), "the source says" went from 4 of 38 rewrites to
+  0 of 45, and rewrites rose from 95.7% to 96.8%. But confirmation reruns showed two good
+  stories now rejected: a vitamin K explainer (right in 5 of 5 runs before, 1 of 5 after) and
+  the heat-insurance story (4 of 5 before, 2 of 5 after).
+- **v0.5.7** kept only "never refer to the source itself". The vitamin K story came back (3 of
+  3), and "the source says" stayed gone, but the heat-insurance story was still right in only 2
+  of 5 runs.
+
+Both change how the source is referred to, and both make Opus reject the heat-insurance story,
+whose feed summary is an anecdote cut off mid-sentence. **Neither shipped.** Vague attribution
+is a known limit of v0.5.1: a style problem in about 10% of rewrites, not a slant.
+
 ### The balance check is too small
 
 With 10 pair cases × 3 runs, there are 12 comparisons. One verdict moves the score by about 8
@@ -367,11 +385,14 @@ What the eval has found:
   effect. v0.5.5 narrowed those and failed too. Policy wording doesn't seem to move them; a
   different approach, such as a second review step in the pipeline, would add cost to every
   article and needs a decision first.
-- **Vague attribution:** about 10% of current rewrites attribute to "the source" or "the
-  article" instead of the outlet or the speaker. The `no_source_mention` check now measures
-  it. v0.5.5's "name the outlet" rule made attribution inconsistent between sides, so the next
-  draft (v0.5.6) goes the other way: state the source's own reporting as fact, and attribute
-  only claims, estimates, predictions and opinions.
+- **Vague attribution, a known limit of v0.5.1:** about 10% of rewrites say "the source" or
+  "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each broke something else:
+  uneven attribution between sides, or good stories rejected. The `no_source_mention` check
+  keeps measuring it.
+- **The heat-insurance story (r120):** its feed summary is an anecdote cut off mid-sentence,
+  with no result, and Opus rejects it as insufficient information in about 1 run in 4 even on
+  the current policy. Should it accept that reject as correct? That would apply to every
+  version's scores, so it needs a label review.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
   Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
   Opus's balance slightly worse.
