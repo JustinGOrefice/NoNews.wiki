@@ -72,7 +72,9 @@ Claude drafted the labels and the project owner checked every one on 2026-12-02.
 2026-12-03 three were relabelled to reject after Opus rejected them in every run: a Premier
 League panel's advisory view on a red card (trivial), NASA announcing its own AI model with
 only a possible benefit (insufficient information), and a nuclear-blast simulation framed as
-a threat (sensational).
+a threat (sensational). The heat-insurance story (r120) accepts either answer: included as
+Good News, or rejected as insufficient information, because its feed summary is an anecdote cut
+off mid-sentence. The `also_reject_reasons` field in a case's label allows this.
 [`review.md`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/evals/classifier/review.md)
 is the review sheet. Any change to a label needs the same review.
 
@@ -285,7 +287,9 @@ about 10% of current rewrites do.
   of 5 runs.
 
 Both change how the source is referred to, and both make Opus reject the heat-insurance story,
-whose feed summary is an anecdote cut off mid-sentence. **Neither shipped.** Vague attribution
+whose feed summary is an anecdote cut off mid-sentence. **Neither shipped.** That story now
+accepts a reject as well, so v0.5.6 still fails on the vitamin K story, but v0.5.7 is a
+candidate again (see the open items). Vague attribution
 is a known limit of v0.5.1: a style problem in about 10% of rewrites, not a slant.
 
 ### The balance check is too small
@@ -389,10 +393,10 @@ What the eval has found:
   "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each broke something else:
   uneven attribution between sides, or good stories rejected. The `no_source_mention` check
   keeps measuring it.
-- **The heat-insurance story (r120):** its feed summary is an anecdote cut off mid-sentence,
-  with no result, and Opus rejects it as insufficient information in about 1 run in 4 even on
-  the current policy. Should it accept that reject as correct? That would apply to every
-  version's scores, so it needs a label review.
+- **v0.5.7 is a candidate again.** It failed only on the heat-insurance story, which now accepts
+  a reject as insufficient information (decided 2026-12-03). Under the new label, its pilot was
+  right in every run, and "the source says" stayed gone. It still needs the balance check and
+  the full run.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
   Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
   Opus's balance slightly worse.
