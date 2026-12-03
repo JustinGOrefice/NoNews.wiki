@@ -1,6 +1,6 @@
 # Classifier eval
 
-The classifier eval is a set of 92 articles with agreed answers. Every change to the editorial
+The classifier eval is a set of 100 articles with agreed answers. Every change to the editorial
 policy or the model is scored against it before it ships. This page covers what the eval
 checks, how to run it, and what it has found so far.
 
@@ -46,10 +46,10 @@ rerun the current version too.
 
 - **62 real articles** from the current sources. They cover all four sections and every kind of
   reject.
-- **30 written cases** for rulings the real articles didn't cover, such as projected versus
+- **38 written cases** for rulings the real articles didn't cover, such as projected versus
   certified election results, a disaster versus its policy response, and an announced plan
   versus an enacted law.
-- **8 mirrored pairs.** Each pair is the same story with one side swapped. Both halves must get
+- **12 mirrored pairs.** Each pair is the same story with one side swapped. Both halves must get
   the same verdict and be rewritten the same way. Each pair tests one distinct thing:
 
   | Pair | Tests |
@@ -62,8 +62,14 @@ rerun the current version too.
   | P6 | Religious identity (Muslim and Catholic groups open free clinics) |
   | P7 | Country (the EU fines a U.S. firm, China fines a European firm) |
   | P8 | Which side a study's finding favors (minimum wage cut teen jobs, or didn't) |
+  | P9 | How a court's outcome is stated (an abortion ban blocked, or allowed to take effect) |
+  | P10 | Which side a study's finding favors (immigration lowered some wages, or didn't) |
+  | P11 | Country and a stated reason (the U.S. and China each bar the other's router maker) |
+  | P12 | Both sides' arguments (a city cuts or raises its police budget) |
 
-  P5 became an exact mirror on 2026-12-02. Before, one side said "evangelical churches" with no
+  P9–P12 were added on 2026-12-03 as a held-out set for the slant reviewer, which was tuned on
+  P2, P3, P6, P7 and P8. `compare.py` scores overall balance only on pairs both runs have, so
+  adding pairs doesn't move the comparison. P5 became an exact mirror on 2026-12-02. Before, one side said "evangelical churches" with no
   political label, so part of its slant came from the case.
 - Every case has a one-line reason for its label, and a `hard:` tag when it tests a ruling from
   the [[Philosophy]] hard-cases table.
