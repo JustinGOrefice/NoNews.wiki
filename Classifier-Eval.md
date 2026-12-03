@@ -254,6 +254,22 @@ tested on Opus only, with the judge on the subscription.
 **v0.5.3 was not shipped.** It fails the release rule on balance, and the Sonnet half of the
 test was skipped. The branch is kept locally.
 
+### Policy v0.5.5: narrower headlines and why_it_matters (not shipped)
+
+v0.5.5 tried a different kind of rule for the slants. Instead of naming wording to avoid, it
+narrowed the two places they appear: one fact per headline with the source's verb, and a
+why_it_matters that states what changes now with no hedges, appeals or unnamed benefits. It
+also asked for attribution to the outlet or speaker instead of "the source".
+
+Balance was 40% against 44%, and it **failed the release rule**: P5 went from 5/5 to 1/5. The
+headlines were identical, but Opus wrote "Good News Network reports…" on one side and stated
+the same fact plainly on the other. The attribution rule removed "the source says" but made
+attribution inconsistent. P7 improved from 0/5 to 2.5/5. P2 and P8 stayed at 0/5, with "Study
+links" back in 3 of 5 runs. The full run wasn't done.
+
+This was the fourth policy draft aimed at the slants (v0.5.2–v0.5.5). Each fixed something and
+missed or broke something else.
+
 ### The balance check is too small
 
 With 10 pair cases × 3 runs, there are 12 comparisons. One verdict moves the score by about 8
@@ -341,18 +357,21 @@ What the eval has found:
 
 ## Open items
 
-- **Four consistent slants on the current policy** (see the balance baseline): the gun-ruling
+- **Four consistent slants on the current policy, known limits of v0.5.1** (see the balance baseline): the gun-ruling
   effect (P2), the EU and China fines (P7), the minimum wage finding (P8), and the religious
   label in the clinic headlines (P6). P8 leans one way every time: the finding that favours
   minimum wage critics is the one softened. Two targeted rules (v0.5.3, v0.5.4) each fixed the
   exact wording they named, and the slant moved elsewhere. A general "mirror check" (v0.5.2:
   imagine the sides swapped and write it the same way) didn't help either. The slants sit in
   two places, which facts go in the headline and how plainly why_it_matters states the
-  effect, so the next attempt (v0.5.5) narrows those instead: one fact per headline, and
-  why_it_matters states what changes now, with no hedges, appeals or next steps.
+  effect. v0.5.5 narrowed those and failed too. Policy wording doesn't seem to move them; a
+  different approach, such as a second review step in the pipeline, would add cost to every
+  article and needs a decision first.
 - **Vague attribution:** about 10% of current rewrites attribute to "the source" or "the
   article" instead of the outlet or the speaker. The `no_source_mention` check now measures
-  it. The policy still needs a rule.
+  it. v0.5.5's "name the outlet" rule made attribution inconsistent between sides, so the next
+  draft (v0.5.6) goes the other way: state the source's own reporting as fact, and attribute
+  only claims, estimates, predictions and opinions.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
   Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
   Opus's balance slightly worse.
