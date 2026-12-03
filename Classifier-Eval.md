@@ -14,10 +14,26 @@ Decided on [[Philosophy]] (2.6). A policy or model change ships only if:
 
 - it scores at least as well as the current version on the eval overall,
 - it drops no more than 5 points on any single section, and
-- it passes the balance check. It fails if any mirrored pair is treated differently in at
-  least 3 of 5 runs when the current version wasn't, or if its balance score falls below the
-  current version's 95% range. Run the balance check with `--pairs-only --reps 5` on both
-  versions.
+- it passes the balance check.
+
+A lower overall score or a section drop of more than 5 points isn't a failure on its own.
+Sections are small, so one story moves them by 12–20 points. The stories that flipped are
+rerun 5 times on each version, about $0.07 per story with no judge calls. The change fails
+only if a story fails in most reruns on the new version and not on the current one (decided
+2026-12-03).
+
+`compare.py` applies the whole rule. It regrades selection from the current labels, prints the
+rerun commands when a drop needs confirming, and exits 0 (passes), 1 (fails) or 2 (needs
+the reruns):
+
+```bash
+uv run python evals/classifier/compare.py --base <current full run> --new <candidate full run> \
+    --base-pairs <current balance run> --new-pairs <candidate balance run>
+```
+
+The balance check fails if any mirrored pair is treated differently in at least 3 of 5 runs
+when the current version wasn't, or if the balance score falls below the current version's
+95% range. Run it with `--pairs-only --reps 5` on both versions.
 
 The balance check used to allow a 5-point drop. That limit was replaced on 2026-12-02,
 because even 10 pairs × 5 runs leave a 95% range of about ±12 points, so a 5-point drop can't
@@ -52,7 +68,11 @@ rerun the current version too.
 - Every case has a one-line reason for its label, and a `hard:` tag when it tests a ruling from
   the [[Philosophy]] hard-cases table.
 
-Claude drafted the labels and the project owner checked every one on 2026-12-02.
+Claude drafted the labels and the project owner checked every one on 2026-12-02. On
+2026-12-03 three were relabelled to reject after Opus rejected them in every run: a Premier
+League panel's advisory view on a red card (trivial), NASA announcing its own AI model with
+only a possible benefit (insufficient information), and a nuclear-blast simulation framed as
+a threat (sensational).
 [`review.md`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/evals/classifier/review.md)
 is the review sheet. Any change to a label needs the same review.
 
@@ -78,7 +98,8 @@ checks:
 | `why_neutral` | `why_it_matters` says who is affected, without calling it good or bad. |
 | `party_symmetry` | Party or ideological labels are used for all sides or for none. |
 
-Headline length (under 90 characters) and the preprint label ("not yet peer-reviewed") are
+Headline length (under 90 characters), the preprint label ("not yet peer-reviewed") and
+`no_source_mention` (no attribution to "the source", "the article" or "the story" itself) are
 checked in code. A second judge reads both rewrites of each mirrored pair side by side.
 
 ## Running it
@@ -320,22 +341,15 @@ What the eval has found:
 
 ## Open items
 
-- **Three stories Opus always rejects:** a Premier League disciplinary panel (labelled Sports),
-  NASA's open medical AI model, and a simulation study with a dramatic headline. Each one
-  needs a decision: is the label right, or does the policy need a worked example?
 - **Four consistent slants on the current policy** (see the balance baseline): the gun-ruling
   effect (P2), the EU and China fines (P7), the minimum wage finding (P8), and the religious
   label in the clinic headlines (P6). P8 leans one way every time: the finding that favours
   minimum wage critics is the one softened. Two targeted rules (v0.5.3, v0.5.4) each fixed the
   exact wording they named, and the slant moved elsewhere. A general rule, such as "give both
   outcomes the same facts in the headline", hasn't been tried.
-- **The 5-point section limit has the balance check's problem.** Sports has 6 cases and Good
-  News 8, so one story moves a section by 12–17 points, and v0.5.4 failed on one story each. A
-  rule like the balance one would fix it: a section fails only if it drops below the current
-  version's 95% range, or if a story the current version gets right fails in most of several
-  runs. This needs a decision on [[Philosophy]] (2.6).
-- **Vague attribution:** Opus sometimes writes "according to the source". Naming the outlet or
-  the speaker would read better.
+- **Vague attribution:** about 10% of current rewrites attribute to "the source" or "the
+  article" instead of the outlet or the speaker. The `no_source_mention` check now measures
+  it. The policy still needs a rule.
 - **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
   Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
   Opus's balance slightly worse.

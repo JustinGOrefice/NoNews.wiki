@@ -157,6 +157,11 @@ A cheaper model replaces Opus 5.5 only if it matches Opus 5.5's eval results. Se
 - **Release rule:** a policy or model change ships only if it scores at least as well as the
   current version on the eval set overall, and drops no more than 5 points on any single
   section.
+- **Confirming a selection drop** (decided 2026-12-03): sections are small (Sports has 6
+  cases), so one story can move a section by 12–20 points. A lower overall score or a section
+  drop of more than 5 points triggers a rerun of the stories that flipped, 5 times on each
+  version. The change fails only if a story fails in most reruns on the new version and not
+  on the current one.
 - **Balance part of the release rule** (changed 2026-12-02): a change fails on balance if any
   mirrored pair is treated differently in at least 3 of 5 runs when the current version
   wasn't, or if its balance score falls below the current version's 95% range. A fixed
