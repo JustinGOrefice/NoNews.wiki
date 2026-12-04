@@ -23,6 +23,10 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    ([#62](https://github.com/JustinGOrefice/NoNews/pull/62)): Docker Compose on a small VPS, with
    HTTPS, ingest every 30 minutes and nightly backups copied off the server. See [[Hosting]].
    Still to do: buy the domain, create the server and run the first deploy.
+   - **Resume batches after a restart:** restarting the worker during an ingest (for example, to
+     deploy) abandons the batch it was waiting on. The articles are classified again on the next
+     run, but the abandoned batch is still billed. Saving each submitted batch's id would let the
+     next run collect its results instead. Until then, deploy between runs ([[Hosting]]).
 5. ~~Merge the same story when several sources cover it.~~ **Done**
    ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)): see [[How It Works]].
 6. Link Decisions stories to the primary document (bill text, ruling, rule). **Done for U.S.
