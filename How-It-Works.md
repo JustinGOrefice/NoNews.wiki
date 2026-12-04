@@ -38,10 +38,17 @@
      wording, using only what the article says.
    - **Pick:** the searches run against the official database, and a second call picks the
      exact document, or none. An unsure match gets no link, not a guess.
-   - **Databases:** the Federal Register is live
-     ([#48](https://github.com/JustinGOrefice/NoNews/pull/48)). Congress.gov (bills) and
-     CourtListener (federal rulings) come next and need API keys. State, local and foreign
-     decisions get no link for now.
+   - **Databases:**
+     - the Federal Register for rules and executive orders
+       ([#48](https://github.com/JustinGOrefice/NoNews/pull/48));
+     - Congress.gov for bills ([#49](https://github.com/JustinGOrefice/NoNews/pull/49)). The
+       candidates include every bill that just passed both chambers, because an enacted
+       bill's title can say nothing about it;
+     - CourtListener for federal court rulings (#49). New opinions can take a few days to
+       appear there.
+
+     The last two need keys (see [[Backend Setup]]). State, local and foreign decisions get no
+     link for now.
    - **Retries:** a rule is often published days after the news, so a story not found is
      searched again daily for a week.
 6. **Feed**: the API shows only included stories with substance ≥ 3 and sensationalism ≤ 2.

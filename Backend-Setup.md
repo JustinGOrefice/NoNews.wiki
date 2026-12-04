@@ -12,6 +12,19 @@ uv run nonews -v ingest                    # fetch feeds and classify new articl
 uv run nonews serve                        # API on http://localhost:8000
 ```
 
+## Keys for primary-document links
+
+Decisions stories link to the official document they come from (see [[How It Works]]). The
+Federal Register needs no key. The other two databases are used once their keys are set:
+
+| Database | Documents | Key | Where to get it |
+|---|---|---|---|
+| Congress.gov (and GovInfo) | U.S. bills | `CONGRESS_API_KEY` | https://api.congress.gov/sign-up/ (free; emailed) |
+| CourtListener | Federal court rulings | `COURTLISTENER_TOKEN` | Free account at courtlistener.com; the token is in your profile |
+
+Put them in `backend/.env`, one `NAME=value` per line. `nonews` reads that file at startup, and
+git ignores it. A variable already set in your shell wins over the file.
+
 ## Options
 
 - `uv run nonews ingest --fetch-only`: fetch and store without calling Claude (free).
@@ -22,6 +35,8 @@ uv run nonews serve                        # API on http://localhost:8000
   sends all articles as one batch, at half the cost; most batches finish in a few minutes, a few
   take up to an hour, and `ingest` waits (with `-v` it logs the batch id). A batch still running
   after 3 hours is cancelled and its articles are classified on the next run.
+- `NONEWS_MATCH_MODEL`, `NONEWS_DOC_MODEL`: the models for merging stories and finding
+  documents (default `claude-haiku-5-5` for both).
 - `NONEWS_REVIEW=0`: skip the slant reviewer, a second call that checks each included rewrite
   for even-handedness (see [[Classifier Eval]]). It adds about $0.011 per included story.
 
