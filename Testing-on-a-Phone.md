@@ -13,3 +13,11 @@ server and the backend:
 
 Expo Go only includes its bundled native modules. After adding a library with native code, you
 need a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+
+## Testing the daily digest
+
+The daily digest (About tab) is a local notification, which works in Expo Go. The new icon,
+splash screen and status-bar icon don't: they appear only in a development or store build.
+To check the reminder without waiting for a full day, temporarily add a time a minute or two ahead to
+`DIGEST_TIMES` in `app/src/lib/digest.ts`, pick it, and leave the app. On Android the time is
+approximate and can be a few minutes late. There's no digest on web.

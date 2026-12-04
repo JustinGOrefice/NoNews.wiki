@@ -26,8 +26,11 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    [#48](https://github.com/JustinGOrefice/NoNews/pull/48)), bills (Congress.gov) and federal
    court rulings (CourtListener, [#49](https://github.com/JustinGOrefice/NoNews/pull/49)). State,
    local and foreign documents aren't linked yet.
-7. App polish: icon and splash screen, saved stories, "report a problem" button, and an
-   optional daily digest notification.
+7. ~~App polish: icon and splash screen, saved stories, "report a problem" button, and an
+   optional daily digest notification.~~ **Done**: "report a problem" ([#51](https://github.com/JustinGOrefice/NoNews/pull/51)),
+   saved stories kept on the device ([#52](https://github.com/JustinGOrefice/NoNews/pull/52)), the "horizon" icon and
+   splash ([#53](https://github.com/JustinGOrefice/NoNews/pull/53)), and an opt-in daily digest, a local
+   reminder at a time the reader picks, phones only ([#54](https://github.com/JustinGOrefice/NoNews/pull/54)).
 8. ~~**Before launch** (decided on [[Philosophy]]): a "Why is this here?" view on each story,
    published corrections, and the "NoNews never optimizes for engagement" commitment on the
    About tab.~~ **Done** ([#50](https://github.com/JustinGOrefice/NoNews/pull/50)). Still to do: an
