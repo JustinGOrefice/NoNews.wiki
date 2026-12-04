@@ -156,6 +156,16 @@ uv run python evals/classifier/report.py                            # writes .cl
   on the API.
 - **Versions:** each run gets its own name (`baseline`, `v1`, `v2`, …). A `change.md` in that
   folder says what changed.
+- **Parallel work:** give each workstream a tag, such as `npu` or `slant`, and let the runner
+  pick the number. `--variant new-npu` creates the next free `v<N>-npu` and prints its name.
+  To resume, pass that name (`--variant v73-npu`). The next number is checked against:
+  - this checkout;
+  - other git worktrees;
+  - every fetched branch.
+
+  A file lock keeps concurrent runs in the same checkout apart. Even when two workstreams land
+  on the same number, their tags keep their folders separate. This replaces picking numbers by
+  hand, which is how #40 and #41 both ended up writing `v53`.
 - **Approval:** the runner won't start until you approve the harness, and again whenever the
   runner, judge, cases or lockfile change. This stops grading from changing without anyone
   noticing.
