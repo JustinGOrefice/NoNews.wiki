@@ -22,7 +22,18 @@ Federal Register needs no key. The other two databases are used once their keys 
 | Congress.gov (and GovInfo) | U.S. bills | `CONGRESS_API_KEY` | https://api.congress.gov/sign-up/ (free; emailed) |
 | CourtListener | Federal court rulings | `COURTLISTENER_TOKEN` | Free account at courtlistener.com; the token is in your profile |
 
-Put them in `backend/.env`, one `NAME=value` per line. `nonews` reads that file at startup, and
+## Key for state laws (local decisions)
+
+Readers who choose a U.S. state see the laws it enacts (see [[How It Works]]). They come from
+[Open States](https://openstates.org/) and need a free key: create an account, then request an
+API key in your profile. Set it as `OPENSTATES_API_KEY`. Without it, ingest skips state laws.
+
+The free tier allows only a few requests a minute (six in 30 seconds already hit the limit), so
+ingest spaces requests 12 seconds apart: a pass over all 50 states and D.C. takes about 11 minutes.
+Each state is asked at most every 6 hours, however often ingest runs. After a rate limit, the
+remaining states wait for the next run.
+
+Put the keys in `backend/.env`, one `NAME=value` per line. `nonews` reads that file at startup, and
 git ignores it. A variable already set in your shell wins over the file.
 
 ## Corrections (the NoNews editor)

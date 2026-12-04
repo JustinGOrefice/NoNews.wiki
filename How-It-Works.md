@@ -10,6 +10,14 @@
 1. **Sources** ([`backend/src/nonews/sources.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/sources.py)): a short
    allowlist. Nothing comes from social media or aggregators. Limiting sources is the main
    defence against misinformation.
+   - **State laws** ([`states.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/states.py)):
+     each state legislature is a local source, read from Open States. Only bills that became
+     law (signed, or law without a signature) count. They are shown only to readers in that
+     state, and never merge with national stories.
+   - **Local screen** ([`local_screen.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/local_screen.py)):
+     states enact thousands of routine laws (naming roads, designating days). Title rules
+     drop the obvious ones for free, and a Haiku 5.5 yes/no check passes only laws that may
+     matter to many people to the classifier. When unsure, it passes them.
 2. **Prefilter** ([`prefilter.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/prefilter.py)): cheap keyword rules reject
    obvious noise ("slams", "red carpet") before any AI call.
 3. **Classifier** ([`classify.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/classify.py)): Claude (`claude-opus-5-5`)

@@ -9,7 +9,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    end ("You're caught up").~~ **Done**: interest tags in the classifier ([#55](https://github.com/JustinGOrefice/NoNews/pull/55)),
    following and feeds that end in the app ([#56](https://github.com/JustinGOrefice/NoNews/pull/56)). See [[Personalization]].
    Feedback beyond "see less" is done too ([#58](https://github.com/JustinGOrefice/NoNews/pull/58)).
-   Still open: local decisions (state legislatures and city councils as sources).
+   Local decisions, first step: laws enacted by state legislatures, shown to readers in that
+   state ([#63](https://github.com/JustinGOrefice/NoNews/pull/63)). Still open: city councils.
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
    ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (112 since the balance pairs were extended).
    It measured policies v0.4, v0.5.1, v0.5.4 and v0.5.8 (with the slant reviewer) before they shipped. See [[Classifier Eval]]. Next steps:

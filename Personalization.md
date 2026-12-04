@@ -31,6 +31,10 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
   something the reader follows or their region; (3) everything else; (4) stories only about
   things they see less of. Within each group, newest first. A reader in a U.S. state also gets
   national stories first.
+- **Local decisions** ([#63](https://github.com/JustinGOrefice/NoNews/pull/63)): a reader who chooses a U.S. state also gets the laws it enacts in
+  Decisions. No one else sees them in a feed, though a direct link works for anyone. They come
+  from Open States, pass a cheap screen (title rules, then Haiku), then the classifier, which
+  judges their substance for that state (policy v0.6.1). City councils come later.
 - **Where readers choose:** the Your interests screen (from About, and a one-time card at the top
   of the feeds), and the topic, sport and team chips on every story page. Teams are followed
   only from stories.
@@ -55,7 +59,7 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
 - **Onboarding picker**: choose topics, sports and teams, and a location. Store it on the
   device, with no account needed.
 - **Follow a topic or team** from any story's tags.
-- **Local Decisions**: state legislatures and city councils, through primary sources.
+- **Local Decisions**: city councils (state laws are done).
 - **Ranking** within a section: blend recency, the classifier's `substance` score, and the
   reader's topic matches. Keep the formula simple and explainable ("Why am I seeing this?").
 - **Variety**: guarantee some stories from outside the reader's interests (the "interesting"
