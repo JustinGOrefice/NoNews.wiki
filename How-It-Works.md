@@ -1,9 +1,9 @@
 # How it works
 
 ```
- 15 allowlisted RSS feeds ──► fetch & dedupe ──► keyword prefilter ──► Claude classifier ──► merge stories ──► SQLite ──► API ──► app
- (primary sources, public     (canonical URLs,    (drops obvious         (section, reject reason,  (same event from
-  broadcasters, science,       same headline)      celebrity/drama)       neutral rewrite, scores)  several sources)
+ 15 allowlisted RSS feeds ──► fetch & dedupe ──► keyword prefilter ──► Claude classifier ──► merge stories ──► link documents ──► SQLite ──► API ──► app
+ (primary sources, public     (canonical URLs,    (drops obvious         (section, reject reason,  (same event from   (the rule, bill or
+  broadcasters, science,       same headline)      celebrity/drama)       neutral rewrite, scores)  several sources)   ruling itself)
   sports)
 ```
 
@@ -30,7 +30,21 @@
    - **Local runs:** with Ollama, only near-identical wording merges.
    - **Checked:** on 63 hand-labelled cases from a live fetch, the Haiku check got 62 right with
      no false merges ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)).
-5. **Feed**: the API shows only included stories with substance ≥ 3 and sensationalism ≤ 2.
+5. **Primary documents** ([`documents.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/documents.py)):
+   each Decisions story links to the official document behind it, so readers can check it
+   themselves.
+   - **Identify:** a Haiku 5.5 call names the kind of document (federal rule, executive
+     order, bill, federal court ruling, or other) and writes short searches in its formal
+     wording, using only what the article says.
+   - **Pick:** the searches run against the official database, and a second call picks the
+     exact document, or none. An unsure match gets no link, not a guess.
+   - **Databases:** the Federal Register is live
+     ([#48](https://github.com/JustinGOrefice/NoNews/pull/48)). Congress.gov (bills) and
+     CourtListener (federal rulings) come next and need API keys. State, local and foreign
+     decisions get no link for now.
+   - **Retries:** a rule is often published days after the news, so a story not found is
+     searched again daily for a week.
+6. **Feed**: the API shows only included stories with substance ≥ 3 and sensationalism ≤ 2.
    - **The lead version:** each story is led by a primary source when there is one, then the
      most substantive version, then the earliest.
    - **Other versions:** listed as "Also reported by", if they meet the same bar. That gives

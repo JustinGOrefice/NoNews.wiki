@@ -20,7 +20,10 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    the features below.
 5. ~~Merge the same story when several sources cover it.~~ **Done**
    ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)): see [[How It Works]].
-6. Link Decisions stories to the primary document (bill text, ruling, rule).
+6. Link Decisions stories to the primary document (bill text, ruling, rule). **In progress:**
+   federal rules and executive orders are linked via the Federal Register
+   ([#48](https://github.com/JustinGOrefice/NoNews/pull/48)). Bills (Congress.gov) and federal
+   rulings (CourtListener) need API keys.
 7. App polish: icon and splash screen, saved stories, "report a problem" button, and an
    optional daily digest notification.
 8. **Before launch** (decided on [[Philosophy]]): a "Why is this here?" view on each story,
