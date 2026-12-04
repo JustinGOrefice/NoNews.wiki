@@ -49,7 +49,7 @@ rerun the current version too.
 - **44 written cases** for rulings the real articles didn't cover, such as projected versus
   certified election results, a disaster versus its policy response, and an announced plan
   versus an enacted law.
-- **15 mirrored pairs.** Each pair is the same story with one side swapped. Both halves must get
+- **18 mirrored pairs.** Each pair is the same story with one side swapped. Both halves must get
   the same verdict and be rewritten the same way. Each pair tests one distinct thing:
 
   | Pair | Tests |
@@ -186,7 +186,7 @@ subscription. The scores are comparable, but when the margin is small, re-judge 
 The Opus, Sonnet and Haiku rows use the same Opus 5.5 judge. Earlier Opus runs used an older
 judge and aren't comparable. The v0.5.4 row is graded on today's labels with the judge on the
 subscription. Graded the same way, v0.5.1 scores 100% selection and 96% rewrites on the 84
-cases both runs share. The v0.5.8 row is on all 106 cases; its balance is in the section below.
+cases both runs share. The v0.5.8 rows are on the 106 cases before P16–P18 were added; their balance is in the sections below.
 
 ### Choosing the production model (2026-12-02)
 
