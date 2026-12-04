@@ -175,12 +175,13 @@ subscription. The scores are comparable, but when the margin is small, re-judge 
 | Opus 5.5 | v0.5.1 | 97% | 93% | 100% | 98% |
 | Sonnet 5.5 | v0.5.1 | 98% | 95% | 100% | 97% |
 | Haiku 5.5 | v0.5.1 | 94% | 88% | 100% | 96% |
-| **Opus 5.5** | **v0.5.4 (current)** | **99%** | **98%** | **100%** | **97%** |
+| Opus 5.5 | v0.5.4 | 99% | 98% | 100% | 97% |
+| **Opus 5.5** | **v0.5.8 + reviewer r5 (current)** | **99%** | **98%** | **100%** | **96%** |
 
 The Opus, Sonnet and Haiku rows use the same Opus 5.5 judge. Earlier Opus runs used an older
 judge and aren't comparable. The v0.5.4 row is graded on today's labels with the judge on the
 subscription. Graded the same way, v0.5.1 scores 100% selection and 96% rewrites on the 84
-cases both runs share.
+cases both runs share. The v0.5.8 row is on all 106 cases; its balance is in the section below.
 
 ### Choosing the production model (2026-12-02)
 
@@ -318,7 +319,7 @@ Two runs of the *same* story, judged as if they were a mirrored pair, were judge
 score about 75% on the balance check, not 100%. The current policy's 36–43% is well below that,
 so most of the gap is real slant.
 
-### The slant reviewer (in testing)
+### The slant reviewer (shipped 2026-12-03)
 
 Four policy-wording drafts didn't fix the slants, because each one moved somewhere else. The
 next approach is a second Claude call that checks each included rewrite against seven fixed
@@ -326,8 +327,9 @@ standards and corrects it: the effect stated plainly, every direct effect named,
 certainty kept, one result per headline, no identity labels in headlines, one-sided reactions
 left out, and the deciding body named rather than just the country. It sees one story at a
 time, so it uses standards that hold for every story. It never changes inclusion. It's in the
-pipeline behind `NONEWS_REVIEW=1` ([#34](https://github.com/JustinGOrefice/NoNews/pull/34)),
-and `run_eval.py --review` tests it.
+pipeline ([#34](https://github.com/JustinGOrefice/NoNews/pull/34)) and on by default since
+[#36](https://github.com/JustinGOrefice/NoNews/pull/36) (`NONEWS_REVIEW=0` turns it off).
+`run_eval.py --review` tests it.
 
 Prototype results, on stored rewrites with the judge on the subscription:
 
@@ -340,6 +342,48 @@ On the held-out pairs, the remaining fails were choices that are fine within one
 made differently on each side: naming the U.S. agency but just "China", and mentioning a
 budget trade-off on one side only. Two fixed rules for those were added to the v0.5.8 draft
 and the reviewer.
+
+### Policy v0.5.8 + reviewer r5 (shipped 2026-12-03)
+
+v0.5.8 adds three fixed rules to v0.5.4: no religious, political or ideological labels in
+headlines; name the body that decided the same way for every country; and when a decision
+moves money from one thing to another, the headline names both sides. It shipped together with
+the reviewer ([#36](https://github.com/JustinGOrefice/NoNews/pull/36)).
+
+Balance, 14 mirrored pairs, 5 runs each:
+
+| Pairs | v0.5.4 | v0.5.8 + reviewer r3 | v0.5.8 + reviewer r5 |
+| --- | --- | --- | --- |
+| All 14 | 26% | 46% | **49%** |
+| P1–P8 (tuned on) | 43% | 47% | 60% |
+| P9–P15 (held out) | 10% | 44% | 37% |
+| P3 | 2.5/5 | 2/5 (fails the rule) | 4/5 |
+
+Selection was unchanged (98.9% on the 92 cases both runs share). It passes the release rule.
+The r5 balance numbers come from replaying the reviewer on the stored r3-run classifications,
+so the two reviewer columns differ only in the reviewer.
+r5 gained on the tuned pairs and lost some on the held-out ones, mostly P10 (3.5/5 to 1.5/5:
+verb choices in "why it matters", such as "cut" against "lowered"). Held-out balance is still
+nearly four times v0.5.4's.
+
+Two reviewer drafts in between are worth remembering:
+
+- **r3 copied the summary into "why it matters"** on stories that aren't decisions or findings
+  (a seahorse sighting, an archaeology find), because standard 1 asked every story for "what is
+  now required or allowed". r4 limited standard 1 to decisions and findings.
+- **r4 added facts.** It told corrections to say "who is affected", so the reviewer invented
+  affected groups the source never named ("their families", "app developers in the EU") and
+  dropped hedges. Unfaithful rewrites went from 6 to 12 of 44. r5 names only the people, groups
+  and places the source names and keeps its hedges: 7 of 44, about v0.5.4's level. Of the
+  rewrites r5 corrected, 2 of 36 were unfaithful, against 8 of 31 for r4.
+
+P9 (the abortion ruling: the legal holding on one side, the effect on the other) and P15 (rent
+control: different headline scope) stay at 0/5. A reviewer that sees one story can't see them.
+
+The reviewer costs about $0.011 per included story, about 1.5 times a classification. With
+batch classification ([#35](https://github.com/JustinGOrefice/NoNews/pull/35), on by default,
+half price), ingest costs about $5–6 per 1,000 articles, against about $6.50 for v0.5.4 with one
+call per article.
 
 ### The balance check is too small
 
@@ -448,9 +492,9 @@ What the eval has found:
   exact wording they named, and the slant moved elsewhere. A general "mirror check" (v0.5.2:
   imagine the sides swapped and write it the same way) didn't help either. The slants sit in
   two places, which facts go in the headline and how plainly why_it_matters states the
-  effect. v0.5.5 narrowed those and failed too. Policy wording doesn't seem to move them; a
-  different approach, such as a second review step in the pipeline, would add cost to every
-  article and needs a decision first.
+  effect. v0.5.5 narrowed those and failed too. Policy wording doesn't seem to move them. The
+  slant reviewer (v0.5.8 + r5) took balance from 26% to 49%; P9 and P15 are still 0/5. The
+  realistic ceiling is about 75% (the noise floor).
 - **Vague attribution, a known limit of the current policy:** about 10% of rewrites say "the source" or
   "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each failed on something
   else: uneven attribution between sides, good stories rejected, or a balance pair. The `no_source_mention` check

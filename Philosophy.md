@@ -216,6 +216,13 @@ certainty. A study the source says "found" something "finds" it, not "links" or 
 no hedge the source doesn't use is added, whichever side the result favours. It fixed the
 minimum wage headline that softened only the finding against minimum wage increases.
 
+Policy v0.5.8 (shipped 2026-12-03) adds three rules: no religious, political or ideological
+labels in headlines; name the deciding body the same way for every country ("China's Ministry
+of Commerce", not "China"); and when a decision moves money from one thing to another, the
+headline names both sides. A second Claude call, the slant reviewer, then checks each included
+rewrite against seven fixed standards and corrects it, without changing what gets in. Together
+they nearly doubled the balance score on the mirrored pairs.
+
 Still to come: a classifier field for the political actors in a story, so counts can be balanced
 (2.1).
 

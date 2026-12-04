@@ -17,6 +17,12 @@ uv run nonews serve                        # API on http://localhost:8000
 - `--per-source 15 --classify-limit 200`: cap how much one run fetches and classifies.
 - `NONEWS_EFFORT=medium`: more careful classification at higher cost (default `low`).
 - `NONEWS_DB=path/to/nonews.db`: database location (default `./nonews.db`).
+- `NONEWS_BATCH=0`: one Claude call per article, with results right away. By default `ingest`
+  sends all articles as one batch, at half the cost; most batches finish in a few minutes, a few
+  take up to an hour, and `ingest` waits (with `-v` it logs the batch id). A batch still running
+  after 3 hours is cancelled and its articles are classified on the next run.
+- `NONEWS_REVIEW=0`: skip the slant reviewer, a second call that checks each included rewrite
+  for even-handedness (see [[Classifier Eval]]). It adds about $0.011 per included story.
 
 ## Classifying with a local model (Ollama)
 
