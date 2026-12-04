@@ -576,6 +576,6 @@ What the eval has found:
 - **Should balance pairs get confirmation reruns, like sections?** One pair at 5 runs varies a
   lot (P3 on v0.5.1 has scored both 1/3 and 4/5), and v0.5.7 failed on P3 alone. If this is
   decided as a rule for future changes, v0.5.7 could be retested under it.
-- **Sonnet 5.5 at half the cost** is still an option if a later policy brings its balance up to
-  Opus's. Neither the worked example in v0.5.2 nor the notes in v0.5.3 did, and v0.5.3 made
-  Opus's balance slightly worse.
+- **Sonnet 5.5 is no longer a candidate.** Rechecked with the slant reviewer (r7), it failed
+  the release rule on selection, with 5 confirmed regressions: it rejects both clinic stories.
+  Batched Opus already costs about half what it did, so the saving Sonnet offered is mostly gone.

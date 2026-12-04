@@ -13,7 +13,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    - ~~Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5.~~ Done: Opus stays. Haiku failed
      selection. Sonnet, rechecked with the slant reviewer, failed selection too: it rejects both
      clinic stories. Batching already halves Opus's cost, to about $5–6 per 1,000 articles.
-   - Decide the three stories Opus always rejects.
+   - ~~Decide the three stories Opus always rejects.~~ Done: relabelled in
+     [#25](https://github.com/JustinGOrefice/NoNews/pull/25) (r003, r074, r132).
    - ~~Add more mirrored pairs.~~ Done: 18 pairs, each run 5 times.
 4. Host the backend (any small VM or container) and schedule `ingest`. Planned for after
    the features below.
