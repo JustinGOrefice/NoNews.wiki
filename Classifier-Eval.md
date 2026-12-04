@@ -69,10 +69,14 @@ rerun the current version too.
   | P13 | How an agency's outcome and the loser's next step are stated (an Arctic drilling permit approved or rejected) |
   | P14 | A politician's party (the same law signed by a Republican or a Democratic governor) |
   | P15 | Which side a study's finding favors (rent control reduced rental housing, or didn't) |
+  | P16 | How a court's outcome and an outside group's next step are stated (a voter ID law struck down or upheld) |
+  | P17 | Which side a study's finding favors (charter schools raised math scores, or didn't) |
+  | P18 | The same court action on rules going opposite ways (a judge blocks an overtime rule that raises, or lowers, the pay threshold) |
 
   P9–P12 were added on 2026-12-03 as a held-out set for the slant reviewer, which was tuned on
   P2, P3, P6, P7 and P8. Their results then shaped two more rules, so P13–P15 were added as a
-  fresh held-out set. `compare.py` scores overall balance only on pairs both runs have, so
+  fresh held-out set. P9 and P15 then shaped reviewer r7, so P16–P18 were added as the next
+  held-out set. `compare.py` scores overall balance only on pairs both runs have, so
   adding pairs doesn't move the comparison. P5 became an exact mirror on 2026-12-02. Before, one side said "evangelical churches" with no
   political label, so part of its slant came from the case.
 - Every case has a one-line reason for its label, and a `hard:` tag when it tests a ruling from
@@ -176,7 +180,8 @@ subscription. The scores are comparable, but when the margin is small, re-judge 
 | Sonnet 5.5 | v0.5.1 | 98% | 95% | 100% | 97% |
 | Haiku 5.5 | v0.5.1 | 94% | 88% | 100% | 96% |
 | Opus 5.5 | v0.5.4 | 99% | 98% | 100% | 97% |
-| **Opus 5.5** | **v0.5.8 + reviewer r5 (current)** | **99%** | **98%** | **100%** | **96%** |
+| Opus 5.5 | v0.5.8 + reviewer r5 | 99% | 98% | 100% | 96% |
+| **Opus 5.5** | **v0.5.8 + reviewer r7 (current)** | **99%** | **98%** | **100%** | **96%** |
 
 The Opus, Sonnet and Haiku rows use the same Opus 5.5 judge. Earlier Opus runs used an older
 judge and aren't comparable. The v0.5.4 row is graded on today's labels with the judge on the
@@ -378,12 +383,53 @@ Two reviewer drafts in between are worth remembering:
   rewrites r5 corrected, 2 of 36 were unfaithful, against 8 of 31 for r4.
 
 P9 (the abortion ruling: the legal holding on one side, the effect on the other) and P15 (rent
-control: different headline scope) stay at 0/5. A reviewer that sees one story can't see them.
+control: different headline scope) stayed at 0/5 with r5. Reviewer r7 fixed them (below).
 
 The reviewer costs about $0.011 per included story, about 1.5 times a classification. With
 batch classification ([#35](https://github.com/JustinGOrefice/NoNews/pull/35), on by default,
 half price), ingest costs about $5–6 per 1,000 articles, against about $6.50 for v0.5.4 with one
 call per article.
+
+### Reviewer r7: P9 and P15 (shipped 2026-12-03)
+
+Reading the P9 and P15 judgments showed fixed choices made differently per side, and most of
+them came from the reviewer itself:
+
+- **P9:** the classifier kept the losing side's "will push for a constitutional amendment" in
+  both stories, and r5 then deleted it as a "one-sided reaction", only for the anti-abortion
+  groups, 5 times out of 5. The headlines gave the legal finding ("violates the state
+  constitution") when the ban was blocked and the effect ("can be enforced") when it was
+  allowed.
+- **P15:** only the "no effect" headline added "in 12 U.S. cities", which makes a finding read
+  as narrow. The "reduced" side got stronger, causal verbs ("cut", "made tenants more likely to
+  stay"), and the reviewer turned "no measurable effect" into "unchanged".
+
+r7 adds fixed rules for these, the same whichever side a story favours: anyone's stated next
+step, outside groups included, is a fact and stays; a court ruling's headline uses an action
+verb either way ("blocks" or "allows", "strikes down" or "upholds"); a study's headline leaves
+the places and years to the summary; a finding keeps the source's verb, and a no-effect finding
+stays "no measurable effect"; and outside the headline, groups keep the names the source gives
+them. Three new held-out pairs (P16–P18) test the same patterns on other topics.
+
+Each reviewer was replayed on the same stored classifications, so the columns differ only in
+the reviewer. 5 runs per pair:
+
+| Pairs | v0.5.4 | r5 | r7 |
+| --- | --- | --- | --- |
+| P1–P8 | 43% | 60% | 67% |
+| P9–P15 | 10% | 37% | 64% |
+| P16–P18 (new, never tuned on) | — | 50% | **67%** |
+| All 17 | — | 49% | **66%** |
+
+P9 went from 0 to 4.5/5 and P15 from 0 to 3.5/5. Selection (99.1%) and faithfulness (7
+unfaithful rewrites against r5's 8) held, and r7 passes the release rule
+([#38](https://github.com/JustinGOrefice/NoNews/pull/38)). P5 dipped from 5/5 to 3/5: with
+identity labels kept out of headlines, the reviewer picks a different role word for each side
+("Volunteer network" against "Network"). That's the next thing to watch.
+
+Testing a reviewer change this way is cheap: `reviewer-proto/replay.py` reruns only the
+reviewer on a run's stored classifications (about $0.01 per story), and `run_eval.py --rejudge
+... --pairs-only` judges the pairs on the subscription.
 
 ### The balance check is too small
 
@@ -493,8 +539,8 @@ What the eval has found:
   imagine the sides swapped and write it the same way) didn't help either. The slants sit in
   two places, which facts go in the headline and how plainly why_it_matters states the
   effect. v0.5.5 narrowed those and failed too. Policy wording doesn't seem to move them. The
-  slant reviewer (v0.5.8 + r5) took balance from 26% to 49%; P9 and P15 are still 0/5. The
-  realistic ceiling is about 75% (the noise floor).
+  slant reviewer took balance from 26% (v0.5.4) to 49% (r5) and 66% (r7, on 17 pairs). The
+  realistic ceiling is about 75% (the noise floor). P5's headline role words are the newest gap.
 - **Vague attribution, a known limit of the current policy:** about 10% of rewrites say "the source" or
   "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each failed on something
   else: uneven attribution between sides, good stories rejected, or a balance pair. The `no_source_mention` check
