@@ -8,6 +8,10 @@ pre-commit install                 # runs checks on every commit and push
 cd app && npm run typegen          # Expo route types (fresh clones only)
 ```
 
+The app's pre-commit checks run `npm`, so Node 26 must be on the `PATH` where you commit. With
+nvm that's your default after `nvm alias default 26`. A git client that doesn't load your shell
+profile may not find it.
+
 ## Checks
 
 | What | Backend (`cd backend`) | App (`cd app`) |

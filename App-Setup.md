@@ -1,6 +1,9 @@
 # App setup
 
-Expo SDK 58 (React Native + TypeScript, Expo Router) for iOS, Android, and web.
+Expo SDK 58 (React Native + TypeScript, Expo Router) for iOS, Android, and web, on Node.js 26
+LTS. The Node version is pinned in `.nvmrc` at the repository root, and CI uses the same file.
+With [nvm](https://github.com/nvm-sh/nvm), `nvm install` and then `nvm use` in the repository
+pick it up.
 
 ```bash
 cd app

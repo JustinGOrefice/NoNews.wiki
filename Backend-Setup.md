@@ -1,6 +1,7 @@
 # Backend setup
 
-Python 3.12 + [uv](https://docs.astral.sh/uv/). The backend is the ingest pipeline, the Claude
+Python 3.15 + [uv](https://docs.astral.sh/uv/). The Python version is pinned in
+`backend/.python-version`, and `uv sync` downloads it if it isn't installed. The backend is the ingest pipeline, the Claude
 classifier, and a read-only FastAPI API.
 
 ```bash
