@@ -6,7 +6,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 1. **Editorial policy review** (planned): neutrality, source balance, section scope. See
    [[Editorial Policy Review]].
 2. **Personalization** (planned): topics, teams, and region, without filter bubbles. See
-   [[Personalization]].
+   [[Personalization]]. Includes feeds that end: "You're caught up" instead of loading more
+   forever ([[Philosophy]] 2.4).
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
    ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (112 since the balance pairs were extended).
    It measured policies v0.4, v0.5.1, v0.5.4 and v0.5.8 (with the slant reviewer) before they shipped. See [[Classifier Eval]]. Next steps:
