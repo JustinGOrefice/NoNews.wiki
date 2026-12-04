@@ -133,6 +133,19 @@ Readers can't verify neutrality by feel. They need to be able to inspect it.
 **Decided:** "Why is this here?" and published corrections come before launch. Public rejection
 statistics and balance counts come after launch, once the political-actor field (2.1) exists.
 
+**Built** ([#50](https://github.com/JustinGOrefice/NoNews/pull/50)):
+- **"Why is this here?"** on every story page: section, scores against the feed's bar, model,
+  policy version, and links to both policies and their history.
+- **Source revisions:** a published story whose feed item changes is reclassified from the new
+  text, and the earlier wording is kept. The change is shown publicly when the source added a
+  correction note.
+- **Editor corrections:** the editor can correct a rewrite (`nonews correct`) or withdraw a
+  story (`nonews retract`), with a public note and the earlier wording.
+- **No silent removals:** a story that's retracted or no longer meets the policy keeps its page,
+  with a banner.
+- **Corrections list:** every correction is listed on a Corrections page linked from About.
+- **About tab:** it states the engagement commitment (2.4).
+
 ### 2.6 A machine editor with human accountability
 
 A model makes every editorial call. That brings consistency and scale, but the model can make

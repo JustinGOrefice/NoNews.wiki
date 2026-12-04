@@ -27,9 +27,10 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    local and foreign documents aren't linked yet.
 7. App polish: icon and splash screen, saved stories, "report a problem" button, and an
    optional daily digest notification.
-8. **Before launch** (decided on [[Philosophy]]): a "Why is this here?" view on each story,
+8. ~~**Before launch** (decided on [[Philosophy]]): a "Why is this here?" view on each story,
    published corrections, and the "NoNews never optimizes for engagement" commitment on the
-   About tab.
+   About tab.~~ **Done** ([#50](https://github.com/JustinGOrefice/NoNews/pull/50)). Still to do: an
+   editor contact address (`EXPO_PUBLIC_EDITOR_EMAIL`).
 9. A political-actor field in the classifier, then monthly balance counts and topic
    silent-gap checks ([[Philosophy]] 2.1 and 2.3).
 10. Metrics that aren't engagement: weekly returning readers, "this was useful" taps, and the

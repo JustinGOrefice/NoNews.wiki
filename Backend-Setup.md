@@ -25,6 +25,18 @@ Federal Register needs no key. The other two databases are used once their keys 
 Put them in `backend/.env`, one `NAME=value` per line. `nonews` reads that file at startup, and
 git ignores it. A variable already set in your shell wins over the file.
 
+## Corrections (the NoNews editor)
+
+```bash
+uv run nonews correct ARTICLE_ID --note "The vote was 6-3, not 7-2." --summary "The council voted 6-3 ..."
+uv run nonews retract ARTICLE_ID --note "The source withdrew its report."
+```
+
+`correct` changes NoNews's headline, summary or why-it-matters (`--headline`, `--summary`,
+`--why`); `retract` takes the story out of the feed. Both publish the note and keep the earlier
+wording; nothing is changed silently. See them at `/v1/corrections` or on the app's Corrections
+page.
+
 ## Options
 
 - `uv run nonews ingest --fetch-only`: fetch and store without calling Claude (free).
