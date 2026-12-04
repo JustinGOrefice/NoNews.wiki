@@ -57,11 +57,14 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
       section, so following topics can't narrow the feed into a bubble.
     - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,
       it would only reorder a section and never hide stories.
-12. **Comprehensive unit and integration testing.** The backend has unit tests (about 96%
-    coverage); the app has none, and nothing tests the pieces together.
-    - **App unit tests:** a test setup for the Expo app (Jest with React Native Testing
+12. **Comprehensive unit and integration testing.** The backend has unit tests (about 97%
+    coverage), but nothing tests the pieces together yet.
+    - ~~**App unit tests:** a test setup for the Expo app (Jest with React Native Testing
       Library), starting with the logic that has none yet: personalization ranking, the feed's
-      window and "Show earlier stories", saved stories, and the daily digest setting.
+      window and "Show earlier stories", saved stories, and the daily digest setting.~~ **Done**
+      ([#67](https://github.com/JustinGOrefice/NoNews/pull/67)): 52 tests, 98% line coverage of the app's logic. They found two ranking bugs,
+      now fixed: "see less" on mixed stories, and the reason shown on national stories for state
+      readers.
     - **Backend integration tests:** the full ingest pipeline (fetch, prefilter and local screen,
       classify, merge, document links) against recorded responses from the real feeds and APIs
       (RSS, Open States, Federal Register, Congress.gov, CourtListener), then the API on the
