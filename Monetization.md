@@ -81,7 +81,9 @@ barely raises costs, so modest donations can cover a large audience.
 
 - Ko-fi, one-off and monthly. The button only appears on the About tab, never in the feed
   (PR #5).
-- Costs are tracked privately, against donations. A public "costs and funding" page was
+- Costs are tracked privately, against donations: `nonews costs` shows what each month's
+  Claude calls cost ([#60](https://github.com/JustinGOrefice/NoNews/pull/60); see
+  [[Backend Setup]]). A public "costs and funding" page was
   considered and dropped on 2026-12-04: the numbers aren't published.
 - **Store rules are the main risk.** Apple and Google treat donations to individuals differently
   from donations to registered nonprofits, and enforcement is uneven. The button is off in phone

@@ -44,6 +44,20 @@ uv run nonews resolve 12 --note "corrected"
 wording; nothing is changed silently. See them at `/v1/corrections` or on the app's Corrections
 page.
 
+## Readers' feedback, weekly metrics and costs (editor only)
+
+```bash
+uv run nonews feedback --days 7    # "this was useful", "not for me" and section-length answers
+uv run nonews metrics --weeks 8    # readers, returning readers, useful taps, report rate, by week
+uv run nonews costs --months 3     # what the Claude calls cost, by month, task and model
+```
+
+Feedback and check-ins are anonymous (see [[Personalization]] and [[Roadmap]] item 10). Costs
+are recorded during `ingest` from each Claude response's token counts, at the list prices in
+`backend/src/nonews/costs.py` (`PRICES`). Update those when Anthropic's prices change. Cost
+figures are private and never published or served by the API ([[Monetization]]). The Anthropic
+console is the actual bill; `nonews costs` splits it by what each call was for.
+
 ## Options
 
 - `uv run nonews ingest --fetch-only`: fetch and store without calling Claude (free).
