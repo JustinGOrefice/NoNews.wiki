@@ -1,4 +1,4 @@
-# Personalization (to design)
+# Personalization
 
 Goal: make each reader's feed feel relevant and interesting, without undermining what
 NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a design session.
@@ -10,6 +10,17 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
   the reader already believes. Every reader sees the same neutral write-up of a decision.
 - Some Decisions stay visible to everyone (major national laws and rulings), whatever the
   reader's settings, so personalization can't hide what matters.
+
+## Decided (2026-12-04)
+- **Reorder, never hide.** Followed interests move stories up within a section, and "see less"
+  moves them down. Nothing is removed, so there's no filter bubble, and the most significant
+  Decisions (substance 5) stay at the top. Cards say why: "Because you follow Climate".
+- **A fixed topic list** in the editorial policy, chosen by the classifier. The free-form tags
+  were too messy for a picker: 122 different tags on 87 eval stories.
+- **First version:** topics, sports leagues, teams, region (country, U.S. state), and following
+  or "see less" from any story's tags. Stored on the device only, with no account.
+- **Feeds end:** each section shows the last 3 days, then "You're caught up", with a "Show
+  earlier stories" button that loads one more page per tap.
 
 ## Ideas to evaluate
 - **Onboarding picker**: choose topics, sports and teams, and a location. Store it on the
