@@ -8,8 +8,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 2. ~~**Personalization**: topics, teams, and region, without filter bubbles, and feeds that
    end ("You're caught up").~~ **Done**: interest tags in the classifier ([#55](https://github.com/JustinGOrefice/NoNews/pull/55)),
    following and feeds that end in the app ([#56](https://github.com/JustinGOrefice/NoNews/pull/56)). See [[Personalization]].
-   Still open: local decisions (state legislatures and city councils as sources), and feedback
-   beyond "see less".
+   Feedback beyond "see less" is done too ([#58](https://github.com/JustinGOrefice/NoNews/pull/58)).
+   Still open: local decisions (state legislatures and city councils as sources).
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
    ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (112 since the balance pairs were extended).
    It measured policies v0.4, v0.5.1, v0.5.4 and v0.5.8 (with the slant reviewer) before they shipped. See [[Classifier Eval]]. Next steps:
@@ -40,6 +40,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 9. A political-actor field in the classifier, then monthly balance counts and topic
    silent-gap checks ([[Philosophy]] 2.1 and 2.3).
 10. Metrics that aren't engagement: weekly returning readers, "this was useful" taps, and the
-    report-a-problem rate.
+    report-a-problem rate. "This was useful", "not for me" and section-length answers are counted
+    ([#58](https://github.com/JustinGOrefice/NoNews/pull/58), `nonews feedback`). Weekly
+    returning readers aren't yet.
 11. **Funding** (decided on [[Monetization]]): a costs-and-funding page at launch, a published
     independence policy, and a fiscal sponsor search.

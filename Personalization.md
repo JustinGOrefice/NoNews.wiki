@@ -38,6 +38,19 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
   per tap.
 - **The app's lists** in `app/src/lib/interests.ts` must stay in step with `interests.py`.
 
+## Feedback (decided 2026-12-04, shipped in #58)
+- **"Was this story useful?"** at the end of each story page: **This was useful** or **Not for
+  me**. "Not for me" asks why: **see less of** one of the story's topics, sports or teams (this
+  reorders on the device, like the chips), **too minor to matter**, or **not interesting to me**.
+- **"Was this the right amount?"** at "You're caught up" in each section: too few, about right or
+  too many. It's asked at most once a week per section.
+- **Counted, never ranked.** Answers go to the backend anonymously (story, kind, reason, time; no
+  reader ID) and never change the order of stories. Only "see less of" does, on the reader's own
+  device. The editor reads them with `nonews feedback [--days 7]`: useful taps against stories
+  published per section, not-for-me reasons and tags, section-length answers, and the most
+  useful and most often not-for-me stories.
+- The device remembers what a reader answered (`nonews.feedback.v1`) so they aren't asked twice.
+
 ## Ideas to evaluate
 - **Onboarding picker**: choose topics, sports and teams, and a location. Store it on the
   device, with no account needed.
@@ -48,7 +61,8 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
 - **Variety**: guarantee some stories from outside the reader's interests (the "interesting"
   part of the brief).
 - **Daily digest**: a short, finite list ("you're caught up") instead of an endless scroll.
-- **Feedback**: "more like this" and "less like this", applied to topics, never to viewpoints.
+- ~~**Feedback**: "more like this" and "less like this", applied to topics, never to
+  viewpoints.~~ Done, see Feedback above. "More like this" was left out: following a chip does it.
 
 ## Open questions
 - On-device only (private, simple) or accounts (sync across devices)?
