@@ -39,10 +39,12 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    editor contact address (`EXPO_PUBLIC_EDITOR_EMAIL`).
 9. A political-actor field in the classifier, then monthly balance counts and topic
    silent-gap checks ([[Philosophy]] 2.1 and 2.3).
-10. Metrics that aren't engagement: weekly returning readers, "this was useful" taps, and the
-    report-a-problem rate. "This was useful", "not for me" and section-length answers are counted
-    ([#58](https://github.com/JustinGOrefice/NoNews/pull/58), `nonews feedback`). Weekly
-    returning readers aren't yet.
+10. ~~Metrics that aren't engagement: weekly returning readers, "this was useful" taps, and the
+    report-a-problem rate.~~ **Done**: "this was useful", "not for me" and section-length answers
+    ([#58](https://github.com/JustinGOrefice/NoNews/pull/58), `nonews feedback`), and weekly
+    returning readers ([#59](https://github.com/JustinGOrefice/NoNews/pull/59)). Once a week the
+    app sends only whether it also checked in the week before; the backend keeps the week and
+    that flag. `nonews metrics` shows all of these by week, with the report rate.
 11. **Funding** (decided on [[Monetization]]): a costs-and-funding page at launch, a published
     independence policy, and a fiscal sponsor search.
 12. **Personalization options** (not decided yet; see [[Personalization]]):
