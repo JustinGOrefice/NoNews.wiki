@@ -1,9 +1,9 @@
 # How it works
 
 ```
- 15 allowlisted RSS feeds ──► fetch & dedupe ──► keyword prefilter ──► Claude classifier ──► SQLite ──► API ──► app
- (primary sources, public     (canonical URLs,    (drops obvious         (section, reject reason,
-  broadcasters, science,       same headline)      celebrity/drama)       neutral rewrite, scores)
+ 15 allowlisted RSS feeds ──► fetch & dedupe ──► keyword prefilter ──► Claude classifier ──► merge stories ──► SQLite ──► API ──► app
+ (primary sources, public     (canonical URLs,    (drops obvious         (section, reject reason,  (same event from
+  broadcasters, science,       same headline)      celebrity/drama)       neutral rewrite, scores)  several sources)
   sports)
 ```
 
@@ -21,8 +21,21 @@
    checks each included rewrite against fixed balance standards and corrects it; it never
    changes what gets in. Both run through the Message Batches API at half price by default. For
    local runs, a model served by Ollama can do this step instead (see [[Backend Setup]]).
-4. **Feed**: the API shows only included stories with substance ≥ 3 and sensationalism ≤ 2.
-   Each story records which policy version and which model classified it.
+4. **Merging** ([`merge.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/merge.py)):
+   when several sources report the same event, the feed shows it once.
+   - **How a match is found:** each newly included article is compared by word overlap with
+     included stories from the last 3 days in the same section. If one comes close, a Haiku 5.5
+     call decides whether it's the same event. Follow-ups, reactions and later steps in a process
+     (a bill passing the House, then the Senate) stay separate.
+   - **Local runs:** with Ollama, only near-identical wording merges.
+   - **Checked:** on 63 hand-labelled cases from a live fetch, the Haiku check got 62 right with
+     no false merges ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)).
+5. **Feed**: the API shows only included stories with substance ≥ 3 and sensationalism ≤ 2.
+   - **The lead version:** each story is led by a primary source when there is one, then the
+     most substantive version, then the earliest.
+   - **Other versions:** listed as "Also reported by", if they meet the same bar. That gives
+     readers more sources' context without the model adding facts (see [[Philosophy]] 2.2).
+   - **Records:** each version records which policy version and which model classified it.
 
 ## Policy version
 
