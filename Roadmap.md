@@ -45,9 +45,7 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
     returning readers ([#59](https://github.com/JustinGOrefice/NoNews/pull/59)). Once a week the
     app sends only whether it also checked in the week before; the backend keeps the week and
     that flag. `nonews metrics` shows all of these by week, with the report rate.
-11. **Funding** (decided on [[Monetization]]): a costs-and-funding page at launch, a published
-    independence policy, and a fiscal sponsor search.
-12. **Personalization options** (not decided yet; see [[Personalization]]):
+11. **Personalization options** (not decided yet; see [[Personalization]]):
     - **Variety:** keep a few stories from outside a reader's interests near the top of each
       section, so following topics can't narrow the feed into a bubble.
     - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,

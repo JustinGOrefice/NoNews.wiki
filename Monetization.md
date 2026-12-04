@@ -4,7 +4,9 @@ How NoNews can pay for itself without breaking the promises in [[Philosophy]].
 Short term: reader donations through Ko-fi (the donate button on the About tab). This document
 covers what NoNews costs to run, which revenue models fit, which ones don't, and a staged plan.
 
-Status: decisions in section 5 were made on 2026-12-02. Cost figures are estimates from list prices and should be replaced with real
+Status: decisions in section 5 were made on 2026-12-02 and revised on 2026-12-04: NoNews accepts
+donations and tracks its costs privately. Nothing about costs or funding is published, and there's
+no independence policy, fiscal sponsor or nonprofit for now. Cost figures are estimates from list prices and should be replaced with real
 numbers from the Anthropic console after a week of scheduled runs.
 
 ## 1. The constraint: money must not change the editorial calls
@@ -20,8 +22,8 @@ If the answer to either is yes, NoNews doesn't take it. Revenue that is neutral 
 grows only when NoNews is more trustworthy, is a candidate. The first test is about attention,
 not length: a member perk such as longer explainers is fine.
 
-The influence test is backed by a published independence policy. Advertisers, sponsors,
-grant-makers and donors get no say over sources, the policy, or individual stories.
+Advertisers, sponsors, grant-makers and donors get no say over sources, the policy, or
+individual stories.
 
 One more constraint:
 - **The code is open source under the AGPL.** Anyone can run their own NoNews. What can't be
@@ -66,8 +68,8 @@ barely raises costs, so modest donations can cover a large audience.
 | --- | --- | --- | --- | --- |
 | **Donations** (Ko-fi, one-off and monthly) | Yes: grows with trust | Low to medium | Done (PR #5) | **Now** |
 | **Membership with extras** (no paywall on news) | Yes, if extras are convenience features, not news | Medium | Medium | **Next, once there's an audience** |
-| **Grants** (journalism, civic-tech and media-literacy funders) | Yes, with an independence policy | Medium, one-off | High (applications) | **Worth pursuing** |
-| **Nonprofit structure** | Yes, and it improves donation and store rules | Unlocks the above | High (legal) | **Fiscal sponsor now, nonprofit later** |
+| **Grants** (journalism, civic-tech and media-literacy funders) | Yes, with an independence policy | Medium, one-off | High (applications) | **Not now** (2026-12-04): most need a nonprofit or fiscal sponsor |
+| **Nonprofit structure** | Yes, and it improves donation and store rules | Unlocks the above | High (legal) | **Not now** (2026-12-04) |
 | **API/licensing of the filtered feed** to schools, libraries, apps | Yes: buyers pay for neutrality | Medium | Medium | **Later** |
 | **Hard paywall / subscription required** | Partly: no engagement incentive, but it shuts out readers | Medium to high | Medium | **No.** Calm, neutral news should be free to read. |
 | **Sponsorship** ("Today's feed supported by …") | Risky: the policy rejects `commercial` stories, and a sponsor looks like influence | Medium | Low | **No**, except possibly foundation underwriting with a published independence policy |
@@ -79,9 +81,8 @@ barely raises costs, so modest donations can cover a large audience.
 
 - Ko-fi, one-off and monthly. The button only appears on the About tab, never in the feed
   (PR #5).
-- Tell readers, honestly, what donations pay for. A small public "costs and funding" page
-  covering monthly AI and hosting costs against donations fits the transparency principle and
-  is one of the best-converting donation pitches.
+- Costs are tracked privately, against donations. A public "costs and funding" page was
+  considered and dropped on 2026-12-04: the numbers aren't published.
 - **Store rules are the main risk.** Apple and Google treat donations to individuals differently
   from donations to registered nonprofits, and enforcement is uneven. The button is off in phone
   builds by default until the current rules are checked for each store and country. Becoming a
@@ -108,6 +109,8 @@ country.
 
 ### 3.3 Grants
 
+Not pursued for now (2026-12-04). Kept here for reference.
+
 Journalism, civic-tech and media-literacy funders back projects that reduce polarization and
 improve the information ecosystem. That is NoNews's pitch. Grants suit one-off costs: the eval
 set, the policy review, local-government sources, and accessibility work.
@@ -117,7 +120,9 @@ set, the policy review, local-government sources, and accessibility work.
 - **Risk:** funder influence, real or perceived. Publish every funder and the independence
   policy.
 
-### 3.4 Nonprofit structure (fiscal sponsor now)
+### 3.4 Nonprofit structure
+
+Not pursued for now (2026-12-04): no fiscal sponsor search, no nonprofit. Kept here for reference.
 
 A 501(c)(3), or a fiscal sponsor as a first step, would make donations tax-deductible. It would
 also make donation links in the apps much safer under store rules, and is often required for
@@ -135,11 +140,10 @@ though NoNews links to every original.
 ## 4. Staged plan
 
 1. **Now (pre-launch):** ship the Ko-fi button (done, PRs #5 and #9). Measure real AI costs for
-   a week. Test cheaper models against the eval set. Write and publish the independence policy.
-   Explore fiscal sponsors.
-2. **Launch:** a public "costs and funding" page. Donations only.
-3. **3–6 months after launch:** if there's a steady audience, add the membership with
-   extras. Start grant applications. Decide whether to become a full nonprofit.
+   a week, and keep tracking them privately. Test cheaper models against the eval set (done).
+2. **Launch:** donations only.
+3. **3–6 months after launch:** if there's a steady audience, consider the membership with
+   extras.
 4. **Later:** offer feed licensing to institutions, if there's demand.
 
 ## 5. Decisions
@@ -150,10 +154,11 @@ Decided on 2026-12-02:
       influence.
 - [x] **Ruled out permanently, and said publicly:** ads, affiliate links, hard paywalls and
       selling data.
-- [x] **Costs-and-funding page:** published at launch.
+- [ ] ~~**Costs-and-funding page:** published at launch.~~ Dropped 2026-12-04: costs are tracked
+      privately and not published.
 - [x] Production model: **decided 2026-12-02.** Use the cheapest model that matches Opus 5.5's
       results on the eval set, batched where possible. Until the eval set exists, Opus 5.5 stays.
-- [x] **Fiscal sponsor:** explore one now. It's cheap to look into, makes donation links safer
-      under store rules, and opens up grants. A full nonprofit can come later.
-- [x] **Donors and funders:** the project owner handles donor and funder relations. The
-      independence policy is published in this wiki before any grant application.
+- [ ] ~~**Fiscal sponsor:** explore one now.~~ Dropped 2026-12-04, along with grants and a
+      nonprofit for now.
+- [x] **Donors and funders:** the project owner handles donor and funder relations. No
+      independence policy is planned while there are no grants (2026-12-04).
