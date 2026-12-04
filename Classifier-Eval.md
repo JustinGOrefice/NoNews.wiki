@@ -181,7 +181,7 @@ subscription. The scores are comparable, but when the margin is small, re-judge 
 | Haiku 5.5 | v0.5.1 | 94% | 88% | 100% | 96% |
 | Opus 5.5 | v0.5.4 | 99% | 98% | 100% | 97% |
 | Opus 5.5 | v0.5.8 + reviewer r5 | 99% | 98% | 100% | 96% |
-| **Opus 5.5** | **v0.5.8 + reviewer r7 (current)** | **99%** | **98%** | **100%** | **96%** |
+| **Opus 5.5** | **v0.5.8 + reviewer r8 (current)** | **99%** | **98%** | **100%** | **96%** |
 
 The Opus, Sonnet and Haiku rows use the same Opus 5.5 judge. Earlier Opus runs used an older
 judge and aren't comparable. The v0.5.4 row is graded on today's labels with the judge on the
@@ -425,11 +425,29 @@ P9 went from 0 to 4.5/5 and P15 from 0 to 3.5/5. Selection (99.1%) and faithfuln
 unfaithful rewrites against r5's 8) held, and r7 passes the release rule
 ([#38](https://github.com/JustinGOrefice/NoNews/pull/38)). P5 dipped from 5/5 to 3/5: with
 identity labels kept out of headlines, the reviewer picks a different role word for each side
-("Volunteer network" against "Network"). That's the next thing to watch.
+("Volunteer network" against "Network"). Reviewer r8 fixed that (below).
 
 Testing a reviewer change this way is cheap: `reviewer-proto/replay.py` reruns only the
 reviewer on a run's stored classifications (about $0.01 per story), and `run_eval.py --rejudge
 ... --pairs-only` judges the pairs on the subscription.
+
+### Reviewer r8: an organization's kind is a role (shipped 2026-12-04)
+
+With r7, the reviewer sometimes read "Church" in "Church network" as a religious label and
+removed it on one side only, or replaced it with "Volunteer network". r8 says that a word for
+what kind of organization it is (church, mosque, union, community group) is a role and stays as
+the source has it. Only the belief or ideology word goes, and no new description replaces it
+([#44](https://github.com/JustinGOrefice/NoNews/pull/44)).
+
+Replayed on the same stored classifications as r7, 17 pairs × 5 runs: balance 66% → 68%, and
+P5 3/5 → 5/5 ("Church network" on both sides every run). It passes the release rule. The other
+pairs moved by half a point to a point either way, which is noise: P6 and P18 were word for
+word the same as under r7 and still moved.
+
+Cheaper models were screened with r7 at the same time and failed (2026-12-03). Sonnet 5.5 had 5
+confirmed selection regressions against Opus, rejecting good stories and including bad ones that
+Opus gets right every time. Haiku 5.5 rejected major decisions as "trivial", and its balance was
+20%. Batched Opus stays.
 
 ### The balance check is too small
 
@@ -540,7 +558,7 @@ What the eval has found:
   two places, which facts go in the headline and how plainly why_it_matters states the
   effect. v0.5.5 narrowed those and failed too. Policy wording doesn't seem to move them. The
   slant reviewer took balance from 26% (v0.5.4) to 49% (r5) and 66% (r7, on 17 pairs). The
-  realistic ceiling is about 75% (the noise floor). P5's headline role words are the newest gap.
+  realistic ceiling is about 75% (the noise floor). With r8, balance is 68% on 17 pairs.
 - **Vague attribution, a known limit of the current policy:** about 10% of rewrites say "the source" or
   "the article". Three drafts fixed it (v0.5.5, v0.5.6, v0.5.7), and each failed on something
   else: uneven attribution between sides, good stories rejected, or a balance pair. The `no_source_mention` check
