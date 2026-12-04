@@ -10,12 +10,13 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
    ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (112 since the balance pairs were extended).
    It measured policies v0.4, v0.5.1, v0.5.4 and v0.5.8 (with the slant reviewer) before they shipped. See [[Classifier Eval]]. Next steps:
-   - ~~Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5.~~ Done: Opus stays. Sonnet failed the
-     balance check and Haiku failed selection. Next, try a worked example so Sonnet passes,
-     which would halve the AI cost.
+   - ~~Test Sonnet 5.5 and Haiku 5.5 against Opus 5.5.~~ Done: Opus stays. Haiku failed
+     selection. Sonnet, rechecked with the slant reviewer, failed selection too: it rejects both
+     clinic stories. Batching already halves Opus's cost, to about $5–6 per 1,000 articles.
    - Decide the three stories Opus always rejects.
    - ~~Add more mirrored pairs.~~ Done: 18 pairs, each run 5 times.
-4. Host the backend (any small VM or container) and schedule `ingest`.
+4. Host the backend (any small VM or container) and schedule `ingest`. Planned for after
+   the features below.
 5. Merge the same story when several sources cover it.
 6. Link Decisions stories to the primary document (bill text, ruling, rule).
 7. App polish: icon and splash screen, saved stories, "report a problem" button, and an
