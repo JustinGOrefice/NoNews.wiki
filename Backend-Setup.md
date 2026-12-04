@@ -28,10 +28,13 @@ Readers who choose a U.S. state see the laws it enacts (see [[How It Works]]). T
 [Open States](https://openstates.org/) and need a free key: create an account, then request an
 API key in your profile. Set it as `OPENSTATES_API_KEY`. Without it, ingest skips state laws.
 
-The free tier allows only a few requests a minute (six in 30 seconds already hit the limit), so
-ingest spaces requests 12 seconds apart: a pass over all 50 states and D.C. takes about 11 minutes.
-Each state is asked at most every 6 hours, however often ingest runs. After a rate limit, the
-remaining states wait for the next run.
+The free tier allows only a few requests a minute (six in 30 seconds already hit the limit) and
+**250 a day**. Ingest spaces requests 12 seconds apart, so a pass over all 50 states and D.C. takes
+about 11 minutes, and asks each state once a day however often ingest runs (51 requests, plus extra
+pages for states in session). After the minute's limit, the remaining states wait for the next
+run. After the day's limit, state laws stop until the next UTC day.
+
+Fetching state laws by hand, or recording test fixtures, uses the same daily allowance.
 
 Put the keys in `backend/.env`, one `NAME=value` per line. `nonews` reads that file at startup, and
 git ignores it. A variable already set in your shell wins over the file.
