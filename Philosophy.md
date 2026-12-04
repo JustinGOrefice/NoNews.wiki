@@ -199,6 +199,7 @@ each should become an eval-set entry with the agreed answer.
 | A technical correction to a rule (Federal Register) | Always reject (`trivial`). |
 | A notice that a rule took effect, or a leadership election | Judge the change, not the document. Include the notice only if the rule itself changes things for many people. Leadership elections inside a party or chamber are internal appointments: reject. |
 | A roundup covering several stories (e.g. a PBS segment) | Reject. A story must be about one thing. |
+| A research or explainer article with a one-sentence teaser | Deep Dives when the headline and summary say what it found or explains. `insufficient_information` is only for items with nothing to report. An announcement whose benefit "could" come later is still an announcement, and a teaser built on a threat is still `sensational` (decided 2026-12-04, policy v0.6.2). |
 | The source's loaded verb stated as fact (e.g. a bill "weakens" laws) | Attribute it ("critics say it weakens…") or replace it with neutral wording ("would change…"). A synonym ("loosens", "rolls back") is still the judgment. |
 | A rule where the source gives only the agency's reason | The decision-maker's own stated reason may be included, attributed ("the agency says…"), never as fact. |
 | A group's religious or political identity (e.g. "evangelical churches" vs "progressive organizers") | Keep it for every group or for none. Never comment on the source or on what it left out. |
@@ -235,6 +236,13 @@ of Commerce", not "China"); and when a decision moves money from one thing to an
 headline names both sides. A second Claude call, the slant reviewer, then checks each included
 rewrite against seven fixed standards and corrects it, without changing what gets in. Together
 they nearly doubled the balance score on the mirrored pairs.
+
+Policy v0.6.2 (shipped 2026-12-04) adds a "Short teasers" ruling. The longer field instructions
+in v0.6.0 tipped the classifier into rejecting one-sentence research and explainer teasers as
+`insufficient_information`, including a health explainer readers used to see
+([#57](https://github.com/JustinGOrefice/NoNews/issues/57)). The ruling took three drafts: the
+first also let in a worst-case teaser, and the second a press announcement, so the final text
+says the ruling only decides whether a teaser is too thin. Results are on [[Classifier Eval]].
 
 Still to come: a classifier field for the political actors in a story, so counts can be balanced
 (2.1).

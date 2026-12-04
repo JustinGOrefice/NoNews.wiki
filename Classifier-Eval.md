@@ -459,6 +459,33 @@ confirmed selection regressions against Opus, rejecting good stories and includi
 Opus gets right every time. Haiku 5.5 rejected major decisions as "trivial", and its balance was
 20%. Batched Opus stays.
 
+### Policy v0.6.2: short teasers (shipped 2026-12-04)
+
+Policy v0.6.0 only added the topic, league, team and region instructions, but it started
+rejecting one-sentence research and explainer teasers as `insufficient_information`
+([#57](https://github.com/JustinGOrefice/NoNews/issues/57)). On reruns, the vitamin K explainer
+(r141) was right 5/5 under v0.5.8 and 0/5 under v0.6.0, a confirmed regression. Running the
+same prompts through the subscription did not reproduce it, so the paid classifier is needed
+to test changes like this.
+
+The fix is a "Short teasers" ruling, which took three drafts. Each was tested on 5 runs of the
+target cases, then on a full 161-case run:
+
+| Draft | Full run | Problem |
+| --- | --- | --- |
+| Teasers are deep dives; rate substance by topic | 159/161 | let in a worst-case teaser (r132, `sensational`) at substance 3 |
+| + only decides thinness; threats are still sensational | 159/161 | let in a press announcement (r074), 5/5 on reruns |
+| + an announcement whose benefit "could" come later is not a finding | 160/161 | none: 100% on the 106 cases shared with v0.5.8 |
+
+The final ruling, combined with v0.6.1's local-decisions ruling, got the 5 target cases right
+25/25 and the 10 state-law cases 10/10. The owner relabelled r211 (a battery-fire teaser with
+only alarm in its summary) as `sensational` and kept r212 as Deep Dives. The examples in the
+ruling are made up so the eval cases stay held out. Total API spend was about $9.40.
+
+Lesson: run paid evals from a worktree of the exact commit and check the policy hash in the
+results. One full run here measured another branch's policy because the shared checkout
+had been switched mid-session.
+
 ### The balance check is too small
 
 With 10 pair cases × 3 runs, there are 12 comparisons. One verdict moves the score by about 8
