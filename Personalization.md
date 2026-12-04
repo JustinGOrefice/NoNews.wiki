@@ -22,6 +22,22 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
 - **Feeds end:** each section shows the last 3 days, then "You're caught up", with a "Show
   earlier stories" button that loads one more page per tap.
 
+## How it works (shipped in #55 and #56)
+- **Tags.** The classifier picks 1-4 topics from a fixed list of 23
+  ([interests.py](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/interests.py)).
+  Sports stories also get leagues (or the sport) and teams. Every story gets regions: where a
+  decision applies, as "us", "us-oh", "gb" or "eu". Editorial policy v0.6.0.
+- **Order within a section:** (1) substance-5 Decisions, for everyone; (2) stories matching
+  something the reader follows or their region; (3) everything else; (4) stories only about
+  things they see less of. Within each group, newest first. A reader in a U.S. state also gets
+  national stories first.
+- **Where readers choose:** the Your interests screen (from About, and a one-time card at the top
+  of the feeds), and the topic, sport and team chips on every story page. Teams are followed
+  only from stories.
+- **Feeds end:** the last 3 days, then "You're caught up", then "Show earlier stories" one page
+  per tap.
+- **The app's lists** in `app/src/lib/interests.ts` must stay in step with `interests.py`.
+
 ## Ideas to evaluate
 - **Onboarding picker**: choose topics, sports and teams, and a location. Store it on the
   device, with no account needed.
