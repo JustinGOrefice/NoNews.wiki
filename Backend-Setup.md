@@ -97,8 +97,14 @@ them in production.
 
 ## Scheduling
 
-Run `ingest` on a schedule (for example, cron every 30 minutes). Each run classifies only new
-articles. Failed classifications are retried up to 3 times.
+In production, `nonews worker` runs `ingest` every 30 minutes and a nightly backup ([[Hosting]]).
+Each run classifies only new articles. Failed classifications are retried up to 3 times. Only one
+`ingest` runs at a time per database: a second one says so and skips.
+
+```bash
+uv run nonews worker --every 30 --backup-hour 3 --keep 7   # what the server runs
+uv run nonews backup                                        # a snapshot in backups/ now
+```
 
 ## Cost
 

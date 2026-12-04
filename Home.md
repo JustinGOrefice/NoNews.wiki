@@ -7,6 +7,7 @@ quick start. Everything else lives here.
 
 - [[How It Works]]: the pipeline from RSS feeds to the app, and how the policy is versioned.
 - [[Backend Setup]]: run ingest and the API, options, scheduling, and cost.
+- [[Hosting]]: the production server: Docker Compose, HTTPS, scheduled ingest, backups.
 - [[App Setup]]: run the Expo app.
 - [[Testing on a Phone]]: Expo Go, LAN access, and WSL2 networking.
 - [[Donate Button]]: the Support NoNews card and store rules.

@@ -1,0 +1,102 @@
+# Hosting
+
+How the NoNews backend runs in production: one small Linux server running Docker Compose. The
+files are in the repo's [`deploy/`](https://github.com/JustinGOrefice/NoNews/tree/main/deploy)
+folder ([#62](https://github.com/JustinGOrefice/NoNews/pull/62)).
+
+| Service | What it does |
+| --- | --- |
+| `caddy` | HTTPS for the API's hostname. Gets and renews certificates itself. |
+| `api` | `nonews serve`, reachable only through Caddy. |
+| `worker` | `ingest` every 30 minutes (never two at once) and a backup at 03:00 UTC, 7 days kept. |
+| `backup-offsite` | Copies the backups to S3-compatible storage every hour. Off until configured. |
+
+The database (`/data/nonews.db`) and its backups (`/data/backups/`) live in the `data` Docker
+volume, on the server's own disk.
+
+**Running costs:** a server at about $5–7 a month (2 GB RAM is plenty), a domain at about $10–15
+a year, and a few cents a month for off-server backups. Claude calls are most of the cost:
+`nonews costs` shows them ([[Backend Setup]]).
+
+## First setup
+
+1. **Buy a domain.** The API needs a hostname for HTTPS, for example `api.<your-domain>`. The
+   phone apps are built with this address, so pick one you'll keep.
+2. **Create the server.** Any provider (Hetzner, DigitalOcean, ...): the current Ubuntu LTS, 1–2
+   vCPUs, 2 GB RAM, 20 GB or more of disk. Add your SSH key when creating it.
+3. **Point the hostname at it.** Add a DNS `A` record (and `AAAA` for IPv6) for the hostname,
+   pointing at the server's address.
+4. **Secure the server** (logged in over SSH):
+   ```bash
+   sudo apt update && sudo apt full-upgrade -y
+   sudo apt install -y unattended-upgrades && sudo dpkg-reconfigure -plow unattended-upgrades
+   sudo ufw allow OpenSSH && sudo ufw allow 80/tcp && sudo ufw allow 443 && sudo ufw enable
+   ```
+   Log in with SSH keys only (`PasswordAuthentication no` in `/etc/ssh/sshd_config`). Docker
+   publishes only ports 80 and 443; the API's port stays private.
+5. **Install Docker** (Engine and the Compose plugin) following Docker's instructions for Ubuntu:
+   https://docs.docker.com/engine/install/ubuntu/
+6. **Get the code and settings:**
+   ```bash
+   git clone https://github.com/JustinGOrefice/NoNews.git && cd NoNews/deploy
+   cp .env.example .env && chmod 600 .env
+   nano .env   # NONEWS_HOSTNAME, ANTHROPIC_API_KEY, and the optional keys
+   ```
+7. **Start it:**
+   ```bash
+   docker compose up -d --build
+   curl https://api.<your-domain>/health      # {"ok":true,...}
+   docker compose logs -f worker              # the first ingest starts right away
+   ```
+   Caddy gets the certificate on the first request. If it can't, check the DNS record and that
+   ports 80 and 443 are open: `docker compose logs caddy`.
+8. **Point the app at it:** set `EXPO_PUBLIC_API_URL=https://api.<your-domain>` for store builds
+   ([[App Setup]], [[Publishing]]).
+
+## Off-server backups
+
+The nightly backups on the server don't survive losing the server. To copy them off it:
+
+1. Create a **private** bucket at an S3-compatible provider (Backblaze B2 or Cloudflare R2).
+2. Add a **lifecycle rule** that deletes files after 30 days.
+3. Create an access key limited to that one bucket.
+4. Fill in the `OFFSITE_*` settings in `deploy/.env`, then `docker compose up -d backup-offsite`.
+   `docker compose logs backup-offsite` shows each copy.
+
+The copier gets only these settings, not the Claude key, and reads the backups without being
+able to change them. Copies never overwrite: every backup has its own name.
+
+## Day to day
+
+- **Editor commands** run in the `api` container, against the same database:
+  ```bash
+  docker compose exec api nonews reports
+  docker compose exec api nonews correct ARTICLE_ID --note "..." --summary "..."
+  docker compose exec api nonews feedback
+  docker compose exec api nonews metrics
+  docker compose exec api nonews costs
+  ```
+- **A manual ingest:** `docker compose exec worker nonews ingest`. If the scheduled one is
+  running, it says so and skips.
+- **Updates:** `git pull && docker compose up -d --build`. Do it **between ingest runs**:
+  `docker compose logs --tail 20 worker` shows whether one is running. Restarting the worker
+  during a run abandons its batch: the articles are classified on the next run, but the
+  abandoned batch is still billed.
+- **Is it up?** `https://api.<your-domain>/health`. A free uptime monitor on that address
+  emails you when it isn't.
+- **Disk:** logs rotate (10 MB × 5 per service); backups keep 7 days. `docker system prune`
+  clears old images after updates.
+
+## Restoring a backup
+
+```bash
+cd NoNews/deploy
+docker compose stop worker api
+docker compose run --rm --no-deps --entrypoint sh api -c \
+  'ls /data/backups && cp /data/backups/nonews-YYYYMMDD-HHMM.db /data/nonews.db && rm -f /data/nonews.db-wal /data/nonews.db-shm'
+docker compose up -d
+```
+
+To restore from off-server storage, download the file from the bucket, then copy it into the
+volume first: `docker compose cp nonews-YYYYMMDD-HHMM.db api:/data/backups/` (while `api` is
+running), then follow the steps above.

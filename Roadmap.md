@@ -19,8 +19,10 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    - ~~Decide the three stories Opus always rejects.~~ Done: relabelled in
      [#25](https://github.com/JustinGOrefice/NoNews/pull/25) (r003, r074, r132).
    - ~~Add more mirrored pairs.~~ Done: 18 pairs, each run 5 times.
-4. Host the backend (any small VM or container) and schedule `ingest`. Planned for after
-   the features below.
+4. Host the backend (any small VM or container) and schedule `ingest`. **Setup done**
+   ([#62](https://github.com/JustinGOrefice/NoNews/pull/62)): Docker Compose on a small VPS, with
+   HTTPS, ingest every 30 minutes and nightly backups copied off the server. See [[Hosting]].
+   Still to do: buy the domain, create the server and run the first deploy.
 5. ~~Merge the same story when several sources cover it.~~ **Done**
    ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)): see [[How It Works]].
 6. Link Decisions stories to the primary document (bill text, ruling, rule). **Done for U.S.

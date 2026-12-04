@@ -3,6 +3,7 @@
 **Running NoNews**
 - [[How It Works]]
 - [[Backend Setup]]
+- [[Hosting]]
 - [[App Setup]]
 - [[Testing on a Phone]]
 - [[Donate Button]]
