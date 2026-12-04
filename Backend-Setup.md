@@ -32,6 +32,13 @@ uv run nonews correct ARTICLE_ID --note "The vote was 6-3, not 7-2." --summary "
 uv run nonews retract ARTICLE_ID --note "The source withdrew its report."
 ```
 
+Readers' problem reports (the app's "Report a problem" form):
+
+```bash
+uv run nonews reports            # open reports, oldest first, and the last 7 days' report rate
+uv run nonews resolve 12 --note "corrected"
+```
+
 `correct` changes NoNews's headline, summary or why-it-matters (`--headline`, `--summary`,
 `--why`); `retract` takes the story out of the feed. Both publish the note and keep the earlier
 wording; nothing is changed silently. See them at `/v1/corrections` or on the app's Corrections
