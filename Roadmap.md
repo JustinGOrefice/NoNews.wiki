@@ -45,3 +45,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
     returning readers aren't yet.
 11. **Funding** (decided on [[Monetization]]): a costs-and-funding page at launch, a published
     independence policy, and a fiscal sponsor search.
+12. **Personalization options** (not decided yet; see [[Personalization]]):
+    - **Variety:** keep a few stories from outside a reader's interests near the top of each
+      section, so following topics can't narrow the feed into a bubble.
+    - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,
+      it would only reorder a section and never hide stories.
