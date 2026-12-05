@@ -14,9 +14,11 @@ folder ([#62](https://github.com/JustinGOrefice/NoNews/pull/62)).
 The database (`/data/nonews.db`) and its backups (`/data/backups/`) live in the `data` Docker
 volume, on the server's own disk.
 
-**Running costs:** a server at about $5–7 a month (2 GB RAM is plenty), a domain at about $10–15
-a year, and a few cents a month for off-server backups. Claude calls are most of the cost:
-`nonews costs` shows them ([[Backend Setup]]).
+**Running costs:** a server at about $12 a month (DigitalOcean's 1 vCPU / 2 GB plan; 2 GB RAM is
+plenty), about $1 a month for the provider's own usage-based backups, a domain at about $12–15 a
+year, and nothing for off-server backups within the free tier. Claude calls are most of the cost,
+an estimated $55–60 a month ([[Monetization]]): `nonews costs` shows the real figures
+([[Backend Setup]]).
 
 ## First setup
 
@@ -33,7 +35,15 @@ a year, and a few cents a month for off-server backups. Claude calls are most of
    sudo ufw allow OpenSSH && sudo ufw allow 80/tcp && sudo ufw allow 443 && sudo ufw enable
    ```
    Log in with SSH keys only (`PasswordAuthentication no` in `/etc/ssh/sshd_config`). Docker
-   publishes only ports 80 and 443; the API's port stays private.
+   publishes only ports 80 and 443; the API's port stays private. On a 2 GB server, add 2 GB of
+   swap so building the image can't run out of memory:
+   ```bash
+   sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+   ```
+   If you script these steps as the provider's first-boot "user data", leave out restarting SSH:
+   on Ubuntu 24.04 SSH starts on the first connection, so `systemctl reload ssh` fails at boot
+   and stops the script. The settings apply to new connections without it.
 5. **Install Docker** (Engine and the Compose plugin) following Docker's instructions for Ubuntu:
    https://docs.docker.com/engine/install/ubuntu/
 6. **Get the code and settings:**

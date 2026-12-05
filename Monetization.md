@@ -35,18 +35,19 @@ One more constraint:
 | Item | Estimate | Notes |
 | --- | --- | --- |
 | Classification (Claude Opus 5.5, `low` effort) | **$0.007 per article (measured)** | Measured on the [[Classifier Eval]]. About 210 output tokens ($0.004) plus the ~3.8k-token policy read from the prompt cache. Before the caching fix ([#11](https://github.com/JustinGOrefice/NoNews/pull/11)) it was $0.023. |
-| Same, run through the Batch API | ~half of the above | Fine for a 30-minute schedule, because results don't need to be instant. |
+| Same, run through the Batch API | ~half of the above, if the batch reads the cache | Fine for a 30-minute schedule. Cache hits inside a batch are best-effort (Anthropic quotes 30–98%), and a miss pays 1.25× the input price to write the policy instead of 0.05× to read it, so at low hit rates a batch costs *more* than single calls. Since [#93](https://github.com/JustinGOrefice/NoNews/pull/93) the policies are cached for an hour, so each 30-minute run reads the cache the last one left. |
+| What one article costs now (estimate, 2026-12-05) | ~$0.003 rejected, ~$0.006 included | Batch prices with a warm cache. The policy has grown to ~7.2k tokens. A rejected article's answer is ~220 output tokens; an included one's, with the slant reviewer, ~620 (eval v93). Output is now most of the cost. |
 | Volume | ~300–600 new articles/day | 15 sources. The prefilter removes some before any AI call. |
-| **Classification total (Opus 5.5)** | **~$65–130 / month** | 9k–18k articles a month at $0.007. The Batch API would roughly halve it. |
+| **Classification total (Opus 5.5)** | **~$55 / month (estimate)** | Assumes ~400 articles a day reach Opus and a quarter are included, through batches with a warm cache. With the cache cold it could be up to ~$210. Replace with `nonews costs` once production has run. Haiku tasks (tagger, matcher, documents, local screen) add a few dollars. |
 | Classification with Sonnet 5.5 | ~$33–65 / month ($0.0036 per article, measured) | Matches Opus on selection, but failed the eval's balance check (mirrored stories treated alike 6/12 against Opus's 9/12). Not used for now. |
 | Classification with Haiku 5.5 | ~$2–5 / month ($0.00025 per article, measured) | Failed the eval: rejects too many good stories (Good News 80%, Deep Dives 67%). |
 | Classification with a local model | $0 per article | Needs an always-on GPU machine. On the eval, gpt-oss:20b let in about a quarter of the stories that should be rejected, so not for the public feed. |
-| Backend hosting (small VM + SQLite) | ~$5–20 / month | The API is read-only and light. |
+| Backend hosting (small VM + SQLite) | ~$13 / month | DigitalOcean 2 GB ($12) plus usage-based backups ([[Hosting]]). The API is read-only and light. |
 | Apple Developer Program | $99 / year | Required for the App Store. |
 | Google Play developer account | $25 once | |
 | Domain, email | ~$2–5 / month | |
 
-**Rough total: about $80–165 a month, or $1,000–2,000 a year,** mostly the AI. Cost levers:
+**Rough total: about $75 a month, or ~$900 a year (estimate, 2026-12-05),** mostly the AI. Cost levers:
 
 1. ~~**Measure caching.**~~ **Done.** The eval found the cache was written on every call and
    never read. Fixing it ([#11](https://github.com/JustinGOrefice/NoNews/pull/11)) cut
@@ -55,8 +56,14 @@ One more constraint:
    selection, and Sonnet 5.5 failed on balance, so Opus 5.5 stays (see [[Classifier Eval]]).
    A worked example in the policy might bring Sonnet up to Opus's level, which would halve
    classification cost.
-3. **Batch API.** Classifying each 30-minute batch through the Batch API would roughly halve
-   the remaining cost.
+3. ~~**Batch API.**~~ **Done** (the default, `NONEWS_BATCH=1`).
+4. ~~**Keep the cache warm for batches.**~~ **Done** ([#93](https://github.com/JustinGOrefice/NoNews/pull/93)): the
+   policies are cached for an hour, not 5 minutes. Check the real hit rate with `nonews costs`
+   after the first day in production.
+5. **Shorter answers for rejected articles.** A rejected article still gets a neutral headline,
+   summary and "why it matters" that nothing reads (the tagger reads the source's own text).
+   Leaving them empty would cut its answer from ~220 to ~90 tokens, about $10 a month. It's a
+   policy change, so it needs an eval run.
 
 Costs grow with the number of *sources*, not the number of *readers*. Each article is
 classified once, however many people read it. That's unusual, and it's good news: reader growth
