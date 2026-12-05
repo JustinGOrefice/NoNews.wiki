@@ -60,10 +60,10 @@ One more constraint:
 4. ~~**Keep the cache warm for batches.**~~ **Done** ([#93](https://github.com/JustinGOrefice/NoNews/pull/93)): the
    policies are cached for an hour, not 5 minutes. Check the real hit rate with `nonews costs`
    after the first day in production.
-5. **Shorter answers for rejected articles.** A rejected article still gets a neutral headline,
-   summary and "why it matters" that nothing reads (the tagger reads the source's own text).
-   Leaving them empty would cut its answer from ~220 to ~90 tokens, about $10 a month. It's a
-   policy change, so it needs an eval run.
+5. ~~**Shorter answers for rejected articles.**~~ **Tried and dropped (2026-12-05).** Asking for
+   empty rewrite fields on rejected articles halved their answers, but both wordings moved
+   borderline decisions and failed the release rule, for a saving of about $10 a month. See
+   [[Classifier Eval]] (policy v0.6.5).
 
 Costs grow with the number of *sources*, not the number of *readers*. Each article is
 classified once, however many people read it. That's unusual, and it's good news: reader growth

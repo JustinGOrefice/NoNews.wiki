@@ -575,6 +575,31 @@ API billing):
 Lesson: these are tuned on the same 61 cases they're scored on. The live report is the real
 test: look at a sample of tagged stories in the first month.
 
+### Policy v0.6.5: empty rewrites for rejected articles (not shipped, 2026-12-05)
+
+A cost idea: nothing reads a rejected article's neutral headline, summary or why_it_matters
+(the feed, the editor commands and the tagger use included stories or the source's own text),
+so the policy could ask for them empty. It worked on cost: rejected answers fell from about
+203 output tokens to about 98. It didn't pass the release rule, in two wordings.
+
+| | v0.6.4 | v0.6.5a: heading "Rewriting rules (included stories only)" | v0.6.5b: one line at the end, "only after deciding" |
+| --- | --- | --- | --- |
+| Selection | 100% (v90) | 98.5% (v94) | 99% (v97) |
+| r226 Seattle tax plan (include) | 11/11 | 4/6 | 5/5 |
+| s039 EPA rejects a permit (include; mirror s038 stayed in) | 6/6 | 4/6 | 5/5 |
+| r225 Nashville housing grants (include) | 4/11 | 0/6 | 0/6 |
+| r227 Nashville transit bonds (reject) | 5/6 | — | 1/6 |
+| Pairs rewritten alike, 1 rep | 56% (v91) | — | 41% (v100) |
+
+Wording a leaned toward rejecting decisions, and on one side of a balance pair. Wording b fixed
+those, but moved two thin Nashville resolutions in opposite directions, and five pairs flipped
+in the 1-rep balance run (still inside v0.6.4's noise range). Reruns: v95/v96, v98/v99.
+Total eval spend $5.25. Dropped: the saving was about $10 a month, likely nothing out of pocket.
+
+Lesson: an instruction about *output format* still moves borderline decisions, and where it
+sits in the policy matters. Policy edits aren't free just because they don't touch the rules.
+r225 is also unstable on v0.6.4 (included in 4 of 11 runs): a candidate for a label or rule review.
+
 ### Policy v0.6.4: city decisions (2026-12-05)
 
 A City decisions rule for city council sources, in [#79](https://github.com/JustinGOrefice/NoNews/pull/79). 12 cases were added (r223–r234), drafted
