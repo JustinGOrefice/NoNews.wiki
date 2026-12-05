@@ -32,7 +32,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
      submitted, so a worker restarted mid-ingest (a deploy) collects the batch on its next run
      rather than paying for it twice. Each verdict is stored as soon as it's final
      ([#80](https://github.com/JustinGOrefice/NoNews/pull/80)), so refusal retries aren't paid
-     twice either.
+     twice either. A batch canceled at the 3-hour limit keeps the answers that finished
+     ([#88](https://github.com/JustinGOrefice/NoNews/pull/88)).
 5. ~~Merge the same story when several sources cover it.~~ **Done**
    ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)): see [[How It Works]].
 6. Link Decisions stories to the primary document (bill text, ruling, rule). **Done for U.S.
