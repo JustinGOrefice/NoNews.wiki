@@ -30,7 +30,9 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    - ~~Resume batches after a restart.~~ **Done**
      ([#77](https://github.com/JustinGOrefice/NoNews/pull/77)): each batch's id is saved as it's
      submitted, so a worker restarted mid-ingest (a deploy) collects the batch on its next run
-     rather than paying for it twice.
+     rather than paying for it twice. Each verdict is stored as soon as it's final
+     ([#80](https://github.com/JustinGOrefice/NoNews/pull/80)), so refusal retries aren't paid
+     twice either.
 5. ~~Merge the same story when several sources cover it.~~ **Done**
    ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)): see [[How It Works]].
 6. Link Decisions stories to the primary document (bill text, ruling, rule). **Done for U.S.
