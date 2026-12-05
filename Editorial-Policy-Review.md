@@ -21,9 +21,9 @@ item 1).
 - **Sources: primary sources first.** Prefer official records (laws, rulings, rules, results) to
   coverage of them. Add outlets for balance only if the actor counts (roadmap item 9) show a skew
   past 60/40. The criteria for adding and dropping a source are below.
-- **Still to do:** policy v0.6.3 with these rulings. Feed recaps of regular-season games become
-  trivial for everyone, which also settles eval case r164 (it flipped between runs). The new
-  version is measured with an eval run before it ships ([[Classifier Eval]]).
+- **Policy v0.6.3** ([#73](https://github.com/JustinGOrefice/NoNews/pull/73)) puts these rulings in the policy. Feed recaps of regular-season games are
+  now trivial for everyone, which also settled eval case r164 (it flipped between runs). It got
+  all 14 new and relabelled eval cases right ([[Classifier Eval]]).
 
 ## Source criteria
 

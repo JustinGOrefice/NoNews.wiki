@@ -486,6 +486,26 @@ Lesson: run paid evals from a worktree of the exact commit and check the policy 
 results. One full run here measured another branch's policy because the shared checkout
 had been switched mid-session.
 
+### Policy v0.6.3: sports, deals, markets and weather (2026-12-05)
+
+The owner's rulings from the [[Editorial Policy Review]], in [#73](https://github.com/JustinGOrefice/NoNews/pull/73). r101 and r164
+(regular-season games) were relabelled `trivial`, and 12 cases were added (s050–s061: rate
+decisions, market moves, forecasts, an emergency declaration, a typhoon, a confirmed trade and
+transfer, regular-season games with and without a record, a championship final). The owner
+confirmed every label. One full run (v89, 183 cases, Opus 5.5 with the reviewer):
+
+| | v0.6.2 (v86) | v0.6.3 (v89) |
+| --- | --- | --- |
+| Selection | 99% (160/161) | 99% (182/183) |
+| Recall / specificity | 99% / 100% | 100% / 100% |
+| Rewrite checks | 97% | 96% |
+| Pairs rewritten alike | 65% | 50% |
+
+All 14 new and relabelled cases were right, and no other verdict changed. The one miss, r120
+(heat insurance), went to Deep Dives after three straight runs as Good News, which the rulings
+don't touch. The pairs score moved within the 50–65% range of earlier full runs with the same
+rewriting rules, and 11 pairs moved in both directions, so it reads as judge noise. Cost: $2.34.
+
 ### The balance check is too small
 
 With 10 pair cases × 3 runs, there are 12 comparisons. One verdict moves the score by about 8
