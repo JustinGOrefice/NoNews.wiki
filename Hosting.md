@@ -78,10 +78,10 @@ able to change them. Copies never overwrite: every backup has its own name.
   ```
 - **A manual ingest:** `docker compose exec worker nonews ingest`. If the scheduled one is
   running, it says so and skips.
-- **Updates:** `git pull && docker compose up -d --build`. Do it **between ingest runs**:
-  `docker compose logs --tail 20 worker` shows whether one is running. Restarting the worker
-  during a run abandons its batch: the articles are classified on the next run, but the
-  abandoned batch is still billed.
+- **Updates:** `git pull && docker compose up -d --build`. It's safe during an ingest run: the
+  database keeps the id of each batch sent to Claude, so the restarted worker collects those
+  results on its next run instead of sending the articles again. (A batch still running after 3
+  hours is canceled, restart or not.)
 - **Is it up?** `https://api.<your-domain>/health`. A free uptime monitor on that address
   emails you when it isn't.
 - **Disk:** logs rotate (10 MB × 5 per service); backups keep 7 days. `docker system prune`

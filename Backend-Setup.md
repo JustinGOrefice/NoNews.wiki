@@ -94,8 +94,10 @@ console is the actual bill; `nonews costs` splits it by what each call was for.
 - `NONEWS_DB=path/to/nonews.db`: database location (default `./nonews.db`).
 - `NONEWS_BATCH=0`: one Claude call per article, with results right away. By default `ingest`
   sends all articles as one batch, at half the cost; most batches finish in a few minutes, a few
-  take up to an hour, and `ingest` waits (with `-v` it logs the batch id). A batch still running
-  after 3 hours is cancelled and its articles are classified on the next run.
+  take up to an hour, and `ingest` waits (with `-v` it logs the batch id). The batch id is saved
+  in the database, so an `ingest` stopped while it waits collects that batch on its next run
+  instead of paying for it again. A batch still running 3 hours after it was sent is cancelled
+  and its articles are classified on the next run.
 - `NONEWS_MATCH_MODEL`, `NONEWS_DOC_MODEL`: the models for merging stories and finding
   documents (default `claude-haiku-5-5` for both).
 - `NONEWS_REVIEW=0`: skip the slant reviewer, a second call that checks each included rewrite
