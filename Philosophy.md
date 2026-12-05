@@ -48,9 +48,9 @@ What this means in practice:
 
 How to get balanced counts without lowering the bar for one side:
 
-1. **Measure first.** The classifier tags each Decisions and Good News story with the
-   political actors involved: who decided, and whose cause it advances, where that's stated in
-   the source. A monthly report counts them. (Needs a classifier field; not built yet.)
+1. **Measure first.** Each published Decisions and Good News story is tagged with who decided
+   and whose cause the outcome advances, and `nonews balance` counts them. **Built** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)):
+   see "How the counts are measured" below.
 2. **Fix the inputs, not the stories.** When counts are uneven, first add sources that cover the
    under-represented side's decisions well, especially primary sources such as state
    legislatures, court opinions and agency records, which aren't slanted by an outlet's choices.
@@ -66,6 +66,27 @@ How to get balanced counts without lowering the bar for one side:
 - **Trigger:** a rolling 30-day window. More than 60/40 triggers a review of sources and ranking.
   Below about 20 tagged stories in the window, the counts are reported but not acted on, because
   small samples swing too much.
+- **Party facts** (decided 2026-12-05): the tagger may use what the model knows about who holds
+  an office and their party. The tags are never shown in a story, and story text still uses only
+  the source's facts (2.2).
+- **What is tagged:** both who decided (the side of whoever controls the deciding body) and
+  whose cause the outcome advances, the latter only on issues that divide left and right.
+- **Countries:** all of them, with each country's parties mapped to left or right.
+- **Publishing:** an editor report first. The counts go public once hosting is live and a month
+  of real counts looks sane.
+
+**How the counts are measured** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)): a separate Haiku call (the tagger) runs after the
+classifier. It reads the source's own headline and summary, never the rewrite, plus the section
+the classifier chose. It gives each published Decisions and Good News story:
+- `decided_by`: left, right, both, or none. Courts, central banks, independent regulators,
+  companies and charities are none. A government's agencies count as the governing party's side
+  whichever way they rule.
+- `advances`: left, right, or neither.
+- for Decisions, the kind of body that decided.
+
+The tags live in hidden columns and are never served. They are kept out of the classifier on
+purpose: asking the classifier for them made its rewrites of mirrored stories drift apart
+([[Classifier Eval]]). The tagger's rules are in `backend/src/nonews/tagging_policy.md`.
 
 ### 2.2 Facts from the source, and only the source
 
@@ -101,6 +122,10 @@ alone. The framing is dropped, and the summary states what was decided and who i
 25 points or more above the overall reject rate, or it has no included stories while its
 articles are still being fetched.
 
+**Built** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)): `nonews balance` lists these topics. The tagger gives every article the
+classifier judged, included or rejected, its own hidden topics, so both sides of the comparison
+come from one judge.
+
 ### 2.4 Attention is the reader's, not ours
 
 NoNews should not optimize for time in app, sessions per day, or clicks. Those are the metrics
@@ -131,7 +156,7 @@ Readers can't verify neutrality by feel. They need to be able to inspect it.
   silently updating or deleting.
 
 **Decided:** "Why is this here?" and published corrections come before launch. Public rejection
-statistics and balance counts come after launch, once the political-actor field (2.1) exists.
+statistics and balance counts come after launch. The counts are measured from #89 on (2.1).
 
 **Built** ([#50](https://github.com/JustinGOrefice/NoNews/pull/50)):
 - **"Why is this here?"** on every story page: section, scores against the feed's bar, model,
@@ -251,7 +276,8 @@ Policy v0.6.3 adds the rulings from the [[Editorial Policy Review]]: sports sign
 completed deals, and markets and weather (rows in section 3). It got all 14 new and relabelled
 eval cases right and changed no other verdict. Results are on [[Classifier Eval]].
 
-Still to come: a classifier field for the political actors in a story, so counts can be balanced
-(2.1).
+The political-actor tags for balance counts (2.1) are not in the classifier: a separate tagger
+gives them ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)). Putting them in the classifier (a v0.7.0 draft) failed the release rule;
+see [[Classifier Eval]].
 
 Every policy change is measured on the [[Classifier Eval]] before it ships, under the release rule in 2.6.

@@ -87,13 +87,19 @@ uv run nonews resolve 12 --note "corrected"
 wording; nothing is changed silently. See them at `/v1/corrections` or on the app's Corrections
 page.
 
-## Readers' feedback, weekly metrics and costs (editor only)
+## Readers' feedback, weekly metrics, costs and balance (editor only)
 
 ```bash
 uv run nonews feedback --days 7    # "this was useful", "not for me" and section-length answers
 uv run nonews metrics --weeks 8    # readers, returning readers, useful taps, report rate, by week
 uv run nonews costs --months 3     # what the Claude calls cost, by month, task and model
+uv run nonews balance --days 30    # whose decisions and causes were published, and silent topics
 ```
+
+`nonews balance` reads hidden tags that a Haiku tagger adds during `ingest`, after
+classification (`tag` in `nonews costs`, about $0.0002 a story). Stories still waiting for tags
+are counted separately. See [[Philosophy]] 2.1 and 2.3. The tagger's models can be changed with
+`NONEWS_TAG_SIDE_MODEL` and `NONEWS_TAG_TOPIC_MODEL` (both `claude-haiku-5-5`).
 
 Feedback and check-ins are anonymous (see [[Personalization]] and [[Roadmap]] item 10). Costs
 are recorded during `ingest` from each Claude response's token counts, at the list prices in

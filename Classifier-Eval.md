@@ -486,6 +486,44 @@ Lesson: run paid evals from a worktree of the exact commit and check the policy 
 results. One full run here measured another branch's policy because the shared checkout
 had been switched mid-session.
 
+### Balance tags: a separate tagger, not the classifier (2026-12-05)
+
+Roadmap item 9 needs each published Decisions and Good News story tagged with who decided and
+whose cause it advances ([[Philosophy]] 2.1). The 61 such eval cases got owner-approved labels
+(`expected.tags` in `cases.jsonl`).
+
+**First try: tags in the classifier (policy v0.7.0 draft).** The tags themselves were accurate
+(v93: who decided 100%, advances 100%, body 98%). But the release rule's 5-rep confirmation
+failed it:
+- mirrored pair P17 was rewritten differently in 5 of 5 runs (against 2 of 5 on v0.6.4), and
+  P18 in 3 of 5 (against 0 of 5);
+- r048 and r226 were selected correctly in 1 of 5 runs (against 5 of 5).
+
+Asking for side tags in the same call shifted how Opus wrote and selected. Runs v92 ($2.50),
+v93 ($3.16) and the confirmation ($2.04).
+
+**Shipped: a separate tagger** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)). The classifier and policy stay as they were. The tagger
+eval is `backend/evals/tagger/run_tagger_eval.py`, run on the Max subscription (`claude -p`, no
+API billing):
+
+| | who decided | advances | body | pairs wrong |
+| --- | --- | --- | --- | --- |
+| Opus, prompt v1.0, 3 reps | 98% | 100% | 100% | 0 of 39 |
+| Sonnet, v1.0, 3 reps | 97% | 100% | 100% | 3 of 39 |
+| Haiku, v1.0, 5 reps | 99.7% | 99.3% | 99.6% | 2 of 65 |
+| **Haiku, v1.2, 5 reps** | **100%** | **100%** | **100%** | **0 of 65** |
+
+- Sonnet tagged a conservative church charity "right" in all 3 runs; charities are none.
+- The owner chose Haiku (about $0.0002 a story, against about $0.01 for Opus), then had the
+  prompt refined. v1.1 and v1.2 added: parties from knowledge when the article doesn't say,
+  every law is "legislature", agencies are "government", and a fixed list of issues that
+  divide left and right. Medium effort and a scratchpad note didn't help.
+- Haiku's topics agree with the classifier's on 97 of 98 published cases.
+- A 12-call API check of the production path cost $0.003.
+
+Lesson: these are tuned on the same 61 cases they're scored on. The live report is the real
+test: look at a sample of tagged stories in the first month.
+
 ### Policy v0.6.4: city decisions (2026-12-05)
 
 A City decisions rule for city council sources, in [#79](https://github.com/JustinGOrefice/NoNews/pull/79). 12 cases were added (r223–r234), drafted
