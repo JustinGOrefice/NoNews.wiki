@@ -66,6 +66,11 @@ How to get balanced counts without lowering the bar for one side:
 - **Trigger:** a rolling 30-day window. More than 60/40 triggers a review of sources and ranking.
   Below about 20 tagged stories in the window, the counts are reported but not acted on, because
   small samples swing too much.
+- **Local decisions** (decided 2026-12-05, [#91](https://github.com/JustinGOrefice/NoNews/issues/91)): a city council or state legislature gets the side of
+  the party that controls it, as any other body does. Only national and international stories
+  count toward the 60/40 trigger. State and city splits are reported on their own, never acted
+  on: most big cities are run by one party, so the local split follows which places NoNews
+  covers, not a choice NoNews makes. A story from a city council source counts as city level.
 - **Party facts** (decided 2026-12-05): the tagger may use what the model knows about who holds
   an office and their party. The tags are never shown in a story, and story text still uses only
   the source's facts (2.2).
@@ -80,7 +85,8 @@ classifier. It reads the source's own headline and summary, never the rewrite, p
 the classifier chose. It gives each published Decisions and Good News story:
 - `decided_by`: left, right, both, or none. Courts, central banks, independent regulators,
   companies and charities are none. A government's agencies count as the governing party's side
-  whichever way they rule.
+  whichever way they rule. An officially nonpartisan council or mayor takes the party its
+  members belong to (tagging policy v1.3, [#94](https://github.com/JustinGOrefice/NoNews/pull/94)).
 - `advances`: left, right, or neither.
 - for Decisions, the kind of body that decided.
 

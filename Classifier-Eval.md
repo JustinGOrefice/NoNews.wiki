@@ -486,6 +486,26 @@ Lesson: run paid evals from a worktree of the exact commit and check the policy 
 results. One full run here measured another branch's policy because the shared checkout
 had been switched mid-session.
 
+### Balance tags: city councils and the level split (2026-12-05)
+
+Issue [#91](https://github.com/JustinGOrefice/NoNews/issues/91), shipped in [#94](https://github.com/JustinGOrefice/NoNews/pull/94). The owner chose to tag councils by the party that controls
+them and report state and city splits apart from the 60/40 trigger ([[Philosophy]] 2.1).
+
+- **Labels:** the Denver budget pair (P12, s036/s037) now accepts only "left". The four city
+  council cases r223–r226 (Oakland, Baltimore, Nashville, Seattle) got side labels: left,
+  neither, legislature. 65 labelled cases in all.
+- **Pair check:** the eval now also fails a pair when both stories allow the same answers for a
+  field and get different ones, so a multi-answer label can't hide a mirrored story drifting.
+- **Prompt v1.3:** officially nonpartisan councils and mayors take the party of their members.
+
+| side-tag run (Haiku, subscription) | misses | mirrored pairs wrong |
+| --- | --- | --- |
+| v1.2, rescored with the new labels (t4 + t9, 10 reps) | 5 (s037 "none") | 5 |
+| **v1.3, 5 reps (t10)** | **0 of 325** | **0 of 65** |
+
+Only the prompt text changed, on a call path already checked against the API in #89, so no
+paid check was run.
+
 ### Format: quick updates or long reads, its own call (2026-12-05)
 
 Roadmap item 11's format toggle ([#92](https://github.com/JustinGOrefice/NoNews/pull/92)). The owner chose the Haiku tagger over the classifier,
