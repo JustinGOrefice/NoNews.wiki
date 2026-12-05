@@ -48,7 +48,7 @@
    each Decisions story links to the official document behind it, so readers can check it
    themselves.
    - **Identify:** a Haiku 5.5 call names the kind of document (federal rule, executive
-     order, bill, federal court ruling, or other) and writes short searches in its formal
+     order, bill, federal or state court ruling, or other) and writes short searches in its formal
      wording, using only what the article says.
    - **Pick:** the searches run against the official database, and a second call picks the
      exact document, or none. An unsure match gets no link, not a guess.
@@ -58,10 +58,14 @@
      - Congress.gov for bills ([#49](https://github.com/JustinGOrefice/NoNews/pull/49)). The
        candidates include every bill that just passed both chambers, because an enacted
        bill's title can say nothing about it;
-     - CourtListener for federal court rulings (#49). New opinions can take a few days to
-       appear there.
+     - CourtListener for federal court rulings (#49) and state court rulings
+       ([#85](https://github.com/JustinGOrefice/NoNews/pull/85)). The search covers every court, and the pick call checks it's the
+       right one. New opinions can take a few days to appear there.
 
-     The last two need keys (see [[Backend Setup]]). State, local and foreign decisions get no
+     The last two need keys (see [[Backend Setup]]). Stories from a primary source (the
+     Federal Register, Congress.gov, Open States, city councils) are skipped, because they
+     already link to the official record. State laws reported by outlets
+     ([#83](https://github.com/JustinGOrefice/NoNews/issues/83)) and other countries' documents ([#84](https://github.com/JustinGOrefice/NoNews/issues/84)) get no
      link for now.
    - **Retries:** a rule is often published days after the news, so a story not found is
      searched again daily for a week.

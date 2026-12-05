@@ -20,7 +20,7 @@ Federal Register needs no key. The other two databases are used once their keys 
 | Database | Documents | Key | Where to get it |
 |---|---|---|---|
 | Congress.gov (and GovInfo) | U.S. bills | `CONGRESS_API_KEY` | https://api.congress.gov/sign-up/ (free; emailed) |
-| CourtListener | Federal court rulings | `COURTLISTENER_TOKEN` | Free account at courtlistener.com; the token is in your profile |
+| CourtListener | Federal and state court rulings | `COURTLISTENER_TOKEN` | Free account at courtlistener.com; the token is in your profile |
 
 ## Key for state laws (local decisions)
 

@@ -36,10 +36,13 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 5. ~~Merge the same story when several sources cover it.~~ **Done**
    ([#47](https://github.com/JustinGOrefice/NoNews/pull/47)): see [[How It Works]].
 6. Link Decisions stories to the primary document (bill text, ruling, rule). **Done for U.S.
-   federal documents:** rules and executive orders (Federal Register,
-   [#48](https://github.com/JustinGOrefice/NoNews/pull/48)), bills (Congress.gov) and federal
-   court rulings (CourtListener, [#49](https://github.com/JustinGOrefice/NoNews/pull/49)). State,
-   local and foreign documents aren't linked yet.
+   documents:** rules and executive orders (Federal Register,
+   [#48](https://github.com/JustinGOrefice/NoNews/pull/48)), bills (Congress.gov,
+   [#49](https://github.com/JustinGOrefice/NoNews/pull/49)), and federal and state court rulings (CourtListener,
+   #49 and [#85](https://github.com/JustinGOrefice/NoNews/pull/85)). State laws and city decisions come straight from the
+   official record ([#63](https://github.com/JustinGOrefice/NoNews/pull/63), [#79](https://github.com/JustinGOrefice/NoNews/pull/79)), so those stories already link
+   to it. Still open: state laws reported by outlets
+   ([#83](https://github.com/JustinGOrefice/NoNews/issues/83)) and other countries' documents ([#84](https://github.com/JustinGOrefice/NoNews/issues/84)).
 7. ~~App polish: icon and splash screen, saved stories, "report a problem" button, and an
    optional daily digest notification.~~ **Done**: "report a problem" ([#51](https://github.com/JustinGOrefice/NoNews/pull/51)),
    saved stories kept on the device ([#52](https://github.com/JustinGOrefice/NoNews/pull/52)), the "horizon" icon and
