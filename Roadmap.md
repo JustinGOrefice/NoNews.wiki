@@ -60,7 +60,7 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
       section, so following topics can't narrow the feed into a bubble.
     - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,
       it would only reorder a section and never hide stories.
-12. **Comprehensive unit and integration testing.** The backend has unit tests (about 97%
+12. ~~**Comprehensive unit and integration testing.**~~ **Done** (#67, #70, #72). The backend has unit tests (about 97%
     coverage) and integration tests; the app has unit tests; end-to-end tests run both together.
     - ~~**App unit tests:** a test setup for the Expo app (Jest with React Native Testing
       Library), starting with the logic that has none yet: personalization ranking, the feed's
@@ -79,4 +79,5 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
       following a topic, a state reader seeing their state's laws, report a problem, corrections.~~ **Done**
       ([#72](https://github.com/JustinGOrefice/NoNews/pull/72)): Playwright drives the web build against a seeded
       backend. It found the web tab bar running off phone-width screens, now fixed.
-    - **CI:** run all of it on every pull request, with no real API keys or paid calls.
+    - ~~**CI:** run all of it on every pull request, with no real API keys or paid calls.~~
+      **Done**: all three suites run on every pull request and are required to merge.
