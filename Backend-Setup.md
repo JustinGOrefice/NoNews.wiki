@@ -99,7 +99,9 @@ uv run nonews balance --days 30    # whose decisions and causes were published, 
 `nonews balance` reads hidden tags that a Haiku tagger adds during `ingest`, after
 classification (`tag` in `nonews costs`, about $0.0002 a story). Stories still waiting for tags
 are counted separately. See [[Philosophy]] 2.1 and 2.3. The tagger's models can be changed with
-`NONEWS_TAG_SIDE_MODEL` and `NONEWS_TAG_TOPIC_MODEL` (both `claude-haiku-5-5`).
+`NONEWS_TAG_SIDE_MODEL` and `NONEWS_TAG_TOPIC_MODEL` (both `claude-haiku-5-5`). A second Haiku
+call gives each published story its format, quick update or long read, for the app's format
+preference (`format` in `nonews costs`; model `NONEWS_FORMAT_MODEL`, default `claude-haiku-5-5`).
 
 Feedback and check-ins are anonymous (see [[Personalization]] and [[Roadmap]] item 10). Costs
 are recorded during `ingest` from each Claude response's token counts, at the list prices in

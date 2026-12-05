@@ -486,6 +486,37 @@ Lesson: run paid evals from a worktree of the exact commit and check the policy 
 results. One full run here measured another branch's policy because the shared checkout
 had been switched mid-session.
 
+### Format: quick updates or long reads, its own call (2026-12-05)
+
+Roadmap item 11's format toggle ([#92](https://github.com/JustinGOrefice/NoNews/pull/92)). The owner chose the Haiku tagger over the classifier,
+then the format moved to a call of its own. Adding a `format` field to the balance tagging call
+made the side tags less steady (61 labelled cases, 5 reps each, Haiku on the subscription):
+
+| side-tag run | misses | mirrored pairs wrong |
+| --- | --- | --- |
+| v1.2 as shipped (t4, rerun t9) | 0 and 3 | 0 and 1 |
+| v1.3: format in the same call (t7) | 5 | 2 |
+| v1.3: format moved last (t8) | 15 | 9 |
+
+The format call (`format_policy.md`) was scored against owner-approved `expected.format` labels
+on all 100 published cases (8 long, 4 either, 88 quick), 3 reps each:
+
+| format prompt | right | long reads found |
+| --- | --- | --- |
+| v1.0 | 98% (294/300) | 19/24 |
+| **v1.1: signs of a long piece** | **99% (298/300)** | **24/24** |
+
+v1.1 added general signs (a headline that explains why or how, a summary that opens with a
+person or scene, a source of long pieces) and said a rule, law or ruling is quick however long
+the document. A 12-call API check cost $0.001.
+
+Lesson: the item 9 lesson holds at a smaller scale. One more field in a call shifts the others,
+so check every field the call already gives, not just the new one.
+
+Also found: the approved side-tag labels accept both "none" and "left" for the Denver council in
+pair P12, so the eval missed Haiku tagging it by the outcome
+([#91](https://github.com/JustinGOrefice/NoNews/issues/91)).
+
 ### Balance tags: a separate tagger, not the classifier (2026-12-05)
 
 Roadmap item 9 needs each published Decisions and Good News story tagged with who decided and

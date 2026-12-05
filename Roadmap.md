@@ -68,9 +68,9 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
     - ~~**Variety:** keep a few stories from outside a reader's interests near the top of each
       section, so following topics can't narrow the feed into a bubble.~~ **Done**
       ([#86](https://github.com/JustinGOrefice/NoNews/pull/86)): every 4th place goes to a story outside the reader's interests.
-    - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,
-      it would only reorder a section and never hide stories. A feature request
-      ([#87](https://github.com/JustinGOrefice/NoNews/issues/87)): it needs a new classifier field, because NoNews has no length signal yet.
+    - ~~**Format toggle:** let readers prefer quick updates or long reads.~~ **Done** ([#92](https://github.com/JustinGOrefice/NoNews/pull/92)): a
+      separate Haiku call judges each published story quick or long, and the reader's preferred
+      format comes first within each group. Nothing is hidden.
 12. ~~**Comprehensive unit and integration testing.**~~ **Done** (#67, #70, #72). The backend has unit tests (about 97%
     coverage) and integration tests; the app has unit tests; end-to-end tests run both together.
     - ~~**App unit tests:** a test setup for the Expo app (Jest with React Native Testing

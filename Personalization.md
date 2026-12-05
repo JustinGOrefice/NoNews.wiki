@@ -50,6 +50,14 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
   asks `/v1/feed/sports/results` for all four leagues, only when the reader follows a team, and
   keeps that team's games on the device, so the server never learns which teams anyone follows.
   Teams match by full name, the same name the classifier tags stories with.
+- **Format** ([#92](https://github.com/JustinGOrefice/NoNews/pull/92), decided 2026-12-05): a reader can prefer quick updates or long reads. A
+  separate Haiku call judges each published story's format from the source's headline and summary
+  (`format_policy.md`; only 4 of 15 feeds carry full text, so there is no word count). Within
+  each group below the substance-5 Decisions, the preferred format comes first, newest first
+  otherwise. Long reads that moved up say "Because you prefer long reads"; quick updates aren't
+  labelled, since nearly every story is one. "Why is this here?" shows the format. It is not in
+  the classifier or the balance tagging call: adding it to the tagging call made the side tags
+  less steady ([[Classifier Eval]]).
 - **Where readers choose:** the Your interests screen (from About, and a one-time card at the top
   of the feeds), and the topic, sport and team chips on every story page. Teams are followed
   only from stories.
@@ -79,8 +87,7 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
   reader's topic matches. Keep the formula simple and explainable ("Why am I seeing this?").
 - ~~**Variety**: guarantee some stories from outside the reader's interests (the "interesting"
   part of the brief).~~ Done, see Variety above.
-- **Format** (quick updates or long reads): needs a classifier field first
-  ([#87](https://github.com/JustinGOrefice/NoNews/issues/87)).
+- ~~**Format** (quick updates or long reads).~~ Done, see Format above.
 - **Daily digest**: a short, finite list ("you're caught up") instead of an endless scroll.
 - ~~**Feedback**: "more like this" and "less like this", applied to topics, never to
   viewpoints.~~ Done, see Feedback above. "More like this" was left out: following a chip does it.
