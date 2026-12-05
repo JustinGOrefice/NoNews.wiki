@@ -15,7 +15,7 @@ item 1).
   milestones go to everyone. Regular-season results go **only to readers who follow one of the
   teams**, as final scores from BALLDONTLIE with no AI call
   ([#69](https://github.com/JustinGOrefice/NoNews/pull/69); see [[Personalization]]). The free tier covers the NBA, NFL, MLB and
-  WNBA. Other leagues cost $9.99 a month each, which is tracked on the [[Roadmap]].
+  WNBA. Other leagues cost $9.99 a month each ([#74](https://github.com/JustinGOrefice/NoNews/issues/74)).
 - **Completed trades, transfers and signings** belong in Sports, stated as fact. Rumors and talks
   stay out.
 - **Sources: primary sources first.** Prefer official records (laws, rulings, rules, results) to
@@ -46,7 +46,7 @@ A source is dropped when any of these holds:
 - Its feed has been broken for two weeks with no fix in sight.
 
 ESPN is the first source to check against these once hosting is live: it carries a lot of
-punditry, and its reject rate can only be measured on the server's data.
+punditry, and its reject rate can only be measured on the server's data ([#75](https://github.com/JustinGOrefice/NoNews/issues/75)).
 
 ## Already answered
 

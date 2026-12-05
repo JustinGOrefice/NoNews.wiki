@@ -6,8 +6,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 1. ~~**Editorial policy review**: neutrality, source balance, section scope.~~ **Done**: the
    owner's decisions and source criteria are on [[Editorial Policy Review]]; regular-season final
    scores for followers of the teams ([#69](https://github.com/JustinGOrefice/NoNews/pull/69), [#71](https://github.com/JustinGOrefice/NoNews/pull/71)); policy v0.6.3 with the rulings ([#73](https://github.com/JustinGOrefice/NoNews/pull/73)).
-   Follow-ups: check ESPN against the source criteria once hosting is live, and final scores for
-   more leagues (NHL, MLS, Premier League) at $9.99 a month each.
+   Follow-ups are feature requests: final scores for more leagues ([#74](https://github.com/JustinGOrefice/NoNews/issues/74)) and an ESPN
+   check once hosting is live ([#75](https://github.com/JustinGOrefice/NoNews/issues/75)).
 2. ~~**Personalization**: topics, teams, and region, without filter bubbles, and feeds that
    end ("You're caught up").~~ **Done**: interest tags in the classifier ([#55](https://github.com/JustinGOrefice/NoNews/pull/55)),
    following and feeds that end in the app ([#56](https://github.com/JustinGOrefice/NoNews/pull/56)). See [[Personalization]].
