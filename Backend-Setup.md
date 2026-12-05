@@ -36,6 +36,20 @@ run. After the day's limit, state laws stop until the next UTC day.
 
 Fetching state laws by hand, or recording test fixtures, uses the same daily allowance.
 
+## Key for team results (final scores)
+
+Readers who follow an NBA, NFL, MLB or WNBA team get its regular-season final scores in Sports
+(see [[Personalization]]). They come from [BALLDONTLIE](https://www.balldontlie.io/): create a free
+account, then copy the key from the dashboard. Set it as `BALLDONTLIE_API_KEY`. Without it, ingest
+skips final scores.
+
+The free tier covers game results for those four leagues, at 5 requests a minute. Ingest spaces
+requests 13 seconds apart and asks each league at most once an hour, for yesterday and today
+(UTC): 4 requests an hour in all. Its terms allow commercial use on the free plan, with no
+attribution required. Other leagues cost $9.99 a month each (the NWSL isn't covered).
+
+Scores are written from the game data with no AI call, so they add nothing to the Claude bill.
+
 Put the keys in `backend/.env`, one `NAME=value` per line. `nonews` reads that file at startup, and
 git ignores it. A variable already set in your shell wins over the file.
 

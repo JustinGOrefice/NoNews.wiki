@@ -3,8 +3,11 @@
 The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monetization]]
 (how NoNews pays for itself).
 
-1. **Editorial policy review** (planned): neutrality, source balance, section scope. See
-   [[Editorial Policy Review]].
+1. **Editorial policy review** (in progress): neutrality, source balance, section scope. See
+   [[Editorial Policy Review]]. The owner's decisions are in (markets and weather, sports scope,
+   completed deals, source criteria). Done: regular-season final scores for followers of the
+   teams ([#69](https://github.com/JustinGOrefice/NoNews/pull/69)). Next: policy v0.6.3 with those rulings, measured by an eval run.
+   Follow-up: final scores for more leagues (NHL, MLS, Premier League) at $9.99 a month each.
 2. ~~**Personalization**: topics, teams, and region, without filter bubbles, and feeds that
    end ("You're caught up").~~ **Done**: interest tags in the classifier ([#55](https://github.com/JustinGOrefice/NoNews/pull/55)),
    following and feeds that end in the app ([#56](https://github.com/JustinGOrefice/NoNews/pull/56)). See [[Personalization]].

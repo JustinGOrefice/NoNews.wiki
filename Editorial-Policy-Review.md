@@ -1,47 +1,64 @@
-# Editorial policy review (to do)
+# Editorial policy review
 
 The policy Claude applies to each article lives in
-[`backend/src/nonews/editorial_policy.md`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/editorial_policy.md).
-It is a **draft (v0.2: sports added)**, written to get the pipeline running. It needs a dedicated
-review before launch. These are the open questions for that review.
+[`backend/src/nonews/editorial_policy.md`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/editorial_policy.md)
+(v0.6.2 at the time of this review). This page began as a list of open questions for the v0.2 draft. Most had already been answered
+by later policy versions or by [[Philosophy]]. The owner decided the rest on 2026-12-04 (roadmap
+item 1).
 
-## Neutrality ("apolitical")
-- What does "apolitical" mean in practice: neutral wording only, or also balanced
-  story selection? Neutral wording can still produce a slanted feed if one side's
-  decisions are covered more often.
-- How do we measure balance? Options: an audit set of known stories rated by
-  readers from different viewpoints, or tracking coverage of each branch and party
-  over time.
-- When should party affiliation appear? The current rule says "only if essential,
-  and then for all sides equally". Is that enough?
-- Is the source list itself balanced? Public broadcasters are perceived as
-  left-leaning by part of the audience. Should we lean harder on primary sources
-  (Federal Register, court opinions, Congress.gov, parliament records)?
+## Decided in the review (2026-12-04)
 
-## Scope of each section
-- Decisions: which jurisdictions (US only, or international)? Should state and
-  local decisions be included? How significant must a rule be?
-- Good news: where is the line between substantive good news and fluff or PR?
-- Deep dives: should academic outlets that publish opinion (e.g. The Conversation)
-  be filtered per article?
-- Are markets and weather always out?
+- **Markets and weather: decisions in, noise out.** Central bank rate decisions and official
+  policy responses (a declared emergency, a relief program) are Decisions. Daily market moves,
+  stock prices, forecasts and storm coverage are trivial.
+- **Sports scope.** Postseason games, finals, championships, major tournaments, and records or
+  milestones go to everyone. Regular-season results go **only to readers who follow one of the
+  teams**, as final scores from BALLDONTLIE with no AI call
+  ([#69](https://github.com/JustinGOrefice/NoNews/pull/69); see [[Personalization]]). The free tier covers the NBA, NFL, MLB and
+  WNBA. Other leagues cost $9.99 a month each, which is tracked on the [[Roadmap]].
+- **Completed trades, transfers and signings** belong in Sports, stated as fact. Rumors and talks
+  stay out.
+- **Sources: primary sources first.** Prefer official records (laws, rulings, rules, results) to
+  coverage of them. Add outlets for balance only if the actor counts (roadmap item 9) show a skew
+  past 60/40. The criteria for adding and dropping a source are below.
+- **Still to do:** policy v0.6.3 with these rulings. Feed recaps of regular-season games become
+  trivial for everyone, which also settles eval case r164 (it flipped between runs). The new
+  version is measured with an eval run before it ships ([[Classifier Eval]]).
 
-## Sports (added in v0.2)
-- Which sports and competitions count as "significant"? Global only, or also
-  college and local teams?
-- Do completed trades and signings belong, or only results and achievements?
-- Obituaries of major sports figures: include them, and how?
-- ESPN carries a lot of punditry. Watch its reject rate and drop it if the filter
-  isn't enough.
+## Source criteria
 
-## Misinformation
-- The allowlist is the main defence. Who maintains it, and what are the criteria
-  for adding or removing a source?
-- Do we show corrections when a source updates or retracts a story?
-- Should every Decisions story link to the primary document when one exists?
+A source is added when it meets all of these:
+1. **It fits a source kind:** a primary source, a public broadcaster, science and research,
+   solutions journalism, or sports media.
+2. **Original work:** its own reporting or official records, not aggregation or rewrites of
+   other outlets.
+3. **A public corrections policy**, and a record of using it.
+4. **A working feed or API** that gives the headline, a description and a stable link.
+5. **A two-week trial:** after two weeks in production, the editor checks its include rate
+   (the share of its articles the policy publishes) and any reader reports. Keep it if enough of what it
+   publishes passes the policy to be worth its classifier cost, and nothing it contributed needed
+   a correction for slant or accuracy.
 
-## Process
-- Version the policy, and record which version classified each article.
-- Build an eval set (about 100 labelled headlines, including hard cases) so policy
-  changes can be measured before shipping.
-- Add a "report a problem with this story" button in the app.
+A source is dropped when any of these holds:
+- Its include rate stays so low that it mostly costs classifier calls (a month under about 5% is
+  the starting point for a look).
+- Stories from it need repeated corrections, or it drops its corrections policy.
+- Its feed has been broken for two weeks with no fix in sight.
+
+ESPN is the first source to check against these once hosting is live: it carries a lot of
+punditry, and its reject rate can only be measured on the server's data.
+
+## Already answered
+
+| Question (v0.2) | Answer |
+|---|---|
+| What "apolitical" means; balanced selection, not only wording | [[Philosophy]] 2.1: neutral wording and balanced coverage, measured by counts of whose decisions appear |
+| How to measure balance | The reviewer pass and its slant eval pairs ([[Classifier Eval]]), and the actor counts (roadmap item 9) |
+| When party affiliation appears | The policy's neutral-wording rules: only when essential, and then for all sides equally |
+| Which jurisdictions; state and local decisions | The policy's Decisions scope; state laws shipped in [#63](https://github.com/JustinGOrefice/NoNews/pull/63), cities next |
+| The line between good news and fluff or PR | The policy's Good News section and the `commercial` reject reason |
+| Opinion from academic outlets (The Conversation) | Judged per article: `opinion` is a reject reason |
+| Obituaries of sports figures | The policy's sports rules |
+| Corrections when a source updates or retracts | Shipped: revisions are reclassified, and public corrections are listed at `/v1/corrections` |
+| Links to primary documents | Shipped: Decisions stories link to the bill, rule or ruling when one is found |
+| Versioning, eval set, report button | Shipped: each article records its policy version and model; the eval set has about 170 labelled cases; the app has "Report a problem" |

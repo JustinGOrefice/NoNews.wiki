@@ -35,6 +35,14 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
   Decisions. No one else sees them in a feed, though a direct link works for anyone. They come
   from Open States, pass a cheap screen (title rules, then Haiku), then the classifier, which
   judges their substance for that state (policy v0.6.1). City councils come later.
+- **Team results** ([#69](https://github.com/JustinGOrefice/NoNews/pull/69)): a reader who follows an NBA, NFL, MLB or WNBA team
+  gets its regular-season final scores in Sports, ranked up like any followed story. Everyone
+  else's Sports section keeps only postseason games, records and other significant results
+  (decided in the [[Editorial Policy Review]]). The scores come from BALLDONTLIE and are written
+  from the game data with no AI call ("Boston Celtics beat New York Knicks 112-104"). The app
+  asks `/v1/feed/sports/results` for all four leagues, only when the reader follows a team, and
+  keeps that team's games on the device, so the server never learns which teams anyone follows.
+  Teams match by full name, the same name the classifier tags stories with.
 - **Where readers choose:** the Your interests screen (from About, and a one-time card at the top
   of the feeds), and the topic, sport and team chips on every story page. Teams are followed
   only from stories.
