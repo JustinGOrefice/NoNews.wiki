@@ -25,6 +25,31 @@ profile may not find it.
 
 `pre-commit run --all-files` runs every hook across the repo.
 
+## Backend integration tests
+
+`backend/tests/integration/` runs one real ingest end to end (fetch, prefilter, local screen,
+classify, merge, document links), then checks the API on the database it produced.
+
+- **Recorded, not live:** the tests replay responses recorded from the real feeds and APIs
+  (`tests/fixtures/recorded/`). Request headers, where the keys go, are never recorded.
+- **Claude is scripted:** the classifier, screen, matcher and document finder get stand-ins
+  that decide from a hash of the headline. No paid calls, and the same answer every time.
+- **The clock is frozen** at the recording time, so date windows match the recorded requests.
+- **The tests check invariants** (every article decided, state laws only for that state, merged
+  versions shown once, documents from official databases, a second run changes nothing), so a
+  new recording needs no new expectations.
+- **A request the recording lacks fails the test.** When a change makes the pipeline ask for
+  something new, re-record:
+
+  ```bash
+  cd backend && uv run python -m tests.integration.record
+  ```
+
+  It needs `OPENSTATES_API_KEY`, `CONGRESS_API_KEY` and `COURTLISTENER_TOKEN` in `backend/.env`,
+  takes about 2 minutes, and uses about 12 of Open States' 250 daily requests. It refuses to
+  save if a key appears in a response or a service failed. Recordings are byte-exact: the
+  whitespace hooks skip them.
+
 ## App tests
 
 Jest with React Native Testing Library (`jest-expo`). Tests sit next to the code they test,

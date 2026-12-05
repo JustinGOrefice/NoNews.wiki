@@ -61,17 +61,20 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
     - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,
       it would only reorder a section and never hide stories.
 12. **Comprehensive unit and integration testing.** The backend has unit tests (about 97%
-    coverage), but nothing tests the pieces together yet.
+    coverage) and integration tests; the app has unit tests.
     - ~~**App unit tests:** a test setup for the Expo app (Jest with React Native Testing
       Library), starting with the logic that has none yet: personalization ranking, the feed's
       window and "Show earlier stories", saved stories, and the daily digest setting.~~ **Done**
       ([#67](https://github.com/JustinGOrefice/NoNews/pull/67)): 52 tests, 98% line coverage of the app's logic. They found two ranking bugs,
       now fixed: "see less" on mixed stories, and the reason shown on national stories for state
       readers.
-    - **Backend integration tests:** the full ingest pipeline (fetch, prefilter and local screen,
+    - ~~**Backend integration tests:** the full ingest pipeline (fetch, prefilter and local screen,
       classify, merge, document links) against recorded responses from the real feeds and APIs
       (RSS, Open States, Federal Register, Congress.gov, CourtListener), then the API on the
-      resulting database.
+      resulting database.~~ **Done**
+      ([#70](https://github.com/JustinGOrefice/NoNews/pull/70)): one real ingest replayed from recorded responses, with
+      Claude scripted. Recording it found Open States' 250-requests-a-day cap, fixed in
+      [#68](https://github.com/JustinGOrefice/NoNews/pull/68).
     - **End-to-end:** the app against a local backend seeded with known stories: feeds that end,
       following a topic, a state reader seeing their state's laws, report a problem, corrections.
     - **CI:** run all of it on every pull request, with no real API keys or paid calls.
