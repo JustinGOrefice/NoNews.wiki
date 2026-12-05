@@ -60,11 +60,13 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
     returning readers ([#59](https://github.com/JustinGOrefice/NoNews/pull/59)). Once a week the
     app sends only whether it also checked in the week before; the backend keeps the week and
     that flag. `nonews metrics` shows all of these by week, with the report rate.
-11. **Personalization options** (not decided yet; see [[Personalization]]):
-    - **Variety:** keep a few stories from outside a reader's interests near the top of each
-      section, so following topics can't narrow the feed into a bubble.
+11. **Personalization options** (see [[Personalization]]):
+    - ~~**Variety:** keep a few stories from outside a reader's interests near the top of each
+      section, so following topics can't narrow the feed into a bubble.~~ **Done**
+      ([#86](https://github.com/JustinGOrefice/NoNews/pull/86)): every 4th place goes to a story outside the reader's interests.
     - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,
-      it would only reorder a section and never hide stories.
+      it would only reorder a section and never hide stories. A feature request
+      ([#87](https://github.com/JustinGOrefice/NoNews/issues/87)): it needs a new classifier field, because NoNews has no length signal yet.
 12. ~~**Comprehensive unit and integration testing.**~~ **Done** (#67, #70, #72). The backend has unit tests (about 97%
     coverage) and integration tests; the app has unit tests; end-to-end tests run both together.
     - ~~**App unit tests:** a test setup for the Expo app (Jest with React Native Testing

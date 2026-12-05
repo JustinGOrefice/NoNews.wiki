@@ -31,6 +31,10 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
   something the reader follows or their region; (3) everything else; (4) stories only about
   things they see less of. Within each group, newest first. A reader in a U.S. state also gets
   national stories first.
+- **Variety** ([#86](https://github.com/JustinGOrefice/NoNews/pull/86), decided 2026-12-05): while matched stories remain, every 4th
+  place after the substance-5 Decisions goes to the newest story from outside the reader's
+  interests, labelled "Outside your interests". See-less stories are never pulled up, and nothing
+  changes for a reader whose stories match nothing.
 - **Local decisions** ([#63](https://github.com/JustinGOrefice/NoNews/pull/63)): a reader who chooses a U.S. state also gets the laws it enacts in
   Decisions. No one else sees them in a feed, though a direct link works for anyone. They come
   from Open States, pass a cheap screen (title rules, then Haiku), then the classifier, which
@@ -73,8 +77,10 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
 - **Local Decisions**: more cities ([#76](https://github.com/JustinGOrefice/NoNews/issues/76)).
 - **Ranking** within a section: blend recency, the classifier's `substance` score, and the
   reader's topic matches. Keep the formula simple and explainable ("Why am I seeing this?").
-- **Variety**: guarantee some stories from outside the reader's interests (the "interesting"
-  part of the brief).
+- ~~**Variety**: guarantee some stories from outside the reader's interests (the "interesting"
+  part of the brief).~~ Done, see Variety above.
+- **Format** (quick updates or long reads): needs a classifier field first
+  ([#87](https://github.com/JustinGOrefice/NoNews/issues/87)).
 - **Daily digest**: a short, finite list ("you're caught up") instead of an endless scroll.
 - ~~**Feedback**: "more like this" and "less like this", applied to topics, never to
   viewpoints.~~ Done, see Feedback above. "More like this" was left out: following a chip does it.
