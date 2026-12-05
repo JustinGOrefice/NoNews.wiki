@@ -36,6 +36,21 @@ run. After the day's limit, state laws stop until the next UTC day.
 
 Fetching state laws by hand, or recording test fixtures, uses the same daily allowance.
 
+## Tokens for city councils (local decisions)
+
+Readers who choose a covered city see what its council passes. These decisions come from the
+[Legistar Web API](https://webapi.legistar.com/Help), which needs no key for 17 of the 19
+cities. New York and Philadelphia require a free token, and ingest skips them without it:
+
+| City | Variable | How to get it |
+| --- | --- | --- |
+| New York City | `LEGISTAR_TOKEN_NYC` | The form at https://council.nyc.gov/legislation/api (the key arrives by email) |
+| Philadelphia | `LEGISTAR_TOKEN_PHILA` | No published process: ask the City Council's Chief Clerk |
+
+Legistar takes the token only in the URL. NoNews never logs or stores that URL: its errors
+leave it out, and the CLI turns off httpx's request log. Each city is asked at most every
+6 hours, about 76 requests a day in all.
+
 ## Key for team results (final scores)
 
 Readers who follow an NBA, NFL, MLB or WNBA team get its regular-season final scores in Sports

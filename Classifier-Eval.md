@@ -486,6 +486,26 @@ Lesson: run paid evals from a worktree of the exact commit and check the policy 
 results. One full run here measured another branch's policy because the shared checkout
 had been switched mid-session.
 
+### Policy v0.6.4: city decisions (2026-12-05)
+
+A City decisions rule for city council sources, in [#79](https://github.com/JustinGOrefice/NoNews/pull/79). 12 cases were added (r223–r234), drafted
+from real Legistar items and reviewed by the owner: 4 decisions and 8 trivial (a contract, job
+renames, a non-binding resolution, an accounting fund, a fee fix, a union agreement, transit
+bonds, an emergency renewal).
+
+| | v0.6.3 (v89) | v0.6.4 |
+| --- | --- | --- |
+| Selection | 99% (182/183) | 100% (195/195, v90, after relabelling r227 and r228) |
+| Rewrite checks (pair cases) | 99.1% | 99.1% (v91) |
+| Pairs rewritten alike | 50% (8.5/17) | 56% (9.5/17, v91) |
+
+v90 (all 195 cases, $1.60) ran without `--review` by mistake. Its selection still counts,
+because the slant reviewer only rewrites included stories, but its pairs score (29%) doesn't.
+v91 reran the 36 pair cases with the reviewer, as in production, for $0.71.
+
+Lesson: the eval runner leaves the slant reviewer off unless `--review` is passed. Pass it
+for every Opus run compared with a production baseline, and check `meta.review` in the results.
+
 ### Policy v0.6.3: sports, deals, markets and weather (2026-12-05)
 
 The owner's rulings from the [[Editorial Policy Review]], in [#73](https://github.com/JustinGOrefice/NoNews/pull/73). r101 and r164

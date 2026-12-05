@@ -34,7 +34,10 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
 - **Local decisions** ([#63](https://github.com/JustinGOrefice/NoNews/pull/63)): a reader who chooses a U.S. state also gets the laws it enacts in
   Decisions. No one else sees them in a feed, though a direct link works for anyone. They come
   from Open States, pass a cheap screen (title rules, then Haiku), then the classifier, which
-  judges their substance for that state (policy v0.6.1). City councils come later.
+  judges their substance for that state (policy v0.6.1).
+- **City decisions** ([#79](https://github.com/JustinGOrefice/NoNews/pull/79)): a reader in one of 19 covered cities can choose it under their state,
+  and also gets what its council passes. The reason line names the closest place ("Because
+  you're in Columbus"). Policy v0.6.4 judges their substance for that city.
 - **Team results** ([#69](https://github.com/JustinGOrefice/NoNews/pull/69)): a reader who follows an NBA, NFL, MLB or WNBA team
   gets its regular-season final scores in Sports, ranked up like any followed story. Everyone
   else's Sports section keeps only postseason games, records and other significant results
@@ -67,7 +70,7 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
 - **Onboarding picker**: choose topics, sports and teams, and a location. Store it on the
   device, with no account needed.
 - **Follow a topic or team** from any story's tags.
-- **Local Decisions**: city councils (state laws are done).
+- **Local Decisions**: more cities ([#76](https://github.com/JustinGOrefice/NoNews/issues/76)).
 - **Ranking** within a section: blend recency, the classifier's `substance` score, and the
   reader's topic matches. Keep the formula simple and explainable ("Why am I seeing this?").
 - **Variety**: guarantee some stories from outside the reader's interests (the "interesting"

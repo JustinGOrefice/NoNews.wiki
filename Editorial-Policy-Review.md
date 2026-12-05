@@ -55,7 +55,7 @@ punditry, and its reject rate can only be measured on the server's data ([#75](h
 | What "apolitical" means; balanced selection, not only wording | [[Philosophy]] 2.1: neutral wording and balanced coverage, measured by counts of whose decisions appear |
 | How to measure balance | The reviewer pass and its slant eval pairs ([[Classifier Eval]]), and the actor counts (roadmap item 9) |
 | When party affiliation appears | The policy's neutral-wording rules: only when essential, and then for all sides equally |
-| Which jurisdictions; state and local decisions | The policy's Decisions scope; state laws shipped in [#63](https://github.com/JustinGOrefice/NoNews/pull/63), cities next |
+| Which jurisdictions; state and local decisions | The policy's Decisions scope; state laws shipped in [#63](https://github.com/JustinGOrefice/NoNews/pull/63), city councils in [#79](https://github.com/JustinGOrefice/NoNews/pull/79) |
 | The line between good news and fluff or PR | The policy's Good News section and the `commercial` reject reason |
 | Opinion from academic outlets (The Conversation) | Judged per article: `opinion` is a reject reason |
 | Obituaries of sports figures | The policy's sports rules |

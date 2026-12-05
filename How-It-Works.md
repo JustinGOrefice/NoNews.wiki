@@ -14,10 +14,16 @@
      each state legislature is a local source, read from Open States. Only bills that became
      law (signed, or law without a signature) count. They are shown only to readers in that
      state, and never merge with national stories.
+   - **City decisions** ([`cities.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/cities.py)):
+     each covered city council is a local source, read from Legistar. Only items the council
+     passed count, and only the item types that city uses for decisions (ordinances,
+     resolutions, bills). They are shown only to readers in that city, who also get their
+     state's laws.
    - **Local screen** ([`local_screen.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/local_screen.py)):
-     states enact thousands of routine laws (naming roads, designating days). Title rules
-     drop the obvious ones for free, and a Haiku 5.5 yes/no check passes only laws that may
-     matter to many people to the classifier. When unsure, it passes them.
+     states enact thousands of routine laws (naming roads, designating days), and city
+     councils pass even more routine items (contracts, grants accepted, easements, honors).
+     Title rules drop the obvious ones for free, and a Haiku 5.5 yes/no check passes only
+     decisions that may matter to many people to the classifier. When unsure, it passes them.
 2. **Prefilter** ([`prefilter.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/prefilter.py)): cheap keyword rules reject
    obvious noise ("slams", "red carpet") before any AI call.
 3. **Classifier** ([`classify.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/classify.py)): Claude (`claude-opus-5-5`)
