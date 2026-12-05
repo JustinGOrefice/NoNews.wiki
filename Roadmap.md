@@ -61,7 +61,7 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
     - **Format toggle:** let readers prefer quick updates or long reads. Like the other interests,
       it would only reorder a section and never hide stories.
 12. **Comprehensive unit and integration testing.** The backend has unit tests (about 97%
-    coverage) and integration tests; the app has unit tests.
+    coverage) and integration tests; the app has unit tests; end-to-end tests run both together.
     - ~~**App unit tests:** a test setup for the Expo app (Jest with React Native Testing
       Library), starting with the logic that has none yet: personalization ranking, the feed's
       window and "Show earlier stories", saved stories, and the daily digest setting.~~ **Done**
@@ -75,6 +75,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
       ([#70](https://github.com/JustinGOrefice/NoNews/pull/70)): one real ingest replayed from recorded responses, with
       Claude scripted. Recording it found Open States' 250-requests-a-day cap, fixed in
       [#68](https://github.com/JustinGOrefice/NoNews/pull/68).
-    - **End-to-end:** the app against a local backend seeded with known stories: feeds that end,
-      following a topic, a state reader seeing their state's laws, report a problem, corrections.
+    - ~~**End-to-end:** the app against a local backend seeded with known stories: feeds that end,
+      following a topic, a state reader seeing their state's laws, report a problem, corrections.~~ **Done**
+      ([#72](https://github.com/JustinGOrefice/NoNews/pull/72)): Playwright drives the web build against a seeded
+      backend. It found the web tab bar running off phone-width screens, now fixed.
     - **CI:** run all of it on every pull request, with no real API keys or paid calls.

@@ -50,6 +50,25 @@ classify, merge, document links), then checks the API on the database it produce
   save if a key appears in a response or a service failed. Recordings are byte-exact: the
   whitespace hooks skip them.
 
+## End-to-end tests
+
+`app/e2e/` drives the app's web build in a phone-sized Chromium (Playwright), against
+`nonews serve` on a database of known stories (`backend/tests/e2e/seed.py`). No keys, no Claude.
+
+```bash
+cd app && npm run e2e
+```
+
+- **First time:** `npx playwright install chromium`, and on Linux or WSL its system libraries:
+  `sudo env "PATH=$PATH" npx playwright install-deps chromium` (the `env` keeps nvm's Node).
+- **Navigate by tapping** tabs, cards and links: the web build serves only `/` directly.
+- **Match visible text only** (the `shown` helper): the web stack keeps earlier screens in the
+  page, hidden.
+- **Stories** are in `app/e2e/stories.ts` and must match the seed. A backend test checks the
+  seed.
+- **When a test fails on CI,** the job keeps the Playwright report and traces for 7 days
+  (artifact `playwright-report`).
+
 ## App tests
 
 Jest with React Native Testing Library (`jest-expo`). Tests sit next to the code they test,
@@ -76,8 +95,9 @@ as `*.test.ts`, never in `src/app`: Expo Router treats every file there as a scr
 Every push and pull request runs:
 
 - [`ci.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/ci.yml): all the checks above, plus a secret scan of the full history.
-  The "Protect main" ruleset requires some of these jobs by name. Renaming a job blocks merges
-  until the ruleset is updated too.
+  The "Protect main" ruleset requires these jobs by name: Backend, App, End-to-end, the secret
+  scan, and both CodeQL analyses. Renaming a job blocks merges until the ruleset is updated
+  too. Add a new required job to the ruleset only after it's on `main`.
 - [`codeql.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/codeql.yml): security analysis for Python and TypeScript,
   also weekly.
 - [Dependabot](https://github.com/JustinGOrefice/NoNews/blob/main/.github/dependabot.yml): weekly grouped update PRs. Upgrade Expo SDK packages
