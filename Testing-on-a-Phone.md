@@ -16,8 +16,11 @@ need a development build: `npx expo run:ios|android` locally, or `eas build --pr
 
 ## Testing the daily digest
 
-The daily digest (About tab) is a local notification, which works in Expo Go. The new icon,
-splash screen and status-bar icon don't: they appear only in a development or store build.
+The daily digest (About tab) is a local notification. On an iPhone, Expo Go should be enough.
+On Android it isn't: Expo Go fails to create the digest's notification channel, so picking a
+time shows "Couldn't change the reminder" ([#138](https://github.com/JustinGOrefice/NoNews/issues/138)).
+Test it there in a development build. The new icon, splash screen and status-bar icon also
+appear only in a development or store build.
 To check the reminder without waiting for a full day, temporarily add a time a minute or two ahead to
 `DIGEST_TIMES` in `app/src/lib/digest.ts`, pick it, and leave the app. On Android the time is
 approximate and can be a few minutes late. There's no digest on web.
