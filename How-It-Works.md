@@ -15,8 +15,9 @@
      law (signed, or law without a signature) count. They are shown only to readers in that
      state, and never merge with national stories.
    - **City decisions** ([`cities.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/cities.py)):
-     each covered city council is a local source, read from Legistar, or for Chicago from the
-     City Clerk's eLMS. Only items the council passed count, and only the item types that city
+     each covered city council is a local source, read from Legistar, for Chicago from the
+     City Clerk's eLMS, and for Houston from the City Secretary's minutes (PDFs posted two to
+     four weeks after each session, so Houston looks back 45 days). Only items the council passed count, and only the item types that city
      uses for decisions (ordinances, resolutions, bills). Chicago's types are broad, so its
      routine bulk (parking permits, stop signs, sign permits, commendations, honorary street
      names) is also left out by eLMS category. They are shown only to readers in that city, who
