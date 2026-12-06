@@ -95,6 +95,7 @@ uv run nonews metrics --weeks 8    # readers, returning readers, useful taps, re
 uv run nonews costs --months 3     # what the Claude calls cost, by month, task and model
 uv run nonews costs --days 7       # the same by UTC day, to spot a run that missed the cache
 uv run nonews balance --days 30    # whose decisions and causes were published, and silent topics
+uv run nonews sources --days 30    # what each source yields for its classifier cost, worst first
 ```
 
 `nonews balance` reads hidden tags that a Haiku tagger adds during `ingest`, after
@@ -112,6 +113,16 @@ console is the actual bill; `nonews costs` splits it by what each call was for, 
 call, and input tokens into new, written to the prompt cache, and read from it. Its "hit" column
 is the share of cached tokens that were reads: well under 100% means runs started with a cold
 cache, which costs 40 times more for the policy ([#114](https://github.com/JustinGOrefice/NoNews/issues/114)).
+
+`nonews sources` follows each source's articles fetched in the window: how many the free
+keyword rules rejected, and for state and city sources the title rules and the Haiku screen;
+how many the classifier judged and published; the include rate; and an estimated classifier
+cost, the window's real average per classified article and per review shared out by those
+counts ([#115](https://github.com/JustinGOrefice/NoNews/issues/115)). Sources come worst first:
+the lowest include rate, which is the highest cost per published story. One under 5% on at
+least 20 verdicts is marked, the starting point of the source criteria
+([[Editorial Policy Review]]). National sources that fetched nothing are named: a feed that
+stays empty is probably broken.
 
 ## Options
 

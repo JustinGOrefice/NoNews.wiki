@@ -35,7 +35,7 @@ A source is added when it meets all of these:
 3. **A public corrections policy**, and a record of using it.
 4. **A working feed or API** that gives the headline, a description and a stable link.
 5. **A two-week trial:** after two weeks in production, the editor checks its include rate
-   (the share of its articles the policy publishes) and any reader reports. Keep it if enough of what it
+   (the share of its articles the policy publishes; `nonews sources --days 14`) and any reader reports. Keep it if enough of what it
    publishes passes the policy to be worth its classifier cost, and nothing it contributed needed
    a correction for slant or accuracy.
 
@@ -46,7 +46,7 @@ A source is dropped when any of these holds:
 - Its feed has been broken for two weeks with no fix in sight.
 
 ESPN is the first source to check against these once hosting is live: it carries a lot of
-punditry, and its reject rate can only be measured on the server's data ([#75](https://github.com/JustinGOrefice/NoNews/issues/75)).
+punditry, and its reject rate can only be measured on the server's data, with `nonews sources` ([#75](https://github.com/JustinGOrefice/NoNews/issues/75)).
 
 ## Already answered
 
