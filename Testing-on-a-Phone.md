@@ -39,10 +39,29 @@ are placeholders: their summaries and "Why it matters" are written for the tests
 ## Testing the daily digest
 
 The daily digest (About tab) is a local notification. On an iPhone, Expo Go should be enough.
-On Android it isn't: Expo Go fails to create the digest's notification channel, so picking a
+On Android it isn't: Expo Go leaves out a module that notification channels need, so picking a
 time shows "Couldn't change the reminder" ([#138](https://github.com/JustinGOrefice/NoNews/issues/138)).
-Test it there in a development build. The new icon, splash screen and status-bar icon also
-appear only in a development or store build.
+The real app works, so test it there with a preview build (below). The new icon, splash screen
+and status-bar icon also appear only in a real build.
 To check the reminder without waiting for a full day, temporarily add a time a minute or two ahead to
-`DIGEST_TIMES` in `app/src/lib/digest.ts`, pick it, and leave the app. On Android the time is
-approximate and can be a few minutes late. There's no digest on web.
+`DIGEST_TIMES` in `app/src/lib/digest.ts`, pick it, and leave the app (in a preview build, that
+means building again). On Android the time is approximate and can be a few minutes late. There's
+no digest on web.
+
+## Testing a real build
+
+A preview build is the real Android app, built in Expo's cloud with EAS and installed straight
+from a link. Use it for what Expo Go can't run, like the digest on Android. It needs a free Expo
+account; `app/eas.json` defines the `preview` profile. From `app/`:
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build -p android --profile preview
+```
+
+The build carries on in the cloud if you close the terminal. When it's done, open its link on
+the phone and install the APK; Android asks you to allow installs from the browser.
+
+The feed in a preview build can't reach your computer: `EXPO_PUBLIC_API_URL` comes from your
+`.env`, which isn't uploaded, so the build asks `localhost`. Anything that doesn't need the
+backend, like the digest, can still be checked.
