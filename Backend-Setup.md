@@ -168,8 +168,21 @@ them in production.
 ## Scheduling
 
 In production, `nonews worker` runs `ingest` every 30 minutes and a nightly backup ([[Hosting]]).
-Each run classifies only new articles. Failed classifications are retried up to 3 times. Only one
-`ingest` runs at a time per database: a second one says so and skips.
+Each run classifies only new articles. Failed classifications are retried up to 3 times.
+
+An ingest has two parts, and only one ingest does each part at a time per database:
+
+- **Fetching** (feeds, state laws, council decisions, final scores). No Claude calls.
+- **Classifying** (then grouping, document links and tags). In batch mode this can wait up to
+  three hours for each batch.
+
+A second ingest does whichever part is free and lists the other in its report's `busy`. So while
+a full ingest waits for a batch, the worker runs `ingest --fetch-only` every 30 minutes, and
+final scores still publish on time
+([#110](https://github.com/JustinGOrefice/NoNews/issues/110)). The next full ingest starts as soon
+as the long one ends. If a source revises an article while its answer is awaited, the answer
+isn't stored: the article is classified from the new text on the next run (`revised_meanwhile`
+in the report).
 
 ```bash
 uv run nonews worker --every 30 --backup-hour 3 --keep 7   # what the server runs

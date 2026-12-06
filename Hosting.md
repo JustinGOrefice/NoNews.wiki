@@ -8,7 +8,7 @@ folder ([#62](https://github.com/JustinGOrefice/NoNews/pull/62)).
 | --- | --- |
 | `caddy` | HTTPS for the API's hostname. Gets and renews certificates itself. |
 | `api` | `nonews serve`, reachable only through Caddy. |
-| `worker` | `ingest` every 30 minutes (never two at once) and a backup at 03:00 UTC, 7 days kept. |
+| `worker` | `ingest` every 30 minutes (never two classifying at once; fetch-only while one waits for a batch) and a backup at 03:00 UTC, 7 days kept. |
 | `backup-offsite` | Copies the backups to S3-compatible storage every hour. Off until configured. |
 
 The database (`/data/nonews.db`) and its backups (`/data/backups/`) live in the `data` Docker
@@ -95,7 +95,7 @@ able to change them. Copies never overwrite: every backup has its own name.
   docker compose exec api nonews costs
   ```
 - **A manual ingest:** `docker compose exec worker nonews ingest`. If the scheduled one is
-  running, it says so and skips.
+  fetching or classifying, the manual one skips that part and lists it in its report's `busy`.
 - **Updates:** `git pull && docker compose up -d --build`. It's safe during an ingest run: the
   database keeps the id of each batch sent to Claude, so the restarted worker collects those
   results on its next run instead of sending the articles again. (A batch still running after 3
