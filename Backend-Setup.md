@@ -93,6 +93,7 @@ page.
 uv run nonews feedback --days 7    # "this was useful", "not for me" and section-length answers
 uv run nonews metrics --weeks 8    # readers, returning readers, useful taps, report rate, by week
 uv run nonews costs --months 3     # what the Claude calls cost, by month, task and model
+uv run nonews costs --days 7       # the same by UTC day, to spot a run that missed the cache
 uv run nonews balance --days 30    # whose decisions and causes were published, and silent topics
 ```
 
@@ -107,7 +108,10 @@ Feedback and check-ins are anonymous (see [[Personalization]] and [[Roadmap]] it
 are recorded during `ingest` from each Claude response's token counts, at the list prices in
 `backend/src/nonews/costs.py` (`PRICES`). Update those when Anthropic's prices change. Cost
 figures are private and never published or served by the API ([[Monetization]]). The Anthropic
-console is the actual bill; `nonews costs` splits it by what each call was for.
+console is the actual bill; `nonews costs` splits it by what each call was for, batch or single
+call, and input tokens into new, written to the prompt cache, and read from it. Its "hit" column
+is the share of cached tokens that were reads: well under 100% means runs started with a cold
+cache, which costs 40 times more for the policy ([#114](https://github.com/JustinGOrefice/NoNews/issues/114)).
 
 ## Options
 

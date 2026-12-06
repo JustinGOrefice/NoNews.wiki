@@ -35,10 +35,10 @@ One more constraint:
 | Item | Estimate | Notes |
 | --- | --- | --- |
 | Classification (Claude Opus 5.5, `low` effort) | **$0.007 per article (measured)** | Measured on the [[Classifier Eval]]. About 210 output tokens ($0.004) plus the ~3.8k-token policy read from the prompt cache. Before the caching fix ([#11](https://github.com/JustinGOrefice/NoNews/pull/11)) it was $0.023. |
-| Same, run through the Batch API | ~half of the above, if the batch reads the cache | Fine for a 30-minute schedule. Cache hits inside a batch are best-effort (Anthropic quotes 30–98%), and a miss pays 1.25× the input price to write the policy instead of 0.05× to read it, so at low hit rates a batch costs *more* than single calls. Since [#93](https://github.com/JustinGOrefice/NoNews/pull/93) the policies are cached for an hour, so each 30-minute run reads the cache the last one left. |
+| Same, run through the Batch API | ~half of the above, if the batch reads the cache | Fine for a 30-minute schedule. Cache hits inside a batch are best-effort (Anthropic quotes 30–98%), and a miss pays 2× the input price to write the policy to the 1-hour cache instead of 0.05× to read it (40 times more), so at low hit rates a batch costs *more* than single calls. Since [#93](https://github.com/JustinGOrefice/NoNews/pull/93) the policies are cached for an hour, so each 30-minute run reads the cache the last one left. |
 | What one article costs now (estimate, 2026-12-05) | ~$0.003 rejected, ~$0.006 included | Batch prices with a warm cache. The policy has grown to ~7.2k tokens. A rejected article's answer is ~220 output tokens; an included one's, with the slant reviewer, ~620 (eval v93). Output is now most of the cost. |
 | Volume | ~300–600 new articles/day | 15 sources. The prefilter removes some before any AI call. |
-| **Classification total (Opus 5.5)** | **~$55 / month (estimate)** | Assumes ~400 articles a day reach Opus and a quarter are included, through batches with a warm cache. With the cache cold it could be up to ~$210. Replace with `nonews costs` once production has run. Haiku tasks (tagger, matcher, documents, local screen) add a few dollars. |
+| **Classification total (Opus 5.5)** | **~$55 / month (estimate)** | Assumes ~400 articles a day reach Opus and a quarter are included, through batches with a warm cache. Batch requests that miss the cache add about $15 a month at 5% misses, $74 at 25% and $296 if all miss ([#114](https://github.com/JustinGOrefice/NoNews/issues/114); an earlier "up to ~$210" used the 5-minute write price). Replace with `nonews costs` once production has run. Haiku tasks (tagger, matcher, documents, local screen) add a few dollars. |
 | Classification with Sonnet 5.5 | ~$33–65 / month ($0.0036 per article, measured) | Matches Opus on selection, but failed the eval's balance check (mirrored stories treated alike 6/12 against Opus's 9/12). Not used for now. |
 | Classification with Haiku 5.5 | ~$2–5 / month ($0.00025 per article, measured) | Failed the eval: rejects too many good stories (Good News 80%, Deep Dives 67%). |
 | Classification with a local model | $0 per article | Needs an always-on GPU machine. On the eval, gpt-oss:20b let in about a quarter of the stories that should be rejected, so not for the public feed. |
@@ -58,8 +58,10 @@ One more constraint:
    classification cost.
 3. ~~**Batch API.**~~ **Done** (the default, `NONEWS_BATCH=1`).
 4. ~~**Keep the cache warm for batches.**~~ **Done** ([#93](https://github.com/JustinGOrefice/NoNews/pull/93)): the
-   policies are cached for an hour, not 5 minutes. Check the real hit rate with `nonews costs`
-   after the first day in production.
+   policies are cached for an hour, not 5 minutes. Check the real hit rate with
+   `nonews costs --days 7` after the first day in production: its "hit" column is the share of
+   cached tokens read rather than written, per task and per batch or single call. If batches show
+   writes, warming the cache with one ordinary call before each batch is the next step (#114).
 5. ~~**Shorter answers for rejected articles.**~~ **Tried and dropped (2026-12-05).** Asking for
    empty rewrite fields on rejected articles halved their answers, but both wordings moved
    borderline decisions and failed the release rule, for a saving of about $10 a month. See
