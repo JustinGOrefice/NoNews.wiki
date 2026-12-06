@@ -72,14 +72,23 @@ cd app && npm run e2e
 ## App tests
 
 Jest with React Native Testing Library (`jest-expo`). Tests sit next to the code they test,
-as `*.test.ts`, never in `src/app`: Expo Router treats every file there as a screen.
+as `*.test.ts`, never in `src/app`: Expo Router treats every file there as a screen. Tests of
+a screen go in `app/test/` instead, as `*.test.tsx`.
 
 - **Device storage** is an in-memory AsyncStorage mock (`jest.setup.ts`).
 - **Modules that keep state** (interests, saved stories, feedback, the digest) load through
   `fresh()` from `app/test/fresh.ts`, so each test starts like a new launch. Mock what a module
   imports with `jest.doMock` inside the loader.
-- **Testing Library 14 is async:** `await renderHook(...)`, `await render(...)`, and
-  `await act(...)`.
+- **Screens** ([#126](https://github.com/JustinGOrefice/NoNews/pull/126)): render the route's
+  default export, as `app/test/unknown-section.test.tsx` does for the story page and the Saved
+  list.
+  - Mock `expo-router` (`useLocalSearchParams`, `Link`) and `expo-web-browser` with
+    `jest.mock`, and answer the API by replacing `globalThis.fetch`.
+  - `jest.setup.ts` stubs the web stylesheet (`@/global.css`) that `constants/theme.ts`
+    imports, which Jest can't parse.
+  - Coverage counts only `src/lib` and `hooks/use-feed.ts`, so screen tests don't add to it.
+- **Testing Library 14 is async:** `await renderHook(...)`, `await render(...)`,
+  `await fireEvent.press(...)`, and `await act(...)`.
 - **Story fixtures:** `article(id, overrides)` from `app/test/article.ts`.
 - **`EXPO_OS` is fixed when the code is compiled** ("ios" under Jest), so code that depends on
   the platform through it can't be switched in a test. `Platform.OS` can: use
