@@ -48,7 +48,7 @@
    each Decisions story links to the official document behind it, so readers can check it
    themselves.
    - **Identify:** a Haiku 5.5 call names the kind of document (federal rule, executive
-     order, bill, federal or state court ruling, or other) and writes short searches in its formal
+     order, bill, federal or state court ruling, state law, or other) and writes short searches in its formal
      wording, using only what the article says.
    - **Pick:** the searches run against the official database, and a second call picks the
      exact document, or none. An unsure match gets no link, not a guess.
@@ -60,13 +60,19 @@
        bill's title can say nothing about it;
      - CourtListener for federal court rulings (#49) and state court rulings
        ([#85](https://github.com/JustinGOrefice/NoNews/pull/85)). The search covers every court, and the pick call checks it's the
-       right one. New opinions can take a few days to appear there.
+       right one. New opinions can take a few days to appear there;
+     - the laws NoNews already stored from the state legislature sources, for outlet stories
+       about a state law ([#97](https://github.com/JustinGOrefice/NoNews/pull/97)). No Open States requests, so the state fetch keeps its
+       daily limit. With a bill number, only bills with that number are candidates; without
+       one, laws sharing words with the searches. It looks back a year, because news often
+       covers a law when it takes effect. A law the state source hasn't stored yet links on
+       a later retry.
 
-     The last two need keys (see [[Backend Setup]]). Stories from a primary source (the
+     Congress.gov and CourtListener need keys (see [[Backend Setup]]). Stories from a primary source (the
      Federal Register, Congress.gov, Open States, city councils) are skipped, because they
-     already link to the official record. State laws reported by outlets
-     ([#83](https://github.com/JustinGOrefice/NoNews/issues/83)) and other countries' documents ([#84](https://github.com/JustinGOrefice/NoNews/issues/84)) get no
-     link for now.
+     already link to the official record. Other countries' documents ([#84](https://github.com/JustinGOrefice/NoNews/issues/84)) get no link
+     for now. A state law links to the legislature's page, never an API address some states
+     list first.
    - **Retries:** a rule is often published days after the news, so a story not found is
      searched again daily for a week.
 6. **Feed**: the API shows only included stories with substance ≥ 3 and sensationalism ≤ 2.
