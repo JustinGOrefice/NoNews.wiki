@@ -8,5 +8,6 @@ You'll need:
 - An Apple Developer account ($99/yr).
 - A Google Play developer account ($25 once).
 
-Before the first build, set `ios.bundleIdentifier` and `android.package` in `app/app.json`.
+The app's ID in both stores is `com.justingorefice.nonews`, set as `ios.bundleIdentifier` and
+`android.package` in `app/app.json`. It can't change once the app is published.
 Check the [[Donate Button]] rules before enabling donations in a store build.

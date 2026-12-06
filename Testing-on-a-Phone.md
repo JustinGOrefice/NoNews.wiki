@@ -65,3 +65,17 @@ the phone and install the APK; Android asks you to allow installs from the brows
 The feed in a preview build can't reach your computer: `EXPO_PUBLIC_API_URL` comes from your
 `.env`, which isn't uploaded, so the build asks `localhost`. Anything that doesn't need the
 backend, like the digest, can still be checked.
+
+### An iPhone build without a Mac
+
+Apple's iOS Simulator runs only on macOS, but EAS can build the app for it without a Mac or an
+Apple Developer account, and [Appetize](https://appetize.io) runs it in your browser. From `app/`:
+
+```bash
+npx eas-cli@latest build -p ios --profile simulator
+```
+
+When it's done, download the build from its page (a `.tar.gz` holding the `.app`) and upload it
+to Appetize. Its free plan is small, a limited number of minutes a month in short sessions, so
+decide what to check before you start. As with the Android build, the feed can't reach your
+computer. With a real iPhone, Expo Go is simpler and does reach the backend (above).
