@@ -50,9 +50,17 @@ an estimated $55–60 a month ([[Monetization]]): `nonews costs` shows the real 
    ```bash
    git clone https://github.com/JustinGOrefice/NoNews.git && cd NoNews/deploy
    cp .env.example .env && chmod 600 .env
-   nano .env   # NONEWS_HOSTNAME, ANTHROPIC_API_KEY, and the optional keys
+   nano .env   # NONEWS_HOSTNAME, ANTHROPIC_API_KEY, NONEWS_DAILY_BUDGET, and the optional keys
    ```
-7. **Start it:**
+   Set `NONEWS_DAILY_BUDGET` (US dollars per UTC day; Claude costs an estimated $2 a day, so 2–3
+   times that leaves room for busy days). `ingest` stops calling Claude for the day once today's
+   costs reach it ([[Backend Setup]]).
+7. **Set a spend limit in the Claude Console** as a backstop that doesn't depend on NoNews's own
+   cost records: in the [Claude Console](https://platform.claude.com/), open the workspace the
+   API key belongs to and set its monthly spend limit, for example 2–3 times the expected
+   monthly cost. When the limit is reached, requests fail until it resets or is raised, and
+   `ingest` leaves articles pending instead of marking them failed.
+8. **Start it:**
    ```bash
    docker compose up -d --build
    curl https://api.<your-domain>/health      # {"ok":true,...}
@@ -60,7 +68,7 @@ an estimated $55–60 a month ([[Monetization]]): `nonews costs` shows the real 
    ```
    Caddy gets the certificate on the first request. If it can't, check the DNS record and that
    ports 80 and 443 are open: `docker compose logs caddy`.
-8. **Point the app at it:** set `EXPO_PUBLIC_API_URL=https://api.<your-domain>` for store builds
+9. **Point the app at it:** set `EXPO_PUBLIC_API_URL=https://api.<your-domain>` for store builds
    ([[App Setup]], [[Publishing]]).
 
 ## Off-server backups

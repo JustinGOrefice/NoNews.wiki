@@ -126,6 +126,18 @@ console is the actual bill; `nonews costs` splits it by what each call was for.
   documents (default `claude-haiku-5-5` for both).
 - `NONEWS_REVIEW=0`: skip the slant reviewer, a second call that checks each included rewrite
   for even-handedness (see [[Classifier Eval]]). It adds about $0.011 per included story.
+- `NONEWS_DAILY_BUDGET=5`: the most Claude may cost in one UTC day, in US dollars (default: no
+  cap). Before each step that calls Claude (classifying, merging, finding documents, tagging),
+  `ingest` adds up today's recorded costs. Once they reach the budget it skips the remaining
+  steps, logs a warning, and reports `"over_budget": true`. The articles stay pending and are
+  judged the next day; fetching and final scores carry on. One run can go over by up to its own
+  cost (at most `--classify-limit` articles), and batches are counted when their results are
+  read. Every report includes `spent_today` ([#119](https://github.com/JustinGOrefice/NoNews/issues/119)).
+
+If the API refuses the account itself (a bad or revoked key, a billing problem or spend limit,
+a key without access, an organization on hold), `ingest` stops calling Claude for that run and
+reports `classifier_error`. No article is marked failed for it, so nothing is lost once the
+account is fixed.
 
 ## Classifying with a local model (Ollama)
 
