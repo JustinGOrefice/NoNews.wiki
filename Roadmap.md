@@ -13,7 +13,7 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    following and feeds that end in the app ([#56](https://github.com/JustinGOrefice/NoNews/pull/56)). See [[Personalization]].
    Feedback beyond "see less" is done too ([#58](https://github.com/JustinGOrefice/NoNews/pull/58)).
    Local decisions, first step: laws enacted by state legislatures, shown to readers in that
-   state ([#63](https://github.com/JustinGOrefice/NoNews/pull/63)). Second step: city council decisions from 19 cities, through Legistar ([#79](https://github.com/JustinGOrefice/NoNews/pull/79); New York and Philadelphia once their tokens are set). Chicago, Los Angeles, Houston, Mesa, Sacramento and San José need other sources ([#76](https://github.com/JustinGOrefice/NoNews/issues/76)).
+   state ([#63](https://github.com/JustinGOrefice/NoNews/pull/63)). Second step: city council decisions from 19 cities, through Legistar ([#79](https://github.com/JustinGOrefice/NoNews/pull/79); New York and Philadelphia once their tokens are set). Chicago through the City Clerk's eLMS ([#99](https://github.com/JustinGOrefice/NoNews/pull/99)). Los Angeles, Houston, Mesa, Sacramento and San José need other sources ([#76](https://github.com/JustinGOrefice/NoNews/issues/76)).
 3. ~~An eval set of labelled headlines, so policy changes can be measured.~~ **Done**
    ([#13](https://github.com/JustinGOrefice/NoNews/pull/13)): 86 reviewed cases with a Claude judge (112 since the balance pairs were extended).
    It measured policies v0.4, v0.5.1, v0.5.4 and v0.5.8 (with the slant reviewer) before they shipped. See [[Classifier Eval]]. Next steps:

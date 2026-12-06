@@ -15,10 +15,12 @@
      law (signed, or law without a signature) count. They are shown only to readers in that
      state, and never merge with national stories.
    - **City decisions** ([`cities.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/cities.py)):
-     each covered city council is a local source, read from Legistar. Only items the council
-     passed count, and only the item types that city uses for decisions (ordinances,
-     resolutions, bills). They are shown only to readers in that city, who also get their
-     state's laws.
+     each covered city council is a local source, read from Legistar, or for Chicago from the
+     City Clerk's eLMS. Only items the council passed count, and only the item types that city
+     uses for decisions (ordinances, resolutions, bills). Chicago's types are broad, so its
+     routine bulk (parking permits, stop signs, sign permits, commendations, honorary street
+     names) is also left out by eLMS category. They are shown only to readers in that city, who
+     also get their state's laws.
    - **Local screen** ([`local_screen.py`](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/local_screen.py)):
      states enact thousands of routine laws (naming roads, designating days), and city
      councils pass even more routine items (contracts, grants accepted, easements, honors).
