@@ -82,7 +82,7 @@ NoNews promises: no spin, no outrage, no filter bubble. Starting notes for a des
 - **Onboarding picker**: choose topics, sports and teams, and a location. Store it on the
   device, with no account needed.
 - **Follow a topic or team** from any story's tags.
-- **Local Decisions**: more cities ([#76](https://github.com/JustinGOrefice/NoNews/issues/76)).
+- **Local Decisions**: more cities: Los Angeles ([#100](https://github.com/JustinGOrefice/NoNews/issues/100)), Houston ([#101](https://github.com/JustinGOrefice/NoNews/issues/101)), Mesa ([#102](https://github.com/JustinGOrefice/NoNews/issues/102)), Sacramento ([#103](https://github.com/JustinGOrefice/NoNews/issues/103)), San José ([#104](https://github.com/JustinGOrefice/NoNews/issues/104)).
 - **Ranking** within a section: blend recency, the classifier's `substance` score, and the
   reader's topic matches. Keep the formula simple and explainable ("Why am I seeing this?").
 - ~~**Variety**: guarantee some stories from outside the reader's interests (the "interesting"
