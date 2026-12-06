@@ -98,7 +98,8 @@ able to change them. Copies never overwrite: every backup has its own name.
   fetching or classifying, the manual one skips that part and lists it in its report's `busy`.
 - **Updates:** `git pull && docker compose up -d --build`. It's safe during an ingest run: the
   database keeps the id of each batch sent to Claude, so the restarted worker collects those
-  results on its next run instead of sending the articles again. (A batch still running after 3
+  results on its next run instead of sending the articles again. Only an article its source
+  revised in between is sent again, from the new text. (A batch still running after 3
   hours is canceled, restart or not. The answers that finished before the cancel are kept,
   [#88](https://github.com/JustinGOrefice/NoNews/pull/88).)
 - **Is it up?** `https://api.<your-domain>/health`. A free uptime monitor on that address
