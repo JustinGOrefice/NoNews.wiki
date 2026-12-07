@@ -26,7 +26,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
 4. Host the backend (any small VM or container) and schedule `ingest`. **Setup done**
    ([#62](https://github.com/JustinGOrefice/NoNews/pull/62)): Docker Compose on a small VPS, with
    HTTPS, ingest every 30 minutes and nightly backups copied off the server. See [[Hosting]].
-   Still to do: buy the domain, create the server and run the first deploy.
+   The domain (`nonews.dev`) and the server are set up, and `api.nonews.dev` points at the
+   server. Still to do: the first deploy (steps 4–8 on [[Hosting]]).
    - ~~Resume batches after a restart.~~ **Done**
      ([#77](https://github.com/JustinGOrefice/NoNews/pull/77)): each batch's id is saved as it's
      submitted, so a worker restarted mid-ingest (a deploy) collects the batch on its next run
