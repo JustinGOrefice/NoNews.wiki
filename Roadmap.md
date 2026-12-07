@@ -57,8 +57,9 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    reminder at a time the reader picks, phones only ([#54](https://github.com/JustinGOrefice/NoNews/pull/54)).
 8. ~~**Before launch** (decided on [[Philosophy]]): a "Why is this here?" view on each story,
    published corrections, and the "NoNews never optimizes for engagement" commitment on the
-   About tab.~~ **Done** ([#50](https://github.com/JustinGOrefice/NoNews/pull/50)). Still to do: an
-   editor contact address (`EXPO_PUBLIC_EDITOR_EMAIL`).
+   About tab.~~ **Done** ([#50](https://github.com/JustinGOrefice/NoNews/pull/50)). The editor contact,
+   `editor@nonews.dev`, forwards through Cloudflare Email Routing and is in every EAS build
+   ([#153](https://github.com/JustinGOrefice/NoNews/pull/153)).
 9. ~~Political-actor balance counts and topic silent-gap checks ([[Philosophy]] 2.1 and
    2.3).~~ **Done** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)): a separate Haiku tagger tags who decided and whose cause it
    advances, and `nonews balance` gives the editor the 30-day counts and silent topics. Still to
