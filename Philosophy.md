@@ -58,7 +58,7 @@ How to get balanced counts without lowering the bar for one side:
    uneven, ranking can promote stories from the under-covered side, among stories that already
    passed the filter. Never let a story in that would otherwise be rejected just to even the
    count.
-4. **Publish the counts** on the About tab or a transparency page.
+4. **Publish the counts** on a Balance page linked from About (decided below).
 
 **Decided:**
 - **Sides** are parties and ideological camps (left and right). Branches, levels of government
@@ -79,6 +79,17 @@ How to get balanced counts without lowering the bar for one side:
 - **Countries:** all of them, with each country's parties mapped to left or right.
 - **Publishing:** an editor report first. The counts go public once hosting is live and a month
   of real counts looks sane.
+- **What is published** (decided 2026-12-07, [#90](https://github.com/JustinGOrefice/NoNews/issues/90)): a Balance page linked from About, like the
+  Corrections page, with room for the definitions, the 30-day window and both rules. It shows:
+  - who decided and whose cause it advances, for national and international stories, as
+    left/right shares with the story counts; "reported only" below 20 stories with a side;
+  - the 60/40 rule, and when a split is past it, that a review of the sources is under way;
+  - state and city splits on their own, with why they're never acted on (#91);
+  - the spread by kind of body, level of government and country, as counts only;
+  - every topic's 30-day reject rate next to the overall rate (2.3).
+
+  Only totals are served. Costs, the per-story tags and the editor's silent-gap flags stay
+  private. The page is built ahead and switched off until the check in #90.
 
 **How the counts are measured** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)): a separate Haiku call (the tagger) runs after the
 classifier. It reads the source's own headline and summary, never the rewrite, plus the section
@@ -131,6 +142,13 @@ articles are still being fetched.
 **Built** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)): `nonews balance` lists these topics. The tagger gives every article the
 classifier judged, included or rejected, its own hidden topics, so both sides of the comparison
 come from one judge.
+
+**Decided** (2026-12-07, [#90](https://github.com/JustinGOrefice/NoNews/issues/90)): the public figure is every topic's reject rate, not a list
+of silent gaps. Some gaps are the policy working as written: a topic like crime draws more
+sensational coverage, so more of it is rejected. A public "silent topics" list would read as an
+admission of bias for those. So the Balance page (2.1) shows each topic's judged, published and
+rejected counts next to the overall rate, and readers can see any gap themselves. The flags, and
+the editor's review of each one, stay with the editor.
 
 ### 2.4 Attention is the reader's, not ours
 
