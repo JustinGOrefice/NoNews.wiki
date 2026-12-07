@@ -95,7 +95,7 @@ uv run nonews metrics --weeks 8    # readers, returning readers, useful taps, re
 uv run nonews costs --months 3     # what the Claude calls cost, by month, task and model
 uv run nonews costs --days 7       # the same by UTC day, to spot a run that missed the cache
 uv run nonews balance --days 30    # whose decisions and causes were published, and silent topics
-uv run nonews sources --days 30    # what each source yields for its classifier cost, worst first
+uv run nonews sources --days 30    # what each source yields for its cost, and which are failing
 ```
 
 `nonews balance` reads hidden tags that a Haiku tagger adds during `ingest`, after
@@ -131,6 +131,22 @@ the lowest include rate, which is the highest cost per published story. One unde
 least 20 verdicts is marked, the starting point of the source criteria
 ([[Editorial Policy Review]]). National sources that fetched nothing are named: a feed that
 stays empty is probably broken.
+
+Below the table, "Failing now" lists the sources whose latest fetch failed, longest first: since
+when, when each last worked, and the latest error
+([#159](https://github.com/JustinGOrefice/NoNews/pull/159)). Every ingest records each source's
+outcome, so this outlasts the run's own report and Docker's logs. A source failing for 14 days or
+more is marked `!`: the source criteria drop a feed broken that long with no fix in sight. Two
+things don't count as a source failing:
+- **A rate limit (429).** NoNews used up its own quota, so the error is in that run's report
+  only.
+- **A source NoNews stopped asking**, for example after its city token or API key was removed.
+  When its latest failure is more than two days old, it's listed apart, under "Not asked since
+  failing", and never marked.
+
+Every request NoNews makes, feeds and APIs alike, sends the User-Agent
+`NoNewsBot/0.1 (+https://github.com/JustinGOrefice/NoNews; RSS reader)`, so a site owner can see
+who's asking.
 
 ## Options
 

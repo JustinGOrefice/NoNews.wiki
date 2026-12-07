@@ -51,7 +51,9 @@ pass itself off as another client to get past one. Most of what it carried was p
 rumor and betting anyway. BBC Sport, NPR Sports and the final scores still cover sports.
 A feed that answers with anything but a feed is now a source error in the ingest report,
 so a block like that shows on the first run. For the other sources, the include rate is
-measured on the server's data with `nonews sources`.
+measured on the server's data with `nonews sources`. The same command lists the sources failing
+now and marks any broken for two weeks or more
+([#159](https://github.com/JustinGOrefice/NoNews/pull/159)).
 
 ## Already answered
 
