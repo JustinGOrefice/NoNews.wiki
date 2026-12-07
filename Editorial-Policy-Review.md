@@ -45,8 +45,13 @@ A source is dropped when any of these holds:
 - Stories from it need repeated corrections, or it drops its corrections policy.
 - Its feed has been broken for two weeks with no fix in sight.
 
-ESPN is the first source to check against these once hosting is live: it carries a lot of
-punditry, and its reject rate can only be measured on the server's data, with `nonews sources` ([#75](https://github.com/JustinGOrefice/NoNews/issues/75)).
+ESPN was the first source checked, and was dropped before launch ([#75](https://github.com/JustinGOrefice/NoNews/issues/75), [#156](https://github.com/JustinGOrefice/NoNews/pull/156)).
+From the server, its feed answers with a bot check instead of the feed, and NoNews doesn't
+pass itself off as another client to get past one. Most of what it carried was punditry,
+rumor and betting anyway. BBC Sport, NPR Sports and the final scores still cover sports.
+A feed that answers with anything but a feed is now a source error in the ingest report,
+so a block like that shows on the first run. For the other sources, the include rate is
+measured on the server's data with `nonews sources`.
 
 ## Already answered
 
