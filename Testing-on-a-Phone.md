@@ -62,9 +62,11 @@ npx eas-cli@latest build -p android --profile preview
 The build carries on in the cloud if you close the terminal. When it's done, open its link on
 the phone and install the APK; Android asks you to allow installs from the browser.
 
-The feed in a preview build can't reach your computer: `EXPO_PUBLIC_API_URL` comes from your
-`.env`, which isn't uploaded, so the build asks `localhost`. Anything that doesn't need the
-backend, like the digest, can still be checked.
+A preview build asks the live server, `https://api.nonews.dev`, not your computer:
+`EXPO_PUBLIC_API_URL` comes from `app/eas.json`, and your `.env` isn't uploaded
+([#154](https://github.com/JustinGOrefice/NoNews/pull/154)). It shows real stories once the server
+is running ([[Hosting]]). To test against the backend on your computer, use Expo Go (above).
+Your taps in a preview build count as a reader's in the live server's metrics.
 
 ### An iPhone build without a Mac
 
@@ -77,5 +79,6 @@ npx eas-cli@latest build -p ios --profile simulator
 
 When it's done, download the build from its page (a `.tar.gz` holding the `.app`) and upload it
 to Appetize. Its free plan is small, a limited number of minutes a month in short sessions, so
-decide what to check before you start. As with the Android build, the feed can't reach your
-computer. With a real iPhone, Expo Go is simpler and does reach the backend (above).
+decide what to check before you start. As with the Android build, the feed comes from the live
+server, not your computer. With a real iPhone, Expo Go is simpler and can reach the backend on
+your computer (above).

@@ -68,8 +68,10 @@ an estimated $55–60 a month ([[Monetization]]): `nonews costs` shows the real 
    ```
    Caddy gets the certificate on the first request. If it can't, check the DNS record and that
    ports 80 and 443 are open: `docker compose logs caddy`.
-9. **Point the app at it:** set `EXPO_PUBLIC_API_URL=https://api.<your-domain>` for store builds
-   ([[App Setup]], [[Publishing]]).
+9. **Point the app at it:** set `EXPO_PUBLIC_API_URL=https://api.<your-domain>` in the `base`
+   profile of `app/eas.json`. Every EAS build (preview, simulator and store) takes it from there,
+   not from `.env` ([[App Setup]], [[Publishing]]). NoNews's own builds ask
+   `https://api.nonews.dev` ([#154](https://github.com/JustinGOrefice/NoNews/pull/154)).
 
 ## Off-server backups
 
