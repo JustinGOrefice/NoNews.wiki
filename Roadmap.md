@@ -27,7 +27,11 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    ([#62](https://github.com/JustinGOrefice/NoNews/pull/62)): Docker Compose on a small VPS, with
    HTTPS, ingest every 30 minutes and nightly backups copied off the server. See [[Hosting]].
    The domain (`nonews.dev`) and the server are set up, and `api.nonews.dev` points at the
-   server. Still to do: the first deploy (steps 4–8 on [[Hosting]]).
+   server. Steps 4–7 on [[Hosting]] are done: the server is secured, Docker is installed,
+   `deploy/.env` has the API keys and a $5 daily Claude budget, and the Claude Console has a
+   monthly spend limit. Off-server backups go to a private Cloudflare R2 bucket, with a key
+   limited to that bucket (checked with a test copy). The image is built. Still to do: start it
+   (step 8).
    - ~~Resume batches after a restart.~~ **Done**
      ([#77](https://github.com/JustinGOrefice/NoNews/pull/77)): each batch's id is saved as it's
      submitted, so a worker restarted mid-ingest (a deploy) collects the batch on its next run
