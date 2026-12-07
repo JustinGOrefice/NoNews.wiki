@@ -105,6 +105,14 @@ are counted separately. See [[Philosophy]] 2.1 and 2.3. The tagger's models can 
 call gives each published story its format, quick update or long read, for the app's format
 preference (`format` in `nonews costs`; model `NONEWS_FORMAT_MODEL`, default `claude-haiku-5-5`).
 
+The public version of these counts, the app's Balance page, is built but off
+([#155](https://github.com/JustinGOrefice/NoNews/pull/155)). It serves only totals: the national
+split with the 60/40 and under-20 rules, state and city splits separately, the spread of
+Decisions, and every topic's reject rate. The tags, costs and silent-gap flags stay private.
+`GET /v1/balance` answers 404 and About shows no link until `NONEWS_PUBLISH_BALANCE=1` (below).
+Turn it on only after the month-after-launch check of the tags in
+[#90](https://github.com/JustinGOrefice/NoNews/issues/90).
+
 Feedback and check-ins are anonymous (see [[Personalization]] and [[Roadmap]] item 10). Costs
 are recorded during `ingest` from each Claude response's token counts, at the list prices in
 `backend/src/nonews/costs.py` (`PRICES`). Update those when Anthropic's prices change. Cost
@@ -148,6 +156,10 @@ stays empty is probably broken.
   judged the next day; fetching and final scores carry on. One run can go over by up to its own
   cost (at most `--classify-limit` articles), and batches are counted when their results are
   read. Every report includes `spent_today` ([#119](https://github.com/JustinGOrefice/NoNews/issues/119)).
+- `NONEWS_PUBLISH_BALANCE=1`: publish the 30-day balance counts at `/v1/balance`, and with them
+  the app's Balance page (default: off, a 404). The API reads it at start, so restart it after a
+  change: on the server, `docker compose up -d api` ([[Hosting]]). See
+  [#90](https://github.com/JustinGOrefice/NoNews/issues/90) for the check to do first.
 
 If the API refuses the account itself (a bad or revoked key, a billing problem or spend limit,
 a key without access, an organization on hold), `ingest` stops calling Claude for that run and

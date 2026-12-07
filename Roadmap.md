@@ -62,9 +62,11 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    ([#153](https://github.com/JustinGOrefice/NoNews/pull/153)).
 9. ~~Political-actor balance counts and topic silent-gap checks ([[Philosophy]] 2.1 and
    2.3).~~ **Done** ([#89](https://github.com/JustinGOrefice/NoNews/pull/89)): a separate Haiku tagger tags who decided and whose cause it
-   advances, and `nonews balance` gives the editor the 30-day counts and silent topics. Still to
-   do: publish the counts once hosting is live and a month of real counts looks sane
-   ([#90](https://github.com/JustinGOrefice/NoNews/issues/90)).
+   advances, and `nonews balance` gives the editor the 30-day counts and silent topics. The
+   public Balance page is built and switched off
+   ([#155](https://github.com/JustinGOrefice/NoNews/pull/155); what it shows was decided in
+   [[Philosophy]] 2.1 and 2.3). Still to do: about a month after launch, check a sample of the
+   tags, then set `NONEWS_PUBLISH_BALANCE=1` ([#90](https://github.com/JustinGOrefice/NoNews/issues/90)).
 10. ~~Metrics that aren't engagement: weekly returning readers, "this was useful" taps, and the
     report-a-problem rate.~~ **Done**: "this was useful", "not for me" and section-length answers
     ([#58](https://github.com/JustinGOrefice/NoNews/pull/58), `nonews feedback`), and weekly
