@@ -29,7 +29,8 @@ The thinking behind these is in [[Philosophy]] (what a story is for) and [[Monet
    The domain (`nonews.dev`) and the server are set up, and `api.nonews.dev` points at the
    server. Steps 4–7 on [[Hosting]] are done: the server is secured, Docker is installed,
    `deploy/.env` has the API keys and a $5 daily Claude budget, and the Claude Console has a
-   monthly spend limit. Off-server backups go to a private Cloudflare R2 bucket, with a key
+   monthly spend limit. Off-server backups go to a private Cloudflare R2 bucket that deletes them
+   after 30 days, with a key
    limited to that bucket (checked with a test copy). The image is built. Still to do: start it
    (step 8).
    - ~~Resume batches after a restart.~~ **Done**
