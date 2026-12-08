@@ -109,6 +109,9 @@ Every push and pull request runs:
   too. Add a new required job to the ruleset only after it's on `main`.
 - [`codeql.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/codeql.yml): security analysis for Python and TypeScript,
   also weekly.
+- [`claude-review.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/claude-review.yml): Claude reviews each pull request and approves it if it
+  finds nothing. "Protect main" requires its `review` job too, and "Require an approval" needs
+  one approval.
 - [Dependabot](https://github.com/JustinGOrefice/NoNews/blob/main/.github/dependabot.yml): weekly grouped update PRs. Upgrade Expo SDK packages
   with `npx expo install --fix`, not one at a time.
 

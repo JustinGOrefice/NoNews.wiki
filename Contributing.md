@@ -10,7 +10,16 @@
 - History stays linear: PRs are **squash** or **rebase** merged. The squash commit uses the PR
   title and description, so write those well.
 - Review threads must be resolved before merging.
-- Merged branches are deleted automatically. Auto-merge is available.
+- Claude reviews every pull request
+  ([`claude-review.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/claude-review.yml)):
+  inline comments on problems it finds, or an approval if it finds none. Its `review` check is
+  required, and a second ruleset, "Require an approval", requires one approval, which Claude's
+  is enough for. Admins and Dependabot can bypass the approval.
+- A pull request that changes `claude-review.yml` isn't reviewed, because the action runs only
+  the version on `main`. It gets no approval, so an admin merges it, bypassing the rule.
+- Merged branches are deleted automatically. Turn on auto-merge (`gh pr merge --auto --squash`)
+  and a pull request merges as soon as Claude approves, the checks pass and the threads are
+  resolved.
 
 Name branches `feature/<name>` (or `fix/<name>` for bug fixes).
 
