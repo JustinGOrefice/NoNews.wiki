@@ -111,7 +111,10 @@ Every push and pull request runs:
   also weekly.
 - [`claude-review.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/claude-review.yml): Claude reviews each pull request and approves it if it
   finds nothing. "Protect main" requires its `review` job too, and "Require an approval" needs
-  one approval.
+  one approval. A pull request that changes recorded feeds, eval cases or eval results is
+  reviewed but not approved ([[Contributing]]).
+- [`wiki.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/wiki.yml): on a merge to `main` that changes `wiki/`, publishes those
+  pages to the wiki ([[Contributing]]).
 - [Dependabot](https://github.com/JustinGOrefice/NoNews/blob/main/.github/dependabot.yml): weekly grouped update PRs. Upgrade Expo SDK packages
   with `npx expo install --fix`, not one at a time.
 

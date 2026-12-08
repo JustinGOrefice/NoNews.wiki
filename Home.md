@@ -3,6 +3,10 @@
 **News that matters, without the noise.** The [README](https://github.com/JustinGOrefice/NoNews/blob/main/README.md) has the overview and a
 quick start. Everything else lives here.
 
+These pages are published from the repository's
+[`wiki/`](https://github.com/JustinGOrefice/NoNews/tree/main/wiki) folder: edit them there, not
+on this site ([[Contributing]]).
+
 ## Using and running NoNews
 
 - [[How It Works]]: the pipeline from RSS feeds to the app, and how the policy is versioned.

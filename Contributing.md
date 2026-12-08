@@ -17,6 +17,11 @@
   is enough for. Admins and Dependabot can bypass the approval.
 - A pull request that changes `claude-review.yml` isn't reviewed, because the action runs only
   the version on `main`. It gets no approval, so an admin merges it, bypassing the rule.
+- A pull request that changes text written outside the project is reviewed but not approved.
+  That means recorded feeds (`backend/tests/fixtures/recorded/`) and eval cases and results
+  (everything but the Python files in `backend/evals/` and `.claude/hillclimb/`). Claude reads
+  that text with the diff, and it could tell Claude to approve, so Claude isn't given the
+  approve command for such a pull request. An admin reads it and merges it, bypassing the rule.
 - Merged branches are deleted automatically. Turn on auto-merge (`gh pr merge --auto --squash`)
   and a pull request merges as soon as Claude approves, the checks pass and the threads are
   resolved.
@@ -32,7 +37,18 @@ Report security vulnerabilities privately. See [`SECURITY.md`](https://github.co
 
 ## Documentation
 
-Docs live in this wiki. The repository keeps only what code or GitHub reads directly:
+Docs are the pages of this wiki. They are kept in the repository's
+[`wiki/`](https://github.com/JustinGOrefice/NoNews/tree/main/wiki) folder and published here
+whenever a merge to `main` changes them
+([`wiki.yml`](https://github.com/JustinGOrefice/NoNews/blob/main/.github/workflows/wiki.yml)).
+When a change affects setup or behaviour, update the page in the same pull request.
+
+Edit the pages in `wiki/`, not on the wiki site. A change made on the site isn't in the
+repository, and the next publish stops instead of overwriting it. To recover, copy the change
+into `wiki/` with a pull request, then run "Publish the wiki" by hand from the Actions tab
+with **overwrite** ticked.
+
+Besides `wiki/`, the repository keeps what code or GitHub reads directly:
 the [README](https://github.com/JustinGOrefice/NoNews/blob/main/README.md), the [editorial policy](https://github.com/JustinGOrefice/NoNews/blob/main/backend/src/nonews/editorial_policy.md),
 `SECURITY.md`, `LICENSE`, `app/AGENTS.md` (instructions for AI coding agents), and the
-`.github/` templates. When a change affects setup or behaviour, update the wiki page too.
+`.github/` templates.
